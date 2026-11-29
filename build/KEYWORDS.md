@@ -43,7 +43,7 @@ Volumes are monthly Google searches in India (research on 1 Nov 2026). Low = und
 | 2026-11-23 | seo agency for doctors in varanasi | blog-seo-agency-for-doctors-in-varanasi |
 | 2026-11-25 | healthcare marketing agency in purvanchal | blog-healthcare-marketing-agency-in-purvanchal |
 | 2026-11-27 | hospital seo agency | blog-hospital-seo-agency |
-
+| 2026-11-29 
 ## Focus (owner, 7 Nov 2026)
 Only agency-hiring keywords from now on: what people type when they look for, compare or hire a digital marketing agency. Older general-topic ideas are kept at the bottom for reference only, not as primary keywords.
 
@@ -95,7 +95,6 @@ Only agency-hiring keywords from now on: what people type when they look for, co
 | maternity hospital marketing agency | ? | Found 17 Nov: hospital angle for gynae; factual-info-only hospital ads, newborn photo privacy |
 | questions to ask a healthcare marketing agency before signing | ? | Found 17 Nov: blogspot/agency pages rank "questions before signing a contract" + red flags |
 | healthcare marketing agency red flags | ? | Found 17 Nov: red-flag sections common on choose-an-agency pages; NMC "agency doesn't shield doctor" clause |
-| digital marketing agency for clinics in varanasi | ? | Found 17 Nov: clinic + city variant of the Varanasi guide |
 | hospital instagram marketing agency | ? | Found 18 Nov: Instagram-only scope for hospitals; NMC bars promoting individual doctors from hospital pages |
 | healthcare social media agency india | ? | Found 18 Nov: Clutch "social media marketing companies for healthcare providers in India" listing pages rank |
 | dentist marketing agency in lucknow | ? | Found 18 Nov: city + dental; NDC 14 Oct advisory + 13 Nov BDS/MDS scope clarification |
@@ -118,6 +117,10 @@ Only agency-hiring keywords from now on: what people type when they look for, co
 | seo agency for multispeciality hospital | ? | Found 27 Nov: India-wide; Semrush/Clutch "healthcare SEO services India" listing pages rank; doctor directory + approvals |
 | hospital seo agency in lucknow | ? | Found 27 Nov: Lucknow; hospital-dense city; NMC 8.1(xii) no ranking/review manipulation |
 | core update recovery for hospital websites | ? | Found 27 Nov: India-wide; Nov 2026 core update done 24 Nov, Dec 2026 core update preannounced (SER); agency-audit intent |
+| clinic marketing company in varanasi | ? | Found 29 Nov: Varanasi; "company" variant; trudoctor blogspot + owlclaw city/healthcare pages rank |
+| skin clinic marketing agency in varanasi | ? | Found 29 Nov: Varanasi + dermatology; no before/after photos, no offers (NMC) |
+| diagnostic centre marketing agency in varanasi | ? | Found 29 Nov: Varanasi; 94 diagnostic centres de-registered (The420, 24 Nov 2026); PCPNDT ad rules, factual info only |
+| child specialist clinic marketing agency | ? | Found 29 Nov: India-wide paediatric speciality term; parent-education content, no child patient photos |
 
 ## Old backlog (reference only, not primary keywords)
 | Keyword | Volume | Notes / angle |
