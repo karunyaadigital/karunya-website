@@ -43,7 +43,8 @@ Volumes are monthly Google searches in India (research on 1 Nov 2026). Low = und
 | 2026-11-23 | seo agency for doctors in varanasi | blog-seo-agency-for-doctors-in-varanasi |
 | 2026-11-25 | healthcare marketing agency in purvanchal | blog-healthcare-marketing-agency-in-purvanchal |
 | 2026-11-27 | hospital seo agency | blog-hospital-seo-agency |
-| 2026-11-29 
+| 2026-11-29 | digital marketing agency for clinics in varanasi | blog-digital-marketing-agency-for-clinics-in-varanasi |
+
 ## Focus (owner, 7 Nov 2026)
 Only agency-hiring keywords from now on: what people type when they look for, compare or hire a digital marketing agency. Older general-topic ideas are kept at the bottom for reference only, not as primary keywords.
 
