@@ -34,7 +34,7 @@ The goal is patient education and being easy to find, not "selling" deliveries o
 
 Women's health topics are personal. Patients notice when a page feels respectful and when it feels like an advertisement. Content should use correct medical words, avoid fear, and never show or hint at a real patient.
 
-Privacy matters even more here. A Reel filmed in the waiting room, a photo of a baby with the mother's name, or a reply to a comment that reveals someone's pregnancy can all break patient confidentiality. A good agency builds these checks into its process.
+Privacy matters even more here. A Reel filmed in the waiting room, a photo of a baby with the mother's name, or a reply to a comment that reveals someone's pregnancy can all break patient confidentiality. A good agency builds these checks into its process. Child specialists face the same issue with newborn and child photos, as our [pediatrician marketing agency guide](blog-pediatrician-marketing-agency.html) explains.
 
 ## The rules that matter for gynaecology marketing
 
