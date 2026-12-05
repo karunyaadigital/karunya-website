@@ -19,6 +19,6 @@ Before committing, run `grep -nE "Rs [0-9]{2},000|#pricing|Black Friday" build/p
 Goal: rank karunyadigital.online for agency-hiring searches, Varanasi first, then other UP/Bihar cities, then India.
 - Blog: 1 post on alternate days (not 2 a day). Quality over quantity.
 - `build.py` adds BlogPosting (with image, keywords), BreadcrumbList and FAQPage JSON-LD to every post automatically. The FAQ schema is read from the "## Frequently asked questions" section, so keep that exact heading and the **bold question** + answer format.
-- Related posts ("Keep reading") are picked by keyword overlap, speciality pages list matching guides, and the footer links the city agency guides on every page. A new city guide shows up in the footer when its keyword contains the city name (Varanasi, Lucknow, Prayagraj, Patna, Gorakhpur, Kanpur; add new cities to `GUIDE_CITIES`).
+- Related posts ("Keep reading") are picked by keyword overlap, speciality pages list matching guides, and the footer links the city agency guides on every page. A new city guide shows up in the footer when its keyword contains the city name (Varanasi, Lucknow, Prayagraj, Patna, Gorakhpur, Kanpur, Jaunpur; add new cities to `GUIDE_CITIES`).
 - Page titles: primary keyword first, then "| Karunya Digital", plus "Varanasi" where it fits.
 - Never claim an office anywhere except Varanasi.

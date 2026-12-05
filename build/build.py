@@ -139,7 +139,7 @@ def popup():
 </div>'''
 
 
-GUIDE_CITIES = ["Varanasi", "Lucknow", "Prayagraj", "Patna", "Gorakhpur", "Kanpur"]
+GUIDE_CITIES = ["Varanasi", "Lucknow", "Prayagraj", "Patna", "Gorakhpur", "Kanpur", "Jaunpur"]
 
 
 def footer_guides():
