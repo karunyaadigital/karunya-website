@@ -221,7 +221,7 @@ def reel(src, name, sub, auto=True, cls=""):
 
 
 def page_hero(h1, p, kick=""):
-    kick = f'<span class="h1-kick">{kick}</span>' if kick else ""
+    kick = f'<span class="h1-kick">{kick}</span> ' if kick else ""
     return f'''<section class="page-hero"><div class="wrap"><h1 class="hero-fade d1">{kick}{h1}</h1><p class="hero-fade d2">{p}</p></div>{skyline_strip()}</section>'''
 
 
@@ -614,7 +614,7 @@ def home():
  </div>
  <div class="h3-time" aria-hidden="true"><span class="tt"><b>6:00 pm</b>Saw your reel</span><span class="ta"></span><span class="tt"><b>6:15 pm</b>At your clinic</span></div>
  <div class="wrap hero-inner">
-  <h1 id="hero-h" class="hero-fade d1"><span class="h1-kick">Healthcare marketing agency in Varanasi</span>A good doctor should be <span class="hl">easy to find.</span></h1>
+  <h1 id="hero-h" class="hero-fade d1"><span class="h1-kick">Healthcare marketing agency in Varanasi</span> A good doctor should be <span class="hl">easy to find.</span></h1>
   <p class="sub hero-fade d2">A <a href="healthcare-marketing-agency-varanasi.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px">healthcare digital marketing agency in Varanasi</a> for doctors and hospitals across India. Your name on Google, Instagram and YouTube, in your patients' language.</p>
   <div class="cta-row hero-fade d3">
    <a class="btn btn-lime" href="audit.html">Get a free check</a>
@@ -1105,7 +1105,7 @@ def spec_page(k):
  <div class="wrap spec-hero-grid">
   <div>
    <p class="crumb hero-fade d1"><a href="index.html#specialties">Specialties</a> / {sp["name"]}</p>
-   <h1 class="hero-fade d1"><span class="h1-kick">{SPEC_KICK.get(k, "")}</span>{sp["h1"]}</h1>
+   <h1 class="hero-fade d1"><span class="h1-kick">{SPEC_KICK.get(k, "")}</span> {sp["h1"]}</h1>
    <p class="hero-fade d2">{sp["lead"]}</p>
    <div class="cta-row hero-fade d3" style="display:flex;flex-wrap:wrap;gap:14px;margin-top:26px"><a class="btn btn-wa" href="{wa(msg)}" target="_blank" rel="noopener">{wa_icon()}Talk on WhatsApp</a><a class="btn btn-lime" href="audit.html">Get a free check</a></div>
   </div>
@@ -1265,7 +1265,7 @@ def about():
     vh = "".join(f'<div class="value"><h3>{t}</h3><p>{d}</p></div>' for t, d in values)
     body = f'''<main id="main">
 <section class="ghat-wrap" aria-labelledby="ab-h">
- <div class="ghat-cap"><div class="wrap" style="padding-top:clamp(100px,12vw,140px)"><h1 id="ab-h" class="hero-fade d1" style="font-size:clamp(2.4rem,5vw,4.4rem);max-width:12em"><span class="h1-kick">About Karunya Digital, Varanasi</span>From the ghats of Kashi, for doctors across India.</h1></div></div>
+ <div class="ghat-cap"><div class="wrap" style="padding-top:clamp(100px,12vw,140px)"><h1 id="ab-h" class="hero-fade d1" style="font-size:clamp(2.4rem,5vw,4.4rem);max-width:12em"><span class="h1-kick">About Karunya Digital, Varanasi</span> From the ghats of Kashi, for doctors across India.</h1></div></div>
  {ghat()}
 </section>
 
