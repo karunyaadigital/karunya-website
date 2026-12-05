@@ -1445,3 +1445,6 @@ a:hover .svc-art .swatch,.svc-detail:hover .svc-art .swatch{translate:0 -8px}
   .pm-beats{width:100%}
 }
 @media (prefers-reduced-motion:reduce){.pm-ring{animation:none}}
+
+/* SEO keyword line inside H1 (Dec 2026) */
+.h1-kick{display:block;font-family:var(--body);font-weight:600;font-size:clamp(.78rem,1.1vw,.95rem);line-height:1.3;letter-spacing:.08em;text-transform:uppercase;opacity:.75;margin-bottom:.9rem;max-width:none;text-wrap:wrap}

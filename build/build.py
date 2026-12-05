@@ -57,7 +57,9 @@ def head(title, desc, page):
 <meta property="og:description" content="{desc}">
 <link rel="canonical" href="https://karunyadigital.online/{canon(page)}">
 <meta property="og:url" content="https://karunyadigital.online/{canon(page)}">
-<meta property="og:image" content="https://karunyadigital.online/assets/icon-blue-512.png">
+<meta property="og:image" content="https://karunyadigital.online/assets/og-karunya.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Karunya Digital">
 <meta property="og:locale" content="en_IN">
@@ -68,7 +70,7 @@ def head(title, desc, page):
 <link rel="preload" href="fonts/figtree-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
 <script>document.documentElement.classList.add("js")</script>
-<script type="application/ld+json">{{"@context":"https://schema.org","@type":"ProfessionalService","@id":"https://karunyadigital.online/#org","name":"Karunya Digital","url":"https://karunyadigital.online/","description":"Healthcare digital marketing agency in Varanasi for doctors, clinics and hospitals across India: Instagram reels, Google Business Profile, SEO and doctor branding","logo":"https://karunyadigital.online/assets/icon-blue-512.png","image":"https://karunyadigital.online/assets/icon-blue-512.png","knowsAbout":["Social media management for doctors","Healthcare marketing","SEO for doctors","Google Business Profile","NMC advertising guidelines"],"founder":{{"@type":"Person","name":"Bhanu Pratap Rai","sameAs":"{IG_FOUNDER}"}},"sameAs":["{IG_KARUNYA}"],"telephone":"{CALL}","openingHours":"Mo-Sa 10:00-19:00","address":{{"@type":"PostalAddress","streetAddress":"Taktakpur Road, Near Mahavir Mandir","addressLocality":"Varanasi","postalCode":"221001","addressRegion":"Uttar Pradesh","addressCountry":"IN"}},"areaServed":["Varanasi","Lucknow","Prayagraj","Kanpur","Gorakhpur","Meerut","Agra","Greater Noida","Patna","Uttar Pradesh","Bihar",{{"@type":"Country","name":"India"}}]}}</script>
+<script type="application/ld+json">{{"@context":"https://schema.org","@type":"ProfessionalService","@id":"https://karunyadigital.online/#org","name":"Karunya Digital","alternateName":["Karunya Digital Varanasi","Karunya Digital healthcare marketing agency"],"slogan":"Specializes in healthcare marketing","url":"https://karunyadigital.online/","description":"Healthcare digital marketing agency in Varanasi for doctors, clinics and hospitals across India: Instagram reels, Google Business Profile, SEO and doctor branding","logo":"https://karunyadigital.online/assets/icon-blue-512.png","image":"https://karunyadigital.online/assets/icon-blue-512.png","knowsAbout":["Social media management for doctors","Healthcare marketing","SEO for doctors","Google Business Profile","NMC advertising guidelines"],"founder":{{"@type":"Person","name":"Bhanu Pratap Rai","jobTitle":"Founder","sameAs":"{IG_FOUNDER}"}},"sameAs":["{IG_KARUNYA}"],"telephone":"{CALL}","openingHours":"Mo-Sa 10:00-19:00","address":{{"@type":"PostalAddress","streetAddress":"Taktakpur Road, Near Mahavir Mandir","addressLocality":"Varanasi","postalCode":"221001","addressRegion":"Uttar Pradesh","addressCountry":"IN"}},"areaServed":["Varanasi","Lucknow","Prayagraj","Kanpur","Gorakhpur","Meerut","Agra","Greater Noida","Patna","Uttar Pradesh","Bihar",{{"@type":"Country","name":"India"}}]}}</script>
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"WebSite","name":"Karunya Digital","alternateName":["Karunya Digital Varanasi","Karunya Digital healthcare marketing agency"],"url":"https://karunyadigital.online/"}}</script>
 </head>
 <body class="page-{page}">
@@ -182,7 +184,7 @@ def footer():
    <div class="f-brand">
     <img src="assets/logo-white.png" alt="Karunya Digital" width="160" height="51">
     <p>Social media and marketing for doctors and hospitals. Reels, Google Business Profile, SEO and branding, from one team.</p>
-    <div class="f-live"><span class="dot"></span><span>Varanasi, <b data-clock>--:--</b> IST</span><span class="f-status" data-status></span></div>
+    <div class="f-live"><span class="dot"></span><span>Varanasi, <b data-clock>Mon–Sat 10am–7pm</b> IST</span><span class="f-status" data-status></span></div>
    </div>
    <div class="f-cols">
     <div><h4>Explore</h4><ul>{"".join(f'<li><a href="{h}">{n}</a></li>' for h, n in PAGES)}</ul></div>
@@ -218,8 +220,9 @@ def reel(src, name, sub, auto=True, cls=""):
 </figure>'''
 
 
-def page_hero(h1, p):
-    return f'''<section class="page-hero"><div class="wrap"><h1 class="hero-fade d1">{h1}</h1><p class="hero-fade d2">{p}</p></div>{skyline_strip()}</section>'''
+def page_hero(h1, p, kick=""):
+    kick = f'<span class="h1-kick">{kick}</span>' if kick else ""
+    return f'''<section class="page-hero"><div class="wrap"><h1 class="hero-fade d1">{kick}{h1}</h1><p class="hero-fade d2">{p}</p></div>{skyline_strip()}</section>'''
 
 
 def ticker():
@@ -496,7 +499,7 @@ def blog_post(p, posts):
 </main>
 """
     h = head(f"{p['title']} | Karunya Digital", p.get("description", ""), p["slug"])
-    h = h.replace('content="https://karunyadigital.online/assets/icon-blue-512.png"', f'content="https://karunyadigital.online/media/blog/{p["slug"]}.jpg"')
+    h = h.replace('content="https://karunyadigital.online/assets/og-karunya.png"', f'content="https://karunyadigital.online/media/blog/{p["slug"]}.jpg"')
     h = h.replace('<meta property="og:type" content="website">', f'<meta property="og:type" content="article">\n<meta property="article:published_time" content="{p.get("date", "")}">')
     extra = f'<script type="application/ld+json">{ld}</script>\n<script type="application/ld+json">{bc}</script>\n'
     if fq:
@@ -611,7 +614,7 @@ def home():
  </div>
  <div class="h3-time" aria-hidden="true"><span class="tt"><b>6:00 pm</b>Saw your reel</span><span class="ta"></span><span class="tt"><b>6:15 pm</b>At your clinic</span></div>
  <div class="wrap hero-inner">
-  <h1 id="hero-h" class="hero-fade d1">A good doctor should be <span class="hl">easy to find.</span></h1>
+  <h1 id="hero-h" class="hero-fade d1"><span class="h1-kick">Healthcare marketing agency in Varanasi</span>A good doctor should be <span class="hl">easy to find.</span></h1>
   <p class="sub hero-fade d2">A <a href="healthcare-marketing-agency-varanasi.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px">healthcare digital marketing agency in Varanasi</a> for doctors and hospitals across India. Your name on Google, Instagram and YouTube, in your patients' language.</p>
   <div class="cta-row hero-fade d3">
    <a class="btn btn-lime" href="audit.html">Get a free check</a>
@@ -1078,6 +1081,9 @@ def spec_guides(k):
             f'<p class="lead">Hiring a {sp["name"].lower()} marketing agency? Start with these guides.</p><div class="posts">{"".join(post_card(p) for p in ps)}</div></div></section>')
 
 
+SPEC_KICK = {"gynae": "Marketing agency for gynaecologists", "ivf": "Marketing agency for IVF and fertility clinics", "ortho": "Marketing agency for orthopaedic and spine surgeons", "dental": "Marketing agency for dentists and dental clinics"}
+
+
 def spec_page(k):
     sp = SPECS[k]
     msg = f"Hello Karunya Digital, I'm a {sp['who']} and I'd like to talk about reels and marketing for my clinic."
@@ -1099,7 +1105,7 @@ def spec_page(k):
  <div class="wrap spec-hero-grid">
   <div>
    <p class="crumb hero-fade d1"><a href="index.html#specialties">Specialties</a> / {sp["name"]}</p>
-   <h1 class="hero-fade d1">{sp["h1"]}</h1>
+   <h1 class="hero-fade d1"><span class="h1-kick">{SPEC_KICK.get(k, "")}</span>{sp["h1"]}</h1>
    <p class="hero-fade d2">{sp["lead"]}</p>
    <div class="cta-row hero-fade d3" style="display:flex;flex-wrap:wrap;gap:14px;margin-top:26px"><a class="btn btn-wa" href="{wa(msg)}" target="_blank" rel="noopener">{wa_icon()}Talk on WhatsApp</a><a class="btn btn-lime" href="audit.html">Get a free check</a></div>
   </div>
@@ -1185,7 +1191,7 @@ def services():
     ]
     faq_html = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in faq)
     body = f'''<main id="main">
-{page_hero("Everything a clinic needs, in one place.", "Five services, one team. You focus on patients; we handle how they find you.")}
+{page_hero("Everything a clinic needs, in one place.", "Five services, one team. You focus on patients; we handle how they find you.", "Digital marketing services for doctors")}
 <section class="sec light"><div class="wrap">{rows}</div></section>
 <section class="sec white" aria-labelledby="faq-h"><div class="wrap">
  <h2 id="faq-h">Questions doctors ask most</h2>
@@ -1210,7 +1216,7 @@ def work():
         else:
             cal += f'<div>{i}</div>'
     body = f'''<main id="main">
-{page_hero("Work you can see. Results you can count.", "Karunya Originals, reels for Karunya Exclusives doctors, and the formats behind every month of work.")}
+{page_hero("Work you can see. Results you can count.", "Karunya Originals, reels for Karunya Exclusives doctors, and the formats behind every month of work.", "Healthcare marketing work for doctors")}
 {originals()}
 <section class="sec profiles-sec" aria-labelledby="w0"><div class="wrap">
  <p class="og-tag lt">Karunya Exclusives</p>
@@ -1259,7 +1265,7 @@ def about():
     vh = "".join(f'<div class="value"><h3>{t}</h3><p>{d}</p></div>' for t, d in values)
     body = f'''<main id="main">
 <section class="ghat-wrap" aria-labelledby="ab-h">
- <div class="ghat-cap"><div class="wrap" style="padding-top:clamp(100px,12vw,140px)"><h1 id="ab-h" class="hero-fade d1" style="font-size:clamp(2.4rem,5vw,4.4rem);max-width:12em">From the ghats of Kashi, for doctors across India.</h1></div></div>
+ <div class="ghat-cap"><div class="wrap" style="padding-top:clamp(100px,12vw,140px)"><h1 id="ab-h" class="hero-fade d1" style="font-size:clamp(2.4rem,5vw,4.4rem);max-width:12em"><span class="h1-kick">About Karunya Digital, Varanasi</span>From the ghats of Kashi, for doctors across India.</h1></div></div>
  {ghat()}
 </section>
 
@@ -1312,7 +1318,7 @@ def contact():
     needs = ["Reels", "Google profile", "SEO / website", "Content calendar", "Branding", "Not sure yet"]
     chips = "".join(f'<label><input type="checkbox" name="need" value="{n}"><span>{n}</span></label>' for n in needs)
     body = f'''<main id="main">
-{page_hero("Let's talk.", "One message is enough. We'll call you, understand your practice, and suggest what's right for your clinic.")}
+{page_hero("Let's talk.", "One message is enough. We'll call you, understand your practice, and suggest what's right for your clinic.", "Contact Karunya Digital, Varanasi")}
 <section class="sec light"><div class="wrap contact-grid">
  <div>
   <a class="big-wa" href="{wa()}" target="_blank" rel="noopener"><span>The fastest way</span><strong>Send us a WhatsApp message</strong><span class="num">{wa_icon(24)}{WA_TXT}</span></a>
@@ -1361,7 +1367,7 @@ def legal(kind):
         body = f"""<h2>About these terms</h2><p>By using karunyadigital.online you agree to these terms. Karunya Digital is based at {ADDR}.</p>
 <h2>Our services</h2><p>We provide social media content, Google Business Profile management, SEO, websites and branding for doctors and hospitals. The exact work, price and timeline for each client are confirmed in writing before we start.</p>
 <h2>Approvals</h2><p>No content is published without the client's approval. Clients are responsible for the medical accuracy of what they approve, and we plan every post around the NMC's Guidelines on Ethical Advertising and Public Communication.</p>
-<h2>Payments</h2><p>Plans are billed monthly in advance unless agreed otherwise in writing. Prices on this website are in Indian rupees.</p>
+<h2>Payments</h2><p>Plans are billed monthly in advance unless agreed otherwise in writing. All amounts are in Indian rupees.</p>
 <h2>Content on this website</h2><p>Articles on this website are general information for doctors and are not legal or medical advice. Logos, illustrations, videos and text on this website belong to Karunya Digital or are used with permission.</p>
 <h2>Contact</h2><p>Questions about these terms: WhatsApp {WA_TXT} or call {CALL_TXT}. Last updated: 2 November 2026.</p>"""
     main = f'''<main id="main">{page_hero(h1, intro)}<section class="sec light"><div class="wrap" style="max-width:820px"><article class="prose">{body}</article></div></section></main>'''
@@ -1377,8 +1383,9 @@ for _p in POSTS:
 BANNED = ["apna hospital", "golden hospital", "aaha rani", "asha rani", "muzammil", "mujammil", "muzzamil"]
 for fn, html in [(city_slug(k) + ".html", city_page(k)) for k in CITY_PAGES] + [(k + ".html", service_page(k)) for k in SVC_PAGES] + [(VNS_SLUG + ".html", varanasi_page()), ("index.html", home()), ("audit.html", audit_page()), ("404.html", page404()), ("services.html", services()), ("work.html", work()), ("about.html", about()), ("contact.html", contact()), ("privacy.html", legal("privacy")), ("terms.html", legal("terms"))]:
     open(os.path.join(OUT, fn), "w").write(html)
+_LM = {q["slug"] + ".html": str(q.get("date", ""))[:10] for q in POSTS if q.get("date")}
 pages = ["", VNS_SLUG + ".html"] + [city_slug(k) + ".html" for k in CITY_PAGES] + [k + ".html" for k in SVC_PAGES] + [SPECS[k]["file"] for k in SPECS] + ["blog.html"] + [p["slug"] + ".html" for p in POSTS] + ["audit.html", "services.html", "work.html", "about.html", "contact.html", "privacy.html", "terms.html"]
-open(os.path.join(OUT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>https://karunyadigital.online/{p}</loc><lastmod>{datetime.date.today().isoformat()}</lastmod></url>" for p in pages) + "</urlset>")
+open(os.path.join(OUT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>https://karunyadigital.online/{p}</loc><lastmod>{_LM.get(p, datetime.date.today().isoformat())}</lastmod></url>" for p in pages) + "</urlset>")
 for _f in glob.glob(os.path.join(OUT, "*.html")):
     _t = open(_f).read().lower()
     for _b in BANNED:
