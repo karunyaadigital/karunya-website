@@ -47,6 +47,7 @@ Volumes are monthly Google searches in India (research on 1 Nov 2026). Low = und
 | 2026-12-01 | skin clinic marketing agency in varanasi | blog-skin-clinic-marketing-agency-in-varanasi |
 | 2026-12-03 | pediatrician marketing agency | blog-pediatrician-marketing-agency |
 | 2026-12-05 | digital marketing agency for doctors in jaunpur | blog-digital-marketing-agency-for-doctors-in-jaunpur |
+| 2026-12-07 | digital marketing agency in mirzapur for doctors | blog-digital-marketing-agency-in-mirzapur-for-doctors |
 
 ## Focus (owner, 7 Nov 2026)
 Only agency-hiring keywords from now on: what people type when they look for, compare or hire a digital marketing agency. Older general-topic ideas are kept at the bottom for reference only, not as primary keywords.
@@ -132,8 +133,11 @@ Only agency-hiring keywords from now on: what people type when they look for, co
 | pediatrician seo agency in lucknow | ? | Found 3 Dec: Lucknow; city + paediatric SEO variant; Maps timings/emergency hours |
 | nursing home marketing agency in jaunpur | ? | Found 5 Dec: Jaunpur; medical college 550-bed plan on OPD building, 120 beds now, handover promised 28 Feb 2027 (Amar Ujala, 25 Sep 2026) |
 | dental clinic marketing agency in jaunpur | ? | Found 5 Dec: Jaunpur + dental; Hindi "dant ka doctor" searches; NDC 14 Oct advisory |
-| digital marketing agency in mirzapur for doctors | ? | Found 5 Dec: Mirzapur; Purvanchal district guide series (Jaunpur done); remote Varanasi agency angle |
 | healthcare marketing agency for december core update | ? | Found 5 Dec: India-wide; Google preannounced Dec 2026 core update for longer/complex questions (SEJ, 24 Nov); agency audit intent |
+| digital marketing agency in sonbhadra for doctors | ? | Found 7 Dec: Sonbhadra; next Purvanchal district guide (Jaunpur, Mirzapur done); patients travel to Varanasi/Mirzapur |
+| doctor marketing agency in bhadohi | ? | Found 7 Dec: Bhadohi; small district between Varanasi and Prayagraj; Hindi-first Maps searches |
+| gynaecologist marketing agency in mirzapur | ? | Found 7 Dec: Mirzapur + gynae; MVASMC awaiting NMC recognition for OBG PG seats (Amar Ujala, 19 Sep 2026); PCPNDT + NMC |
+| healthcare marketing agency in vindhyachal mandal | ? | Found 7 Dec: regional (Mirzapur, Sonbhadra, Bhadohi); divisional-hospital catchment; remote Varanasi agency |
 
 ## Old backlog (reference only, not primary keywords)
 | Keyword | Volume | Notes / angle |
