@@ -646,6 +646,23 @@ def home():
  </div>
 </section>
 
+<section class="sec light dr-review" aria-labelledby="drr-h">
+ <div class="wrap drr-grid">
+  <div class="drr-stage rv">
+   {reel("harshit-review", "Dr. Harshit Singh", "Gynaecologist, Darbhanga", cls="drr-reel")}
+  </div>
+  <div class="drr-copy">
+   <p class="og-tag lt rv">In a doctor's own words</p>
+   <h2 id="drr-h" class="rv">“They understand what we need, and they deliver it on time.”</h2>
+   <p class="lead rv">Dr. Harshit Singh, a gynaecologist we work with, on what it is like to work with Ankita, Bhanu and the Karunya team. Tap “Sound on” to hear it from her.</p>
+   <ul class="drr-pts rv">
+    <li>Social media management</li><li>Overall coordination</li><li>Timely support</li>
+   </ul>
+   <a class="btn btn-lime rv" style="margin-top:26px" href="{wa("Hello Karunya Digital, I watched Dr. Harshit Singh's video on your website. I'd like to talk about my clinic.")}" target="_blank" rel="noopener">{wa_icon(18)}Talk to the same team</a>
+  </div>
+ </div>
+</section>
+
 <section class="sec light story" id="journey" aria-labelledby="story-h">
  <div class="wrap">
   <h2 id="story-h" class="rv">One night. One patient. One search.</h2>
