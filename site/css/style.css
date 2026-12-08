@@ -1465,3 +1465,7 @@ a:hover .svc-art .swatch,.svc-detail:hover .svc-art .swatch{translate:0 -8px}
   .drr-grid{grid-template-columns:1fr}
   .drr-stage{order:2}
 }
+/* designed cover over a reel until it actually plays */
+.reel-cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;pointer-events:none;transition:opacity .35s ease}
+.reel-frame.is-playing .reel-cover{opacity:0}
+.reel-frame .sound{z-index:2}

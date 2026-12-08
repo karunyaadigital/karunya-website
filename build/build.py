@@ -212,9 +212,11 @@ def footer():
 '''
 
 
-def reel(src, name, sub, auto=True, cls=""):
+def reel(src, name, sub, auto=True, cls="", cover=None):
+    poster = f"media/{cover}" if cover else f"media/{src}.jpg"
+    cover_img = f'<img class="reel-cover" src="media/{cover}" alt="{name} video cover" loading="lazy" decoding="async">' if cover else ""
     return f'''<figure class="reel {cls}">
- <div class="reel-frame"><video src="media/{src}.mp4" poster="media/{src}.jpg" muted loop playsinline preload="none" {"data-auto" if auto else ""} aria-label="{name}"></video>
+ <div class="reel-frame"><video src="media/{src}.mp4" poster="{poster}" muted loop playsinline preload="none" {"data-auto" if auto else ""} aria-label="{name}"></video>{cover_img}
  <button class="sound" type="button" data-sound aria-pressed="false">{SOUND}<span>Sound on</span></button></div>
  <figcaption><b>{name}</b><span>{sub}</span></figcaption>
 </figure>'''
@@ -649,7 +651,7 @@ def home():
 <section class="sec light dr-review" aria-labelledby="drr-h">
  <div class="wrap drr-grid">
   <div class="drr-stage rv">
-   {reel("harshit-review", "Dr. Harshit Singh", "Gynaecologist, Darbhanga", cls="drr-reel")}
+   {reel("harshit-review", "Dr. Harshit Singh", "Gynaecologist, Darbhanga", cls="drr-reel", cover="harshit-review-cover.jpg")}
   </div>
   <div class="drr-copy">
    <p class="og-tag lt rv">In a doctor's own words</p>

@@ -114,6 +114,14 @@
   /* reels: play muted while visible; one sound at a time */
   function safePlay(v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
   var reels = document.querySelectorAll("video[data-auto]");
+  /* designed cover stays on top until the video is really playing */
+  document.querySelectorAll(".reel-cover").forEach(function (img) {
+    var v = img.parentNode.querySelector("video"), fr = img.parentNode;
+    v.addEventListener("playing", function () { fr.classList.add("is-playing"); });
+    v.addEventListener("timeupdate", function () { if (v.currentTime > 0.05) fr.classList.add("is-playing"); });
+    v.addEventListener("pause", function () { fr.classList.remove("is-playing"); });
+    v.addEventListener("waiting", function () { if (v.currentTime < 0.05) fr.classList.remove("is-playing"); });
+  });
   if ("IntersectionObserver" in window && !reduce) {
     var vIO = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
