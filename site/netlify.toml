@@ -1,3 +1,383 @@
 [build]
   publish = "."
   command = ""
+
+# SEO: one address per page. Extensionless URLs 301 to the .html version (the canonical).
+[[redirects]]
+  from = "/about"
+  to = "/about.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/audit"
+  to = "/audit.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog"
+  to = "/blog.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog-bio-for-doctors-on-instagram"
+  to = "/blog-bio-for-doctors-on-instagram.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog-dental-clinic-marketing-agency-in-varanasi"
+  to = "/blog-dental-clinic-marketing-agency-in-varanasi.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog-dental-clinic-marketing-ideas"
+  to = "/blog-dental-clinic-marketing-ideas.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog-dental-marketing-agency-india"
+  to = "/blog-dental-marketing-agency-india.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog-digital-marketing-agency-cost-for-doctors"
+  to = "/blog-digital-marketing-agency-cost-for-doctors.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog-digital-marketing-agency-for-clinics-in-varanasi"
+  to = "/blog-digital-marketing-agency-for-clinics-in-varanasi.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog-digital-marketing-agency-for-doctors"
+  to = "/blog-digital-marketing-agency-for-doctors.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog-digital-marketing-agency-for-doctors-in-jaunpur"
+  to = "/blog-digital-marketing-agency-for-doctors-in-jaunpur.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog-digital-marketing-agency-for-doctors-in-lucknow"
+  to = "/blog-digital-marketing-agency-for-doctors-in-lucknow.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog-digital-marketing-agency-for-doctors-in-patna"
+  to = "/blog-digital-marketing-agency-for-doctors-in-patna.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog-digital-marketing-agency-for-hospitals-in-varanasi"
+  to = "/blog-digital-marketing-agency-for-hospitals-in-varanasi.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog-digital-marketing-agency-for-nursing-homes"
+  to = "/blog-digital-marketing-agency-for-nursing-homes.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog-digital-marketing-agency-in-gorakhpur"
+  to = "/blog-digital-marketing-agency-in-gorakhpur.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog-digital-marketing-agency-in-kanpur-for-doctors"
+  to = "/blog-digital-marketing-agency-in-kanpur-for-doctors.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog-digital-marketing-agency-in-mirzapur-for-doctors"
+  to = "/blog-digital-marketing-agency-in-mirzapur-for-doctors.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog-digital-marketing-agency-in-prayagraj"
+  to = "/blog-digital-marketing-agency-in-prayagraj.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog-digital-marketing-agency-in-varanasi"
+  to = "/blog-digital-marketing-agency-in-varanasi.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog-digital-marketing-for-doctors-india"
+  to = "/blog-digital-marketing-for-doctors-india.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog-digital-marketing-packages-for-doctors"
+  to = "/blog-digital-marketing-packages-for-doctors.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog-freelancer-vs-agency-for-doctors"
+  to = "/blog-freelancer-vs-agency-for-doctors.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog-google-business-profile-for-doctors"
+  to = "/blog-google-business-profile-for-doctors.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog-google-reviews-for-doctors-nmc"
+  to = "/blog-google-reviews-for-doctors-nmc.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog-gynaecologist-marketing-agency"
+  to = "/blog-gynaecologist-marketing-agency.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog-healthcare-marketing-agency"
+  to = "/blog-healthcare-marketing-agency.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog-healthcare-marketing-agency-in-india"
+  to = "/blog-healthcare-marketing-agency-in-india.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog-healthcare-marketing-agency-in-purvanchal"
+  to = "/blog-healthcare-marketing-agency-in-purvanchal.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog-hospital-marketing-agency"
+  to = "/blog-hospital-marketing-agency.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog-hospital-seo-agency"
+  to = "/blog-hospital-seo-agency.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog-how-to-choose-digital-marketing-agency-for-clinic"
+  to = "/blog-how-to-choose-digital-marketing-agency-for-clinic.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog-instagram-marketing-agency-for-doctors"
+  to = "/blog-instagram-marketing-agency-for-doctors.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog-ivf-clinic-marketing-agency"
+  to = "/blog-ivf-clinic-marketing-agency.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog-medical-marketing-agency"
+  to = "/blog-medical-marketing-agency.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog-nmc-new-guidelines-doctors-social-media"
+  to = "/blog-nmc-new-guidelines-doctors-social-media.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog-nmc-penalties-for-doctors-advertising"
+  to = "/blog-nmc-penalties-for-doctors-advertising.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog-orthopaedic-doctor-marketing-agency"
+  to = "/blog-orthopaedic-doctor-marketing-agency.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog-pediatrician-marketing-agency"
+  to = "/blog-pediatrician-marketing-agency.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog-seo-agency-for-doctors"
+  to = "/blog-seo-agency-for-doctors.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog-seo-agency-for-doctors-in-varanasi"
+  to = "/blog-seo-agency-for-doctors-in-varanasi.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog-seo-for-doctors"
+  to = "/blog-seo-for-doctors.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog-skin-clinic-marketing-agency-in-varanasi"
+  to = "/blog-skin-clinic-marketing-agency-in-varanasi.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog-social-media-agency-for-doctors"
+  to = "/blog-social-media-agency-for-doctors.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog-social-media-marketing-agency-for-hospitals"
+  to = "/blog-social-media-marketing-agency-for-hospitals.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/contact"
+  to = "/contact.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/dental"
+  to = "/dental.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/google-business-profile-management-for-doctors"
+  to = "/google-business-profile-management-for-doctors.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/gynae"
+  to = "/gynae.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/healthcare-marketing-agency-gorakhpur"
+  to = "/healthcare-marketing-agency-gorakhpur.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/healthcare-marketing-agency-lucknow"
+  to = "/healthcare-marketing-agency-lucknow.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/healthcare-marketing-agency-meerut"
+  to = "/healthcare-marketing-agency-meerut.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/healthcare-marketing-agency-patna"
+  to = "/healthcare-marketing-agency-patna.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/healthcare-marketing-agency-prayagraj"
+  to = "/healthcare-marketing-agency-prayagraj.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/healthcare-marketing-agency-varanasi"
+  to = "/healthcare-marketing-agency-varanasi.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/instagram-reels-for-doctors"
+  to = "/instagram-reels-for-doctors.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/ivf"
+  to = "/ivf.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/ortho"
+  to = "/ortho.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/privacy"
+  to = "/privacy.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/seo-services-for-doctors"
+  to = "/seo-services-for-doctors.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services"
+  to = "/services.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/terms"
+  to = "/terms.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/work"
+  to = "/work.html"
+  status = 301
+  force = true
+
