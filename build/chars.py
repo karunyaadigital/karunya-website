@@ -74,7 +74,11 @@ def _arm(side, pose, c, hand_extra=""):
          f'<path d="{d}" fill="none" stroke="{sleeve}" stroke-width="14" stroke-linecap="round"/>'
          f'<circle cx="{hx}" cy="{hy}" r="8" fill="{skin}" stroke="{INK}" stroke-width="{SW}"/>')
     if pose == "thumb":
-        g += f'<rect x="{hx - 3}" y="{hy - 20}" width="6" height="14" rx="3" fill="{skin}" stroke="{INK}" stroke-width="2.4"/>'
+        g = g.rsplit("<circle", 1)[0]  # drop the round hand, draw a fist instead
+        g += (f'<g transform="translate({hx} {hy}) rotate({-28 * sgn})">'
+              f'<rect x="-11" y="-6" width="22" height="15" rx="6" fill="{skin}" stroke="{INK}" stroke-width="2.4"/>'
+              f'<path d="M-9 -3 h18 M-9 2 h18" stroke="{INK}" stroke-width="1.6" opacity=".5"/>'
+              f'<rect x="{-13 if sgn > 0 else 5}" y="-20" width="8" height="17" rx="4" fill="{skin}" stroke="{INK}" stroke-width="2.4" transform="rotate({-18 if sgn > 0 else 18} {-9 if sgn > 0 else 9} -4)"/></g>')
     if pose == "phone":
         g += (f'<g class="ch-phone"><rect x="{hx - 11}" y="{hy - 30}" width="22" height="38" rx="5" fill="{NAVY}" stroke="{INK}" stroke-width="2.4"/>'
               f'<rect x="{hx - 8}" y="{hy - 26}" width="16" height="28" rx="3" fill="{BLUE}"/>'
@@ -92,13 +96,16 @@ def body(kind="asha", pose="stand", mood="neutral", arms=None, cls="", prop=""):
     back, front = _hair(c["hair"], c["skin"])
     if arms is None:
         arms = {"stand": ("down", "down"), "walk": ("down", "down"), "sit": ("fold", "fold"), "lean": ("hip", "down")}[pose]
+    LEG = "#2B4F86"  # trousers: a step lighter than navy so legs read on blue and navy backgrounds
+    LS = f'fill="{LEG}" stroke="{SKY}" stroke-width="2.4"'
+    shoe = f'<path d="M56 236 h24 v-7 h-24z M80 236 h24 v-7 h-24z" fill="{INK}" stroke="{SKY}" stroke-width="1.6"/>'
     legs = {
-        "stand": f'<rect x="60" y="178" width="17" height="56" rx="5" fill="{NAVY}" stroke="{INK}" stroke-width="{SW}"/><rect x="83" y="178" width="17" height="56" rx="5" fill="{NAVY}" stroke="{INK}" stroke-width="{SW}"/>'
-                 f'<path d="M56 236 h24 v-6 h-24z M80 236 h24 v-6 h-24z" fill="{INK}"/>',
-        "walk":  f'<g class="ch-leg a"><rect x="58" y="178" width="17" height="56" rx="5" fill="{NAVY}" stroke="{INK}" stroke-width="{SW}" transform="rotate(-10 66 178)"/></g>'
-                 f'<g class="ch-leg b"><rect x="85" y="178" width="17" height="56" rx="5" fill="{NAVY}" stroke="{INK}" stroke-width="{SW}" transform="rotate(12 93 178)"/></g>',
-        "sit":   f'<path d="M58 180 h44 v18 h-8 v34 h-16 v-34 h-12 v34 h-16 v-34 h8z" fill="{NAVY}" stroke="{INK}" stroke-width="{SW}" stroke-linejoin="round"/>',
-        "lean":  f'<rect x="62" y="178" width="17" height="56" rx="5" fill="{NAVY}" stroke="{INK}" stroke-width="{SW}" transform="rotate(-6 70 178)"/><rect x="84" y="178" width="17" height="56" rx="5" fill="{NAVY}" stroke="{INK}" stroke-width="{SW}" transform="rotate(14 92 178)"/>',
+        "stand": f'<rect x="60" y="178" width="17" height="56" rx="5" {LS}/><rect x="83" y="178" width="17" height="56" rx="5" {LS}/>{shoe}',
+        "walk":  f'<g class="ch-leg a"><rect x="58" y="178" width="17" height="56" rx="5" {LS} transform="rotate(-10 66 178)"/><path d="M54 236 h24 v-7 h-24z" fill="{INK}" stroke="{SKY}" stroke-width="1.6" transform="rotate(-10 66 178)"/></g>'
+                 f'<g class="ch-leg b"><rect x="85" y="178" width="17" height="56" rx="5" {LS} transform="rotate(12 93 178)"/><path d="M82 236 h24 v-7 h-24z" fill="{INK}" stroke="{SKY}" stroke-width="1.6" transform="rotate(12 93 178)"/></g>',
+        "sit":   f'<path d="M58 180 h44 v18 h-8 v34 h-16 v-34 h-12 v34 h-16 v-34 h8z" {LS} stroke-linejoin="round"/><path d="M50 236 h18 v-6 h-18z M76 236 h18 v-6 h-18z" fill="{INK}" stroke="{SKY}" stroke-width="1.6"/>',
+        "lean":  f'<rect x="62" y="178" width="17" height="56" rx="5" {LS} transform="rotate(-6 70 178)"/><rect x="84" y="178" width="17" height="56" rx="5" {LS} transform="rotate(14 92 178)"/>'
+                 f'<path d="M57 236 h24 v-7 h-24z" fill="{INK}" stroke="{SKY}" stroke-width="1.6" transform="rotate(-6 70 178)"/><path d="M82 236 h24 v-7 h-24z" fill="{INK}" stroke="{SKY}" stroke-width="1.6" transform="rotate(14 93 178)"/>',
     }[pose]
     if c["coat"]:
         torso = (f'<path d="M50 128 Q52 104 80 102 Q108 104 110 128 L112 186 H48Z" fill="{c["coat"]}" stroke="{INK}" stroke-width="{SW}" stroke-linejoin="round"/>'
