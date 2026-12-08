@@ -1,5 +1,6 @@
 """SVG art for the Karunya Digital site. Original illustrations drawn in code, brand palette only."""
 import math
+from chars import body as ch_body
 
 BLUE = "#0251B0"; NAVY = "#012A5E"; LIME = "#D1FF42"; SKY = "#B0E0E6"
 GREY = "#C7D1DD"; PAPER = "#F3F6FA"; WHITE = "#FFFFFF"
@@ -122,7 +123,12 @@ def hero_scene():
     # door + doctor
     dx = cx + cw / 2 - 28
     s.append(f'<path d="M{dx - 4} {base} v-80 a34 34 0 0 1 68 0 v80 z" fill="{LIME}" opacity=".95"/>')
-    s.append(doctor_figure(dx + 30, base, scale=0.92, skin=SKIN[0], coat=WHITE, hair=NAVY, cls="doc-wave"))
+    s.append(f'<g class="doc-wave" transform="translate({dx + 40} {base}) scale(1.05) translate(-80 -236)">{ch_body("asha", "stand", "happy", ("down", "wave"))}</g>')
+    # a patient who stopped: she found the doctor's reel on her phone
+    s.append(f'<g class="hero-sunita" transform="translate({dx - 230} {base}) scale(.92) translate(-80 -236)">{ch_body("sunita", "stand", "surprised", ("down", "phone"))}</g>'
+             f'<g class="hero-say"><rect x="{dx - 350}" y="{base - 292}" width="244" height="48" rx="14" fill="{WHITE}" stroke="{NAVY}" stroke-width="3"/>'
+             f'<path d="M{dx - 240} {base - 244} l10 16 l14 -16z" fill="{WHITE}" stroke="{NAVY}" stroke-width="3" stroke-linejoin="round"/><rect x="{dx - 239}" y="{base - 248}" width="24" height="6" fill="{WHITE}"/>'
+             f'<text x="{dx - 228}" y="{base - 260}" text-anchor="middle" font-family="Outfit,Arial,sans-serif" font-weight="700" font-size="22" fill="{NAVY}">Yahi doctor chahiye!</text></g>')
     s.append('</g>')
     s.append(building(1182, 190, 392, base, GREY, "#A9B8CB", awning=LIME, dish=True, seed=7, shop_h=90))
     s.append(building(1380, 220, 440, base, PAPER, "#CCD7E4", awning=SKY, tank=True, seed=8, shop_h=86))
@@ -191,7 +197,7 @@ def rickshaw():
             # seat/driver & passenger window
             f'<rect x="12" y="-80" width="50" height="34" rx="6" fill="{NAVY}" opacity=".88"/>'
             f'<circle cx="86" cy="-62" r="7" fill="{SKIN[1]}"/><path d="M76 -54 h20 l2 20 h-24 z" fill="{BLUE}"/>'
-            f'<circle cx="34" cy="-64" r="6" fill="{SKIN[2]}"/><path d="M26 -58 h16 l2 14 h-20 z" fill="{PAPER}"/>'
+            f'<g transform="translate(36 -46) scale(.3) translate(-80 -236)">{ch_body("arjun", "sit", "happy", ("fold", "wave"))}</g>'
             # headlight
             f'<circle class="headlight" cx="136" cy="-44" r="6" fill="{WHITE}"/><path class="beam" d="M142 -44 L230 -70 L230 -16 z" fill="{LIME}" opacity=".18"/>'
             # wheels
@@ -499,7 +505,12 @@ def journey(cls="journey", compact=False):
              f'<rect x="1046" y="178" width="28" height="10" rx="3" fill="{LIME}"/><rect x="1055" y="169" width="10" height="28" rx="3" fill="{LIME}"/>'
              f'<path d="M1044 270 v-40 a16 16 0 0 1 32 0 v40z" fill="{NAVY}"/>'
              f'<rect class="j-win" x="1004" y="210" width="22" height="22" rx="4" fill="{SKY}"/><rect class="j-win w2" x="1094" y="210" width="22" height="22" rx="4" fill="{SKY}"/></g>')
-    s.append(doctor_figure(1160, 270, scale=.62, skin=SKIN[1], coat=WHITE, hair=NAVY, cls="j-doc"))
+    s.append(f'<g class="j-doc" transform="translate(1160 270) scale(.5) translate(-80 -236)">{ch_body("asha", "stand", "happy", ("down", "wave"))}</g>')
+    # Dr. Asha's reel travels the whole path: phone-shaped frame with her face, on loop
+    s.append(f'<g class="j-trav"><g transform="translate(-20 -34)"><rect width="40" height="68" rx="9" fill="{NAVY}" stroke="{LIME}" stroke-width="3"/>'
+             f'<g transform="translate(20 36) scale(.22) translate(-80 -82)">{ch_body("asha", "stand", "happy")}</g>'
+             f'<circle cx="32" cy="60" r="6" fill="{LIME}"/><path d="M30 57 l5 3 l-5 3z" fill="{NAVY}"/></g>'
+             f'<animateMotion dur="9s" repeatCount="indefinite" path="{path}" keyPoints="0;0.3;0.3;0.7;0.7;1" keyTimes="0;0.25;0.35;0.6;0.7;1" calcMode="linear"/></g>')
     # traveller
     s.append(f'<circle r="7" fill="{LIME}"><animateMotion dur="7s" repeatCount="indefinite" path="{path}"/></circle>')
     s.append(f'<circle r="14" fill="{LIME}" opacity=".25"><animateMotion dur="7s" repeatCount="indefinite" path="{path}"/></circle>')

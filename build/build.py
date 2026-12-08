@@ -3,6 +3,7 @@ from art import *
 from specs import *
 from audit import *
 from team_art import TEAM, char
+from chars import c as ch, body as ch_body, k_mascot, bubble as ch_bub
 from home_page import street_scene, founder_art, heal_heard, ICON
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "site")
@@ -69,6 +70,7 @@ def head(title, desc, page):
 <link rel="preload" href="fonts/Waylimo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/figtree-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/chars.css">
 <script>document.documentElement.classList.add("js")</script>
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"ProfessionalService","@id":"https://karunyadigital.online/#org","name":"Karunya Digital","alternateName":["Karunya Digital Varanasi","Karunya Digital healthcare marketing agency"],"slogan":"Specializes in healthcare marketing","url":"https://karunyadigital.online/","description":"Healthcare digital marketing agency in Varanasi for doctors, clinics and hospitals across India: Instagram reels, Google Business Profile, SEO and doctor branding","logo":"https://karunyadigital.online/assets/icon-blue-512.png","image":"https://karunyadigital.online/assets/icon-blue-512.png","knowsAbout":["Social media management for doctors","Healthcare marketing","SEO for doctors","Google Business Profile","NMC advertising guidelines"],"founder":{{"@type":"Person","name":"Bhanu Pratap Rai","jobTitle":"Founder","sameAs":"{IG_FOUNDER}"}},"sameAs":["{IG_KARUNYA}"],"telephone":"{CALL}","openingHours":"Mo-Sa 10:00-19:00","address":{{"@type":"PostalAddress","streetAddress":"Taktakpur Road, Near Mahavir Mandir","addressLocality":"Varanasi","postalCode":"221001","addressRegion":"Uttar Pradesh","addressCountry":"IN"}},"areaServed":["Varanasi","Lucknow","Prayagraj","Kanpur","Gorakhpur","Meerut","Agra","Greater Noida","Patna","Uttar Pradesh","Bihar",{{"@type":"Country","name":"India"}}]}}</script>
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"WebSite","name":"Karunya Digital","alternateName":["Karunya Digital Varanasi","Karunya Digital healthcare marketing agency"],"url":"https://karunyadigital.online/"}}</script>
@@ -167,6 +169,7 @@ def footer_guides():
 def footer():
     return f'''<section class="cta-band" aria-labelledby="cta-h">
  <div class="lotus-wrap">{lotus()}</div>
+ <div class="cta-docs" aria-hidden="true">{ch("asha", "stand", "happy", ("down", "wave"), size=210)}{ch("arjun", "stand", "happy", ("thumb", "down"), size=200)}</div>
  <div class="cta-pins" aria-hidden="true">{CTA_PINS}</div>
  <div class="wrap">
   <h2 id="cta-h"><span class="sr">Let's make your clinic easy to find.</span><span aria-hidden="true">Let's make your</span><span class="cta-slot" aria-hidden="true">{CTA_WORDS}</span><span aria-hidden="true">easy to find.</span></h2>
@@ -204,6 +207,7 @@ def footer():
  {footer_guides()}
  <div class="f-bot"><div class="wrap"><span>© <span data-year>2026</span> Karunya Digital. Made with care in Kashi.</span><span><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · Every post goes live only after the doctor's approval.</span></div></div>
 </footer>
+<div class="dr-walk" aria-hidden="true"><div class="dr-walk-line"></div><div class="dr-walk-fig"><span class="dr-walk-say"></span>{ch("arjun", "walk", "happy", ("down", "down"), size=84, cls="dr-walk-svg")}</div></div>
 <a class="wa-float" href="{wa()}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">{wa_icon(26)}<span>Chat on WhatsApp</span></a>
 {popup()}
 <script src="js/main.js" defer></script>
@@ -222,9 +226,14 @@ def reel(src, name, sub, auto=True, cls="", cover=None):
 </figure>'''
 
 
-def page_hero(h1, p, kick=""):
+def page_hero(h1, p, kick="", doc=None):
+    """doc: (kind, pose, mood, arms, say) adds a character standing on the skyline at the right."""
     kick = f'<span class="h1-kick">{kick}</span> ' if kick else ""
-    return f'''<section class="page-hero"><div class="wrap"><h1 class="hero-fade d1">{kick}{h1}</h1><p class="hero-fade d2">{p}</p></div>{skyline_strip()}</section>'''
+    fig = ""
+    if doc:
+        kind, pose, mood, arms, say = doc
+        fig = f'<div class="ph-doc" aria-hidden="true">{ch_bub(say, 190, "right", "on")}{ch(kind, pose, mood, arms, size=230)}</div>'
+    return f'''<section class="page-hero"><div class="wrap"><h1 class="hero-fade d1">{kick}{h1}</h1><p class="hero-fade d2">{p}</p></div>{skyline_strip()}{fig}</section>'''
 
 
 def ticker():
@@ -275,11 +284,11 @@ def totals_section():
                   f'<span class="st-name">{sp["name"]}</span>'
                   f'<span class="st-sub">Reels, Google profile and plan</span>'
                   f'<span class="go">Explore</span></a>')
-    return f'''<section class="sec blue totals" id="specialties" aria-labelledby="tot-h">
+    return f'''<section class="sec blue totals" id="specialties" aria-labelledby="tot-h" data-say="Itne log humein dekh chuke hain!">
  <div class="wrap">
   <p class="og-tag rv">Numbers that speak for themselves</p>
   <div class="tot-head">
-   <p class="tot-big"><span data-count="{STATS["views_cr"]}" data-suffix=" crore+">{STATS["views_cr"]} crore+</span></p>
+   <div class="tot-bigwrap"><div class="tot-docs rv" aria-hidden="true">{ch("asha", "sit", "proud", ("fold", "fold"), size=150)}{ch("arjun", "sit", "happy", ("fold", "thumb"), size=150)}</div><p class="tot-big"><span data-count="{STATS["views_cr"]}" data-suffix=" crore+">{STATS["views_cr"]} crore+</span></p></div>
    <div>
     <h2 id="tot-h" class="rv">views of our doctors on Instagram and Google.</h2>
     <p class="lead rv">Real families in real cities, watching our doctors explain, and then calling their clinics.</p>
@@ -298,7 +307,7 @@ def totals_section():
 
 
 def bridge_section():
-    return f'''<section class="sec dark bridge-sec" aria-labelledby="br-h">
+    return f'''<section class="sec dark bridge-sec" aria-labelledby="br-h" data-say="Reel se clinic tak ka rasta.">
  <div class="wrap">
   <h2 id="br-h" class="rv">One reel. Thousands of people. One patient at your clinic.</h2>
   <p class="lead rv">This is how patients find doctors today: they watch a reel, share it, people in the city join in, they search on Google, and they walk into your clinic.</p>
@@ -336,6 +345,7 @@ def audit_page():
     <svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="84" fill="none" stroke="rgba(176,224,230,.2)" stroke-width="14"/><circle class="demo-arc" cx="100" cy="100" r="84" fill="none" stroke="#D1FF42" stroke-width="14" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" transform="rotate(-90 100 100)"/></svg>
     <span class="demo-n">?</span>
     <span class="chip c1">Google</span><span class="chip c2">Instagram</span><span class="chip c3">Reviews</span>
+    <div class="a-doc">{ch_bub("2 minute, bas. Main saath hoon.", 170, "left", "on")}{ch("arjun", "lean", "happy", ("hip", "point"), size=190)}</div>
    </div>
   </div>
   <form id="start" class="a-startcard hero-fade d2" novalidate>
@@ -544,9 +554,11 @@ def home():
          "We stay. A dedicated team, work you can see every week, and a clear report every month showing your views, calls and direction requests."),
     ]
     rows = ""
+    talk_ch = {"ortho": ("arjun", "worried", ("hip", "down")), "gynaec": ("asha", "worried", ("fold", "down")), "pulmo": ("meera", "surprised", ("down", "phone")), "ivf": ("asha", "worried", ("down", "point"))}
     for kind, q, a in talk:
+        tk, tm, ta = talk_ch[kind]
         rows += f'''<div class="talk-row">
-  <div class="say d"><span class="pre avatar-w">{avatar(kind)}</span><p class="bubble pre">{q}</p></div>
+  <div class="say d"><span class="pre avatar-w ch-w">{ch(tk, "stand", tm, ta, size=120)}</span><p class="bubble pre">{q}</p></div>
   <div class="say k"><img class="avatar pre" src="assets/k-blue.png" alt="" width="88" height="88"><p class="bubble pre">{a}</p></div>
  </div>'''
 
@@ -557,7 +569,8 @@ def home():
         ("calendar", "Content calendar & reports", "Your month planned in one PDF, plus proposals, forms and competitor reports."),
         ("brand", "Doctor branding", "Your colours, profile and look, consistent on every platform."),
     ]
-    svc_rows = "".join(f'''<a class="svc-row" href="services.html#{k}"><div><h3>{t}</h3><span class="go">See details</span></div><p>{d}</p>{icon(k)}</a>''' for k, t, d in svcs)
+    peek = {"reels": ("asha", "happy", ("down", "phone")), "gmb": ("arjun", "happy", ("point", "down")), "ads": ("meera", "neutral", ("down", "hip")), "calendar": ("arjun", "proud", ("fold", "fold")), "brand": ("asha", "wink", ("down", "thumb"))}
+    svc_rows = "".join(f'''<a class="svc-row rv" href="services.html#{k}"><div><h3>{t}</h3><span class="go">See details</span></div><p>{d}</p><span class="svc-ico">{icon(k)}<span class="svc-doc">{ch(*peek[k][:1], "stand", peek[k][1], peek[k][2], size=118)}</span></span></a>''' for k, t, d in svcs)
 
     steps = [
         ("Message us on WhatsApp", "Tell us your speciality, your city and what's happening right now."),
@@ -576,6 +589,8 @@ def home():
     faces_html = "".join(f'<figure class="face"><span class="ex-badge">Karunya Exclusive</span><img src="media/{f}.jpg" alt="{n}" width="600" height="750" loading="lazy"><figcaption><b>{n}</b>{f"<small class=deg>{DEG[n]}</small>" if n in DEG else ""}<span>{s}</span></figcaption></figure>' for f, n, s in faces)
 
     phone = f'''<div class="phone-x" data-phone data-state="1" aria-hidden="true">
+ <div class="story-sunita" aria-hidden="true">{ch("sunita", "stand", "worried", ("down", "phone"), size=200, cls="su su1")}{ch("sunita", "stand", "surprised", ("down", "phone"), size=200, cls="su su2")}{ch("sunita", "stand", "happy", ("down", "phone"), size=200, cls="su su3")}{ch("sunita", "stand", "happy", ("down", "wave"), size=200, cls="su su4")}</div>
+
  <div class="px-screen">
   <div class="px-status"><span>11:40</span><span>●●● 4G</span></div>
   <div class="px-s px-s1">
@@ -607,7 +622,7 @@ def home():
 </div>'''
 
     body = f'''<main id="main">
-<section class="hero" aria-labelledby="hero-h">
+<section class="hero" aria-labelledby="hero-h" data-say="Namaste! Main Dr. Arjun. Chalo, site ghoomte hain.">
  {street_scene()}
  <div class="h3-chips" aria-hidden="true">
   <span class="pill2 q1">{ICON["follow"]}New follower from Varanasi</span>
@@ -627,7 +642,7 @@ def home():
 </section>
 {ticker()}
 
-<section class="sec dark premiere" aria-labelledby="ad-h">
+<section class="sec dark premiere" aria-labelledby="ad-h" data-say="Yeh film dekho, 45 second.">
  <div class="pm-glow" aria-hidden="true"></div>
  <div class="wrap pm-grid">
   <div class="pm-copy">
@@ -648,7 +663,7 @@ def home():
  </div>
 </section>
 
-<section class="sec light dr-review" aria-labelledby="drr-h">
+<section class="sec light dr-review" aria-labelledby="drr-h" data-say="Dr. Harshit ki apni baat.">
  <div class="wrap drr-grid">
   <div class="drr-stage rv">
    {reel("harshit-review", "Dr. Harshit Singh", "Gynaecologist, Darbhanga", cls="drr-reel", cover="harshit-review-cover.jpg")}
@@ -665,7 +680,7 @@ def home():
  </div>
 </section>
 
-<section class="sec light story" id="journey" aria-labelledby="story-h">
+<section class="sec light story" id="journey" aria-labelledby="story-h" data-say="Sunita ki raat, mere clinic tak.">
  <div class="wrap">
   <h2 id="story-h" class="rv">One night. One patient. One search.</h2>
   <p class="lead rv">Every day, someone in your city looks for a doctor exactly like this. This story could be about your clinic.</p>
@@ -685,7 +700,7 @@ def home():
 
 {bridge_section()}
 
-<section class="sec dark hh-sec" aria-labelledby="hh-h"><div class="wrap">
+<section class="sec dark hh-sec" aria-labelledby="hh-h" data-say="Aap heal karo, hum sunaate hain."><div class="wrap">
  <p class="og-tag rv" style="justify-content:center">What we do</p>
  <h2 id="hh-h" class="rv">Your care, heard across your city.</h2>
  <div class="bm2">{heal_heard()}</div>
@@ -694,7 +709,7 @@ def home():
 
 {originals()}
 
-<section class="sec profiles-sec" aria-labelledby="reels-h">
+<section class="sec profiles-sec" aria-labelledby="reels-h" data-say="Mere saathi doctors.">
  <div class="wrap">
   <p class="og-tag lt rv">Karunya Exclusives</p>
   <h2 id="reels-h" class="rv">The doctors who trust us</h2>
@@ -715,7 +730,7 @@ def home():
  </div>
 </section>
 
-<section class="sec blue testi" aria-labelledby="testi-h">
+<section class="sec blue testi" aria-labelledby="testi-h" data-say="NMC rules? Tension mat lo.">
  <div class="wrap testi-grid">
   {reel("manisha-twins", "Dr. Manisha Chaudhary, Meerut", "Normal delivery with twins, explained simply", cls="big")}
   <div>
@@ -727,7 +742,7 @@ def home():
  </div>
 </section>
 
-<section class="sec light" aria-labelledby="talk-h">
+<section class="sec light" aria-labelledby="talk-h" data-say="Yeh sawaal maine bhi pooche the.">
  <div class="wrap">
   <h2 id="talk-h" class="rv">We know what you're thinking.</h2>
   <p class="lead rv">Doctors tell us these four things most often. Here's our answer.</p>
@@ -736,7 +751,7 @@ def home():
 </section>
 
 
-<section class="sec light duo-sec" aria-labelledby="duo-h">
+<section class="sec light duo-sec" aria-labelledby="duo-h" data-say="Team game hai yeh.">
  <div class="wrap">
   <p class="og-tag lt rv">Doctor &times; Karunya</p>
   <h2 id="duo-h" class="rv">Personal branding is a team game.</h2>
@@ -747,7 +762,7 @@ def home():
     <li>Sharing the real questions patients ask</li>
     <li>Speaking on camera, in your own style</li>
     <li>Approving every post</li></ul></div>
-   <div class="duo-mid" aria-hidden="true"><b>Dr.</b><em>&times;</em><b>K</b><i></i></div>
+   <div class="duo-mid duo-hi5" aria-hidden="true">{ch("asha", "stand", "happy", ("down", "hi5"), size=150)}{k_mascot(96)}<i></i></div>
    <div class="duo-col us rv"><h3>Our part</h3><ul>
     <li>Topic research and scripts</li>
     <li>Shoot guidance, editing and captions</li>
@@ -761,14 +776,14 @@ def home():
 
 {team()}
 
-<section class="sec dark" aria-labelledby="svc-h">
+<section class="sec dark" aria-labelledby="svc-h" data-say="Sab kuch ek team se.">
  <div class="wrap">
   <h2 id="svc-h" class="rv">Everything a clinic needs, from one team.</h2>
   <div class="svc-list">{svc_rows}</div>
  </div>
 </section>
 
-<section class="sec light" aria-labelledby="proc-h">
+<section class="sec light" aria-labelledby="proc-h" data-say="Bas 4 steps.">
  <div class="wrap">
   <h2 id="proc-h" class="rv">How we get started</h2>
   <p class="lead rv">Four simple steps. All you do is send the first message and approve each month.</p>
@@ -784,7 +799,7 @@ def home():
 
 {home_faq()}
 
-<section class="sec white seo-sec" aria-labelledby="seo-h"><div class="wrap seo-grid">
+<section class="sec white seo-sec" aria-labelledby="seo-h" data-say="Ab WhatsApp karo!"><div class="wrap seo-grid">
  <h2 id="seo-h" class="rv">A social media and marketing agency for doctors</h2>
  <div class="rv">
   <p>Karunya Digital is a <b>healthcare marketing agency</b> that works only with doctors and hospitals. We handle <b>social media management for doctors</b>, Instagram reels, Google Business Profile and SEO, within the new NMC rules, so patients in your city find you easily.</p>
@@ -814,7 +829,7 @@ HOME_FAQ = [
 
 def home_faq():
     rows = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in HOME_FAQ)
-    return f'''<section class="sec light" id="faq" aria-labelledby="hfaq-h"><div class="wrap">
+    return f'''<section class="sec light" id="faq" aria-labelledby="hfaq-h" data-say="Aapke sawaal, hamare jawab."><div class="wrap">
  <p class="og-tag lt rv">Before you message us</p>
  <h2 id="hfaq-h" class="rv">Questions doctors ask us first.</h2>
  <div class="faq rv">{rows}</div>
@@ -848,7 +863,7 @@ def varanasi_page():
     guide_cards = "".join(post_card(q) for q in guides)
     faq_html = "".join(f'<p><strong>{_html.escape(q)}</strong><br>{_html.escape(a)}</p>' for q, a in VNS_FAQ)
     body = f"""<main id="main">
-{page_hero("Healthcare digital marketing agency in Varanasi", "Karunya Digital helps doctors, dentists, clinics and hospitals in Varanasi get found on Google, Instagram and YouTube. One healthcare-only team on Taktakpur Road. You approve every post.")}
+{page_hero(doc=("asha", "stand", "happy", ("down", "wave"), "Banaras ki apni team."), h1="Healthcare digital marketing agency in Varanasi", p="Karunya Digital helps doctors, dentists, clinics and hospitals in Varanasi get found on Google, Instagram and YouTube. One healthcare-only team on Taktakpur Road. You approve every post.")}
 <section class="sec light" aria-labelledby="v1-h"><div class="wrap about-grid">
  <div>
   <h2 id="v1-h">A digital marketing agency for doctors in Varanasi</h2>
@@ -889,7 +904,7 @@ def varanasi_page():
 NMC_LINE = "Every post is planned as patient education and checked against the NMC's Guidelines on Ethical Advertising and Public Communication (October 2026). Nothing goes live without your approval."
 SVC_PAGES = {
     "google-business-profile-management-for-doctors": {
-        "nav": "Google Business Profile for doctors", "svc": "gmb",
+        "nav": "Google Business Profile for doctors", "svc": "gmb", "doc": ("arjun", "stand", "happy", ("down", "point"), "Google par milna hai? Yahan se."),
         "title": "Google Business Profile Management for Doctors | Karunya Digital",
         "desc": "Google Business Profile management for doctors, clinics and hospitals: complete profile, weekly posts, review replies and a monthly report. NMC-safe.",
         "h1": "Google Business Profile management for doctors",
@@ -912,7 +927,7 @@ SVC_PAGES = {
         "related": ["blog-google-business-profile-for-doctors", "blog-google-reviews-for-doctors-nmc", "blog-seo-for-doctors"],
     },
     "instagram-reels-for-doctors": {
-        "nav": "Instagram Reels for doctors", "svc": "reels",
+        "nav": "Instagram Reels for doctors", "svc": "reels", "doc": ("asha", "stand", "happy", ("down", "phone"), "Camera se darr? Hum hain na."),
         "title": "Instagram Reels & Social Media for Doctors | Karunya Digital",
         "desc": "Instagram Reels and social media management for doctors: scripts, shoot guidance, editing, captions and posting. Patient education, NMC-safe.",
         "h1": "Instagram Reels and social media for doctors",
@@ -935,7 +950,7 @@ SVC_PAGES = {
         "related": ["blog-instagram-marketing-agency-for-doctors", "blog-social-media-agency-for-doctors", "blog-bio-for-doctors-on-instagram"],
     },
     "seo-services-for-doctors": {
-        "nav": "SEO services for doctors", "svc": "calendar",
+        "nav": "SEO services for doctors", "svc": "calendar", "doc": ("meera", "lean", "proud", ("hip", "thumb"), "Search mein upar, patients paas."),
         "title": "SEO Services for Doctors, Clinics & Hospitals | Karunya Digital",
         "desc": "SEO services for doctors, clinics and hospitals in India: local SEO, Google Business Profile, service pages and patient-education content. NMC-safe.",
         "h1": "SEO services for doctors, clinics and hospitals",
@@ -970,7 +985,7 @@ def service_page(slug):
     rel_cards = "".join(post_card(q) for q in rel)
     others = "".join(f'<li><a href="{k}.html">{v["nav"]}</a></li>' for k, v in SVC_PAGES.items() if k != slug) + "".join(f'<li><a href="{SPECS[k]["file"]}">{SPECS[k]["name"]} marketing</a></li>' for k in SPECS) + f'<li><a href="{VNS_SLUG}.html">Healthcare marketing agency in Varanasi</a></li>'
     body = f"""<main id="main">
-{page_hero(d["h1"], d["sub"])}
+{page_hero(d["h1"], d["sub"], doc=d.get("doc"))}
 <section class="sec light" aria-labelledby="s1-h"><div class="wrap about-grid">
  <div>
   <h2 id="s1-h">{d["h2"]}</h2>
@@ -1049,7 +1064,7 @@ def city_page(k):
     guide_line = f' Before you hire anyone, including us, read our <a href="{guide["slug"]}.html">guide to choosing a digital marketing agency in {c}</a>.' if guide else ""
     others = "".join(f'<li><a href="{city_slug(x)}.html">{v["city"]}</a></li>' for x, v in CITY_PAGES.items() if x != k) + f'<li><a href="{VNS_SLUG}.html">Varanasi</a></li>'
     body = f"""<main id="main">
-{page_hero(f"Healthcare digital marketing agency for doctors in {c}", f"Karunya Digital helps doctors, dentists, clinics and hospitals in {c} get found on Google, Instagram and YouTube. A healthcare-only team. You approve every post.")}
+{page_hero(doc=(["asha", "arjun", "meera"][len(c) % 3], "stand", "happy", ("down", "point"), f"{c} ke doctors, main yahan hoon."), h1=f"Healthcare digital marketing agency for doctors in {c}", p=f"Karunya Digital helps doctors, dentists, clinics and hospitals in {c} get found on Google, Instagram and YouTube. A healthcare-only team. You approve every post.")}
 <section class="sec light" aria-labelledby="c1-h"><div class="wrap about-grid">
  <div>
   <h2 id="c1-h">A digital marketing agency for doctors in {c}</h2>
@@ -1128,7 +1143,7 @@ def spec_page(k):
    <p class="hero-fade d2">{sp["lead"]}</p>
    <div class="cta-row hero-fade d3" style="display:flex;flex-wrap:wrap;gap:14px;margin-top:26px"><a class="btn btn-wa" href="{wa(msg)}" target="_blank" rel="noopener">{wa_icon()}Talk on WhatsApp</a><a class="btn btn-lime" href="audit.html">Get a free check</a></div>
   </div>
-  <div class="spec-hero-art">{spec_art(k)}</div>
+  <div class="spec-hero-art">{spec_art(k)}<div class="spec-doc" aria-hidden="true">{ch({"gynae": "asha", "ivf": "meera", "ortho": "arjun", "dental": "meera"}.get(k, "asha"), "stand", "happy", ("down", "wave"), size=190)}</div></div>
  </div>
  {skyline_strip()}
 </section>
@@ -1210,7 +1225,7 @@ def services():
     ]
     faq_html = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in faq)
     body = f'''<main id="main">
-{page_hero("Everything a clinic needs, in one place.", "Five services, one team. You focus on patients; we handle how they find you.", "Digital marketing services for doctors")}
+{page_hero("Everything a clinic needs, in one place.", "Five services, one team. You focus on patients; we handle how they find you.", "Digital marketing services for doctors", doc=("arjun", "lean", "happy", ("hip", "point"), "Paanch kaam, ek team."))}
 <section class="sec light"><div class="wrap">{rows}</div></section>
 <section class="sec white" aria-labelledby="faq-h"><div class="wrap">
  <h2 id="faq-h">Questions doctors ask most</h2>
@@ -1235,7 +1250,7 @@ def work():
         else:
             cal += f'<div>{i}</div>'
     body = f'''<main id="main">
-{page_hero("Work you can see. Results you can count.", "Karunya Originals, reels for Karunya Exclusives doctors, and the formats behind every month of work.", "Healthcare marketing work for doctors")}
+{page_hero(doc=("meera", "stand", "proud", ("down", "phone"), "Yeh sab asli doctors ka kaam hai."), h1="Work you can see. Results you can count.", p="Karunya Originals, reels for Karunya Exclusives doctors, and the formats behind every month of work.", kick="Healthcare marketing work for doctors")}
 {originals()}
 <section class="sec profiles-sec" aria-labelledby="w0"><div class="wrap">
  <p class="og-tag lt">Karunya Exclusives</p>
@@ -1303,6 +1318,7 @@ def about():
 
 <section class="sec dark founder" aria-labelledby="fd-h"><div class="wrap founder-grid">
  <div class="f-card rv">
+  <div class="f-docs" aria-hidden="true">{ch("asha", "stand", "happy", ("down", "wave"), size=150)}{ch("arjun", "stand", "happy", ("thumb", "down"), size=146)}</div>
   <div class="f-avatar">{founder_art("fa fa-about")}</div>
   <b>Bhanu Pratap Rai</b><span>Founder, Karunya Digital</span>
   {ig_btn(IG_FOUNDER, "bhanuhelpsdoctors")}
@@ -1337,7 +1353,7 @@ def contact():
     needs = ["Reels", "Google profile", "SEO / website", "Content calendar", "Branding", "Not sure yet"]
     chips = "".join(f'<label><input type="checkbox" name="need" value="{n}"><span>{n}</span></label>' for n in needs)
     body = f'''<main id="main">
-{page_hero("Let's talk.", "One message is enough. We'll call you, understand your practice, and suggest what's right for your clinic.", "Contact Karunya Digital, Varanasi")}
+{page_hero("Let's talk.", "One message is enough. We'll call you, understand your practice, and suggest what's right for your clinic.", "Contact Karunya Digital, Varanasi", doc=("asha", "stand", "happy", ("down", "phone"), "WhatsApp karo, hum jawab dete hain."))}
 <section class="sec light"><div class="wrap contact-grid">
  <div>
   <a class="big-wa" href="{wa()}" target="_blank" rel="noopener"><span>The fastest way</span><strong>Send us a WhatsApp message</strong><span class="num">{wa_icon(24)}{WA_TXT}</span></a>

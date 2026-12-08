@@ -438,3 +438,35 @@
   /* year */
   document.querySelectorAll("[data-year]").forEach(function (y) { y.textContent = new Date().getFullYear(); });
 })();
+
+/* ===== Dr. Arjun walks down the page (right edge) and comments on each section ===== */
+(function () {
+  var w = document.querySelector(".dr-walk");
+  if (!w) return;
+  var fig = w.querySelector(".dr-walk-fig"), say = w.querySelector(".dr-walk-say");
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var secs = Array.prototype.slice.call(document.querySelectorAll("[data-say]"));
+  var last = "", t = 0, hideT = 0, sayT = 0;
+  function frame() {
+    var vh = window.innerHeight, dh = document.documentElement.scrollHeight - vh;
+    var p = dh > 0 ? Math.min(1, Math.max(0, window.scrollY / dh)) : 0;
+    fig.style.top = "calc(22vh + " + (p * 58).toFixed(2) + "vh)";
+    var mid = window.scrollY + vh * 0.5, cur = null;
+    for (var i = 0; i < secs.length; i++) { var r = secs[i].getBoundingClientRect(); var top = r.top + window.scrollY; if (mid >= top && mid < top + r.height) { cur = secs[i]; break; } }
+    var txt = cur ? cur.getAttribute("data-say") : "";
+    if (txt !== last) { last = txt; say.textContent = txt; w.classList.toggle("say", !!txt); clearTimeout(sayT); if (txt) sayT = setTimeout(function () { w.classList.remove("say"); }, 3800); }
+    w.classList.toggle("dark-bg", !!(cur && (cur.classList.contains("dark") || cur.classList.contains("blue") || cur.classList.contains("hero"))));
+  }
+  var ticking = false;
+  function onS() {
+    if (!reduce) { w.classList.add("walking"); clearTimeout(t); t = setTimeout(function () { w.classList.remove("walking"); }, 260); }
+    if (!ticking) { ticking = true; requestAnimationFrame(function () { frame(); ticking = false; }); }
+  }
+  frame();
+  window.addEventListener("scroll", onS, { passive: true });
+  window.addEventListener("resize", frame);
+  /* hide while a video modal / popup is open */
+  var mo = new MutationObserver(function () { w.classList.toggle("hide", !!document.querySelector(".vmodal.open,.fc-pop.open,[aria-modal='true']:not([hidden])")); });
+  mo.observe(document.body, { attributes: true, subtree: true, attributeFilter: ["class", "hidden", "open"] });
+  if (secs.length) setTimeout(function () { if (window.scrollY < 80) { w.classList.add("say"); say.textContent = secs[0].getAttribute("data-say"); sayT = setTimeout(function () { w.classList.remove("say"); }, 4200); } }, 900);
+})();
