@@ -61,6 +61,8 @@ An agency usually fits better when:
 
 The risk with agencies is different: some sell big packages with vague deliverables, or promise "guaranteed patients". Under the 2026 rules, summaries of the guidelines say agency fees must not be linked to procuring or referring individual patients. A fixed monthly fee with a clear list of deliverables is the safer model. See our guide on [digital marketing agency cost for doctors](blog-digital-marketing-agency-cost-for-doctors.html) for what each budget level usually covers.
 
+If the agency you like is in another city, our guide on [remote vs local digital marketing agency for doctors](blog-remote-vs-local-digital-marketing-agency-for-doctors.html) explains how to make that work.
+
 ## The same red flags apply to both
 
 Whether you hire a freelancer or an agency, walk away if they offer:

@@ -48,6 +48,7 @@ Volumes are monthly Google searches in India (research on 1 Nov 2026). Low = und
 | 2026-12-03 | pediatrician marketing agency | blog-pediatrician-marketing-agency |
 | 2026-12-05 | digital marketing agency for doctors in jaunpur | blog-digital-marketing-agency-for-doctors-in-jaunpur |
 | 2026-12-07 | digital marketing agency in mirzapur for doctors | blog-digital-marketing-agency-in-mirzapur-for-doctors |
+| 2026-12-09 | remote vs local digital marketing agency for doctors | blog-remote-vs-local-digital-marketing-agency-for-doctors |
 
 ## Focus (owner, 7 Nov 2026)
 Only agency-hiring keywords from now on: what people type when they look for, compare or hire a digital marketing agency. Older general-topic ideas are kept at the bottom for reference only, not as primary keywords.
@@ -70,7 +71,6 @@ Only agency-hiring keywords from now on: what people type when they look for, co
 | digital marketing agency for doctors in prayagraj | ? | Found 11 Nov: city + doctors variant of the Prayagraj guide |
 | healthcare digital marketing agency in bihar | ? | Found 11 Nov: state-level term; listing sites (DesignRush/Sortlist) show Bihar agencies |
 | hindi content marketing agency for doctors | ? | Found 11 Nov: language angle for UP/Bihar patients (Hindi/Hinglish scripts) |
-| remote vs local digital marketing agency for doctors | ? | Found 11 Nov: comparison; working with an agency in another city |
 | medical seo agency india | ? | Found 11 Nov: "medical" variant of SEO agency term; NMC clause on manipulating rankings |
 | digital marketing agency for hospitals in prayagraj | ? | Found 12 Nov: Park Medi World 550-bed PPP hospital groundbreaking (Oct 2026); hospital angle |
 | social media manager for doctors | ? | Found 12 Nov: hiring-intent variant (freelancer/in-house/agency); role scope + NMC approval |
@@ -138,6 +138,10 @@ Only agency-hiring keywords from now on: what people type when they look for, co
 | doctor marketing agency in bhadohi | ? | Found 7 Dec: Bhadohi; small district between Varanasi and Prayagraj; Hindi-first Maps searches |
 | gynaecologist marketing agency in mirzapur | ? | Found 7 Dec: Mirzapur + gynae; MVASMC awaiting NMC recognition for OBG PG seats (Amar Ujala, 19 Sep 2026); PCPNDT + NMC |
 | healthcare marketing agency in vindhyachal mandal | ? | Found 7 Dec: regional (Mirzapur, Sonbhadra, Bhadohi); divisional-hospital catchment; remote Varanasi agency |
+| digital marketing agency for doctors near me | ? | Found 9 Dec: India-wide "near me" hiring variant; local vs specialist agency, Maps-first patients |
+| online healthcare marketing agency india | ? | Found 9 Dec: India-wide; remote-only agencies; WhatsApp approval workflow, owner-held accounts |
+| digital marketing agency for doctors in ballia | ? | Found 9 Dec: Ballia; Purvanchal district, remote Varanasi agency, Hindi-first searches |
+| healthcare marketing agency approval process nmc | ? | Found 9 Dec: India-wide; Medianews4u (26 Nov 2026): agency use doesn't remove hospital's responsibility; approval roles |
 
 ## Old backlog (reference only, not primary keywords)
 | Keyword | Volume | Notes / angle |
