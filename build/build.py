@@ -732,7 +732,7 @@ def home():
 
 <section class="sec blue testi" aria-labelledby="testi-h" data-say="NMC rules? Tension mat lo.">
  <div class="wrap testi-grid">
-  {reel("manisha-twins", "Dr. Manisha Chaudhary, Meerut", "Normal delivery with twins, explained simply", cls="big")}
+  {reel("manisha-mood", "Dr. Manisha Chaudhary, Meerut", "A newborn's mood, explained with a smile", cls="big")}
   <div>
    <h2 id="testi-h" class="rv">New NMC rules? We already follow them.</h2>
    <blockquote class="rv">“Educate, don't advertise.”</blockquote>

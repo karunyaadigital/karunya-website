@@ -60,7 +60,7 @@ SPECS = {
         h1="The doctor every mother trusts first.",
         lead="Pregnancy, periods, PCOS, delivery. These are the questions families search late at night. We turn your knowledge into clear answers they can trust.",
         doctors=[
-            ("Dr. Manisha Chaudhary", "Meerut", "p-manisha", ["manisha-twins"], [(785706, IG + "DaOGOq8DGIV/"), (279644, IG + "DZ-K_xnledw/")]),
+            ("Dr. Manisha Chaudhary", "Meerut", "p-manisha", ["manisha-mood", "manisha-testimonial"], [(785706, IG + "DaOGOq8DGIV/"), (279644, IG + "DZ-K_xnledw/")]),
             ("Dr. Garima Singh", "Varanasi", "p-garima", ["garima"], [(540277, IG + "DdLt6EJlSV0/"), (279150, IG + "DcvbVXfFcfl/")]),
             ("Dr. Alka Sony Chaudhary", "Siwan", "p-alka", ["alka", "alka2"], [(4102136, IG + "DcDxddjzYnv/"), (3856640, IG + "DfEonRcj-PL/")]),
             ("Dr. Tanima Shukla", "Lucknow", "p-tanima", ["tanima"], [(64422, IG + "DWlAwwyDzsc/"), (47878, IG + "DZUSLPkgvVe/")]),
@@ -102,7 +102,7 @@ SPECS = {
         lead="Dental content is among the most shared in healthcare. One good reel can reach families across your whole city.",
         doctors=[
             ("Dr. Sunaina Gupta", "Agra", "p-sunaina", [], [(5473055, IG + "DUsC0YPiIJY/"), (433813, IG + "Dd6XW7lErrs/")]),
-            ("Dr. Neetu Pal", "Greater Noida", "p-neetu", ["neetu", "neetu-gums"], []),
+            ("Dr. Neetu Pal", "Greater Noida", "p-neetu", ["neetu-camp"], []),
         ],
         topics=["Why gums bleed", "Fear of root canal", "Implant or bridge?", "Children's teeth", "Braces and aligners", "Bad breath", "Teeth whitening", "Tooth sensitivity"],
         how=[("Animation people remember", "A friendly tooth character and a toothbrush journey that kids and adults watch and share."),
