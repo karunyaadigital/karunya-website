@@ -1469,38 +1469,3 @@ a:hover .svc-art .swatch,.svc-detail:hover .svc-art .swatch{translate:0 -8px}
 .reel-cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;pointer-events:none;transition:opacity .35s ease}
 .reel-frame.is-playing .reel-cover{opacity:0}
 .reel-frame .sound{z-index:2}
-
-/* ==========================================================
-   Brand refresh: "Care, made by hand"
-   Adds Care Aqua + Rx Paper, hand-drawn marks and the pulse motif.
-   Fonts, logo, core colours and layout unchanged.
-   ========================================================== */
-:root{--aqua:#85CED1;--rx:#F6F4EC}
-::selection{background:var(--aqua);color:var(--navy)}
-
-/* warm, tactile paper on light sections */
-.light{background-color:var(--rx);background-image:radial-gradient(rgba(1,42,94,.05) 1px,transparent 1px);background-size:6px 6px}
-.sec.light{position:relative;isolation:isolate;overflow-x:clip}
-.sec.light::before{content:"";position:absolute;z-index:-1;pointer-events:none;width:clamp(220px,32vw,460px);aspect-ratio:1;right:clamp(-180px,-8vw,-60px);top:clamp(-90px,-5vw,-40px);border-radius:58% 42% 55% 45%/48% 56% 44% 52%;background:var(--aqua);opacity:.32}
-.sec.light:nth-of-type(even)::before{right:auto;left:clamp(-180px,-8vw,-60px);top:auto;bottom:clamp(-90px,-5vw,-40px)}
-
-/* hand-drawn lime scribble under the highlighted words */
-.hl{background:none;position:relative;padding:0 .08em;white-space:nowrap}
-.hl::after{content:"";position:absolute;left:-3%;right:-3%;bottom:-.14em;height:.34em;z-index:-1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 24' preserveAspectRatio='none'%3E%3Cpath d='M3 15 C45 5 95 21 140 11 S190 6 197 9' fill='none' stroke='%23D1FF42' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E") center/100% 100% no-repeat}
-.sec h2,.hero h1{position:relative;z-index:0}
-.light .hl::after,.white .hl::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 24' preserveAspectRatio='none'%3E%3Cpath d='M3 15 C45 5 95 21 140 11 S190 6 197 9' fill='none' stroke='%23D1FF42' stroke-width='12' stroke-linecap='round'/%3E%3Cpath d='M8 20 C60 13 120 24 192 15' fill='none' stroke='%2385CED1' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E")}
-
-/* hero: gentle aqua at the horizon */
-.hero{background:linear-gradient(180deg,#012A5E 0%,#014196 36%,#0251B0 60%,#3E8BDB 84%,#85CED1 100%)}
-
-/* pulse line: brand signature on dark bands */
-.sec.dark,.sec.blue,.cta-band{position:relative;isolation:isolate}
-.sec.dark::after,.sec.blue::after,.cta-band::after{content:"";position:absolute;z-index:-1;left:0;right:0;bottom:18px;height:46px;pointer-events:none;opacity:.35;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 46' preserveAspectRatio='none'%3E%3Cpath d='M0 30 L470 30 L488 16 L502 42 L522 4 L542 38 L556 26 L1200 26' fill='none' stroke='%2385CED1' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% 100% no-repeat}
-
-/* cards get a crafted, printed edge */
-.tm2,.stbox,.svc-row,.pf{box-shadow:8px 8px 0 rgba(133,206,209,.55)}
-
-/* footer: pulse on top + "Made in Varanasi" ink stamp */
-.site-footer{border-top:4px solid var(--aqua)}
-.site-footer::after{content:"";position:absolute;right:clamp(12px,4vw,48px);bottom:clamp(60px,8vw,96px);width:104px;height:104px;opacity:.55;transform:rotate(-12deg);pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 104 104'%3E%3Ccircle cx='52' cy='52' r='48' fill='none' stroke='%2385CED1' stroke-width='3' stroke-dasharray='7 5'/%3E%3Ctext x='52' y='48' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='11' letter-spacing='1.5' fill='%2385CED1'%3EMADE IN%3C/text%3E%3Ctext x='52' y='64' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='11' letter-spacing='1.5' fill='%2385CED1'%3EVARANASI%3C/text%3E%3C/svg%3E") center/contain no-repeat}
-@media (max-width:700px){.site-footer::after{display:none}.sec.light::before{opacity:.22}}
