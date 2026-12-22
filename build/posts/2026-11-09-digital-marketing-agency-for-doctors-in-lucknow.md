@@ -1,5 +1,6 @@
 ---
 title: Digital marketing agency for doctors in Lucknow: how to choose one in 2026
+seo_title: Digital marketing agency for doctors in Lucknow (2026)
 description: Choosing a digital marketing agency for doctors in Lucknow? What to check, local search tips, NMC-safe work, pricing models and red flags.
 date: 2026-11-09
 category: Agency

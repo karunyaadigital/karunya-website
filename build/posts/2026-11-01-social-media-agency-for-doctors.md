@@ -1,6 +1,6 @@
 ---
 title: How to choose a social media agency for doctors in India
-description: A practical guide for doctors and hospitals choosing a social media or marketing agency in India: what to ask, red flags, NMC rules, pricing and what results to expect.
+description: How doctors and hospitals can choose a social media agency in India: what to ask, red flags, NMC rules, pricing and what to expect.
 date: 2026-11-01
 category: Agency
 minutes: 7

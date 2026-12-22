@@ -1,5 +1,6 @@
 ---
 title: Google Business Profile for doctors: a simple checklist to get found in your city
+seo_title: Google Business Profile for doctors: simple checklist
 description: A practical, step-by-step Google Business Profile checklist for doctors and clinics in Indian cities, so more patients find you when they search "near me".
 date: 2026-11-01
 category: Google Business Profile

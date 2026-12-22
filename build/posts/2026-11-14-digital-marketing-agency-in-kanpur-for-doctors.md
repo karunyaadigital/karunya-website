@@ -1,5 +1,6 @@
 ---
 title: Digital marketing agency in Kanpur for doctors: a 2026 guide to choosing well
+seo_title: Digital marketing agency in Kanpur for doctors (2026)
 description: Looking for a digital marketing agency in Kanpur for doctors? What to check, fair scope, red flags and the NMC 2026 rules, explained simply.
 date: 2026-11-14
 category: Agency

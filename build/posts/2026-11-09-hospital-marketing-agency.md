@@ -1,5 +1,6 @@
 ---
 title: Hospital marketing agency: what to expect, what to check and what the 2026 rules allow
+seo_title: Hospital marketing agency: what to check in 2026
 description: Hiring a hospital marketing agency in India? What the work covers, how NMC 2026 rules apply to hospitals, pricing models and questions to ask.
 date: 2026-11-09
 category: Agency

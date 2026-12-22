@@ -69,6 +69,6 @@ TEAM = [
     ("editor", "Video editing team", "High-end editing", "Editors who pair AI tools with real craft and understand the emotion of every cut."),
     ("motion", "Motion graphics team", "Animation", "Turns hard medical ideas into simple, moving visuals patients remember."),
     ("design", "Design team", "Brand & thumbnails", "Your colours, covers, thumbnails and printables, consistent everywhere."),
-    ("google", "Google & SEO team", "Search & maps", "Keeps your Google profile, posts and pages working so you show up first."),
+    ("google", "Google & SEO team", "Search & maps", "Keeps your Google profile, posts and pages complete and up to date so patients can find you."),
     ("care", "Client care", "Always on WhatsApp", "Your one point of contact for approvals, changes and quick questions."),
 ]

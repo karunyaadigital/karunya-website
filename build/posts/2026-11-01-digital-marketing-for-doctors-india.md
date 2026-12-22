@@ -1,5 +1,6 @@
 ---
 title: Digital marketing for doctors in India: a simple, NMC-safe plan to get found by patients
+seo_title: Digital marketing for doctors in India: NMC-safe plan
 description: A practical 2026 guide to digital marketing for doctors in India: Google Business Profile, SEO, Instagram reels, website and what to avoid under the new NMC rules.
 date: 2026-11-01
 category: Strategy

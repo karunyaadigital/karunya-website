@@ -1,5 +1,6 @@
 ---
 title: Gynaecologist marketing agency: what to expect and how to choose in 2026
+seo_title: Gynaecologist marketing agency: how to choose in 2026
 description: Hiring a gynaecologist marketing agency? What the work should cover, NMC 2026 and PCPNDT limits, questions to ask and red flags, explained simply.
 date: 2026-11-17
 category: Agency

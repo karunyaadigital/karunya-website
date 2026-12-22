@@ -1,5 +1,6 @@
 ---
 title: Instagram marketing agency for doctors: what to expect and how to choose in 2026
+seo_title: Instagram marketing agency for doctors: how to choose
 description: Hiring an Instagram marketing agency for doctors? What the work should include, fair questions, red flags and the NMC 2026 rules, in simple words.
 date: 2026-11-14
 category: Instagram

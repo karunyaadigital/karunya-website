@@ -1,5 +1,6 @@
 ---
 title: Orthopaedic doctor marketing agency: what to expect and how to choose in 2026
+seo_title: Orthopaedic doctor marketing agency: how to choose
 description: Hiring an orthopaedic doctor marketing agency? What the work should cover, NMC 2026 limits, questions to ask and red flags, in simple words.
 date: 2026-11-16
 category: Agency

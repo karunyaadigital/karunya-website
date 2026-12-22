@@ -1,5 +1,6 @@
 ---
 title: Social media marketing agency for hospitals: what to expect under NMC 2026
+seo_title: Social media marketing agency for hospitals (NMC 2026)
 description: Hiring a social media marketing agency for hospitals? What the work covers, NMC 2026 limits, approval process, red flags and questions to ask.
 date: 2026-11-18
 category: Agency

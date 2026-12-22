@@ -1,5 +1,6 @@
 ---
 title: SEO agency for doctors: what it should do and how to choose one in 2026
+seo_title: SEO agency for doctors: how to choose one in 2026
 description: Hiring an SEO agency for doctors? What the work includes, fair questions to ask, red flags and the NMC 2026 rules on search rankings, in simple steps.
 date: 2026-11-13
 category: SEO

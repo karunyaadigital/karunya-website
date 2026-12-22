@@ -1,5 +1,6 @@
 ---
 title: Digital marketing agency in Prayagraj: a 2026 guide for doctors and clinics
+seo_title: Digital marketing agency in Prayagraj for doctors (2026)
 description: Hiring a digital marketing agency in Prayagraj for your clinic? What to check, local search tips, costs and the NMC 2026 rules, in simple steps.
 date: 2026-11-12
 category: Agency

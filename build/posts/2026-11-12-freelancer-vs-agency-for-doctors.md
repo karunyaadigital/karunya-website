@@ -1,5 +1,6 @@
 ---
 title: Freelancer vs agency for doctors: which one should you hire in 2026?
+seo_title: Freelancer vs agency for doctors: who to hire in 2026
 description: Freelancer vs agency for doctors: an honest comparison of cost, scope, NMC compliance and account ownership to help your clinic choose in 2026.
 date: 2026-11-12
 category: Agency

@@ -70,7 +70,7 @@ def hero_scene():
     s.append(f'''<defs>
   <radialGradient id="moonGlow"><stop offset="0" stop-color="{LIME}" stop-opacity=".55"/><stop offset="1" stop-color="{LIME}" stop-opacity="0"/></radialGradient>
   <linearGradient id="lampCone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{LIME}" stop-opacity=".38"/><stop offset="1" stop-color="{LIME}" stop-opacity="0"/></linearGradient>
-  <radialGradient id="signGlow"><stop offset="0" stop-color="{LIME}" stop-opacity=".7"/><stop offset="1" stop-color="{LIME}" stop-opacity="0"/></radialGradient>
+  <radialGradient id="signGlowFill"><stop offset="0" stop-color="{LIME}" stop-opacity=".7"/><stop offset="1" stop-color="{LIME}" stop-opacity="0"/></radialGradient>
   <linearGradient id="haze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{SKY}" stop-opacity="0"/><stop offset="1" stop-color="{SKY}" stop-opacity=".35"/></linearGradient>
 </defs>''')
 
@@ -116,7 +116,7 @@ def hero_scene():
     cx, cw, ctop = 928, 246, 318
     s.append(building(cx, cw, ctop, base, PAPER, "#CCD7E4", awning=None, tank=True, seed=6, shop_h=120, floors_gap=60))
     s.append(f'<g id="clinic">')
-    s.append(f'<ellipse id="signGlow" class="glow" cx="{cx + cw / 2 - 8}" cy="{base - 150}" rx="190" ry="70" fill="url(#signGlow)"/>')
+    s.append(f'<ellipse id="signGlow" class="glow" cx="{cx + cw / 2 - 8}" cy="{base - 150}" rx="190" ry="70" fill="url(#signGlowFill)"/>')
     s.append(f'<rect class="sign" x="{cx + 14}" y="{base - 172}" width="{cw - 44}" height="46" rx="10" fill="{NAVY}" stroke="{LIME}" stroke-width="3"/>')
     s.append(f'<g class="sign-cross"><rect x="{cx + 28}" y="{base - 160}" width="22" height="8" rx="2" fill="{LIME}"/><rect x="{cx + 35}" y="{base - 167}" width="8" height="22" rx="2" fill="{LIME}"/></g>')
     s.append(f'<text class="sign-text" x="{cx + 64}" y="{base - 141}" font-family="Figtree, sans-serif" font-weight="700" font-size="22" fill="{WHITE}" letter-spacing="3">CLINIC</text>')
