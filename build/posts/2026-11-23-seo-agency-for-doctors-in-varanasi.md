@@ -25,7 +25,7 @@ Varanasi is a referral city. Families from Chandauli, Ghazipur, Mirzapur, Jaunpu
 
 Competition for those searches is growing. Digital Health News reported that the Uttar Pradesh cabinet approved redeveloping the Shri Shivprasad Gupta (SSPG) Divisional Hospital into a 500-bed super-speciality hospital, at a cost of Rs 315.48 crore under the National Health Mission, as a referral centre for Purvanchal. GKToday reported that the Prime Minister laid its foundation stone on 28 April 2026, with completion expected in about four years. Large private groups such as Medanta and Apollo Medics have also announced 400-bed hospitals in the city.
 
-For a small clinic or nursing home, this means more comparison before patients call. You can't outspend a big hospital, but you can make sure patients find correct, helpful information about you, in the language they search in.
+Medanta has also announced a 400-bed multi-speciality hospital in central Varanasi, a project it estimates at about Rs 550 crore (Medical Dialogues, March 2026). For a small clinic or nursing home, this means more comparison before patients call. You can't outspend a big hospital, but you can make sure patients find correct, helpful information about you, in the language they search in.
 
 ## How patients in Varanasi search for a doctor
 
