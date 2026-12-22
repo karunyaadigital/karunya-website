@@ -14,32 +14,47 @@ LIVE = 'https://karunyadigital.online/'
 WA = 'https://wa.me/916386492334?text=' + quote("Hello Karunya Digital, I'm a doctor and I'd like to talk about marketing for my clinic.")
 e = html.escape
 
-DOCTORS = [  # photo, name, qualification, city, instagram
-    ('garima', 'Dr. Garima Singh', 'Gynaecologist', 'Varanasi', 'drgarimasinghgynaecologist'),
-    ('rishabh', 'Dr. Rishabh Jaiswal', 'Orthopaedic surgeon', 'Lucknow', 'ortho_dr.rishabh'),
-    ('manisha', 'Dr. Manisha Chaudhary', 'Gynaecologist', 'Meerut', 'drmanishachaudhary_meerut'),
-    ('raman', 'Dr. Raman Jindal', 'Orthopaedic surgeon', 'Meerut', 'drramanjindal_orthopedic'),
-    ('alka', 'Dr. Alka Sony Chaudhary', 'Gynaecologist', 'Siwan', 'dr_alkasonychaudhary_siwan'),
-    ('madhuresh', 'Dr. Madhuresh Kumar', 'Orthopaedic surgeon', 'Siwan', 'dr.madhuresh_kumar_siwan'),
-    ('tanu', 'Dr. Tanu Sharma', 'IVF specialist', '', 'fertilitywithdrtanu'),
-    ('sunaina', 'Dr. Sunaina Gupta', 'Dentist', 'Agra', 'drsunainadentalcare'),
-    ('tanima', 'Dr. Tanima Shukla', 'Gynaecologist', 'Lucknow', 'dr_tanimas_clinic'),
-    ('neetu', 'Dr. Neetu Pal', 'Dentist', 'Greater Noida', ''),
-    ('vaibhav', 'Dr. Vaibhav Krishna', 'Pulmonologist', 'Prayagraj', ''),
+DOCTORS = [  # photo in media/dr, name, qualification, hospital, city, instagram. Current clients only.
+    ('devyani', 'Dr. Devyani Mukherjee', 'IVF specialist', '', 'Delhi', ''),
+    ('garima', 'Dr. Garima Singh', 'Gynaecologist', '', 'Varanasi', 'drgarimasinghgynaecologist'),
+    ('rishabh', 'Dr. Rishabh Jaiswal', 'Orthopaedic surgeon', 'Max Hospital', 'Lucknow', 'ortho_dr.rishabh'),
+    ('manisha', 'Dr. Manisha Chaudhary', 'Gynaecologist', 'Sangeeta Hospital', 'Meerut', 'drmanishachaudhary_meerut'),
+    ('raman', 'Dr. Raman Jindal', 'Orthopaedic surgeon', 'Sangeeta Hospital', 'Meerut', 'drramanjindal_orthopedic'),
+    ('neetu', 'Dr. Neetu Pal', 'Dentist', 'Nurture Smile Dental & Implant Clinic', 'Greater Noida', ''),
+    ('verma', 'Dr. P. K. Verma', 'Neurosurgeon', 'Neuro India', 'Mau', ''),
+    ('tanu', 'Dr. Tanu Sharma', 'IVF specialist', 'The Hope Clinic', 'Meerut', 'fertilitywithdrtanu'),
+    ('nitish', 'Dr. Nitish Gupta', 'Pulmonologist', 'Niramaya Care Centre', 'Agra', ''),
+    ('neha', 'Dr. Neha Jha', 'Gynaecologist', 'Maa Bhagwati Nursing Home', 'Darbhanga', ''),
+    ('tanmay', 'Dr. Tanmay Datey', 'Spine surgeon', 'Datey Orthopaedic and Spine Hospital', 'Amravati', ''),
+    ('tanima', 'Dr. Tanima Shukla', 'Gynaecologist', '', 'Lucknow', 'dr_tanimas_clinic'),
+    ('vaibhav', 'Dr. Vaibhav Krishna', 'Pulmonologist', 'Vinayak Super Speciality Hospital', 'Prayagraj', ''),
+    ('alka', 'Dr. Alka Sony Chaudhary', 'Gynaecologist', 'Star Hospital', 'Siwan', 'dr_alkasonychaudhary_siwan'),
+    ('madhuresh', 'Dr. Madhuresh Kumar', 'Orthopaedic surgeon', 'New Star Ortho & Maternity Center', 'Siwan', 'dr.madhuresh_kumar_siwan'),
+    ('lubna', 'Dr. Lubna Kamal', 'Homeopath, kidney care', '', 'Lucknow', ''),
+    ('pal', 'Dr. Arvind Kumar Pal', 'Dental and maxillofacial surgeon', 'Swastik Health Care', 'Banda', ''),
+    ('priyanka', 'Dr. Priyanka Pal', 'ENT specialist', 'Swastik Health Care', 'Banda', ''),
+    ('harshit', 'Dr. Harshit Singh', 'Gynaecologist', '', 'Darbhanga', ''),
+    ('shubhada', 'Dr. Shubhada Singh', 'Gynaecologist', 'Matulya Hospital', 'Padrauna', ''),
+    ('umesh', 'Dr. Umesh P. Kanade', 'Orthopaedic and spine surgeon', '', 'Nanded', ''),
+    ('smriti', 'Dr. Smriti Singh', 'Gynaecologist', 'Kashtaharni Multispeciality Hospital', 'Munger', ''),
+    ('asad', 'Dr. Asad Akram', 'Orthopaedic surgeon', 'Unity Hospital', 'Purnia', ''),
 ]
-ALSO = ['Dr. Harshit Singh, Darbhanga', 'Dr. Tanmay Datey, Amravati', 'Dr. Neha Jha, Darbhanga', 'Dr. Nitish Gupta, Agra', 'Dr. P. K. Verma', 'Dr. Saurabh Rai',
-        'Dr. Shubhada Singh', 'Dr. Umesh P. Kanade', 'Sangeeta Hospital', 'Prakash Hospital', 'Kastharni Hospital']
-REELS = [  # video, poster, title, line
-    ('garima', 'garima', 'Dr. Garima Singh', 'How is a delivery date worked out?'),
-    ('manisha-mood', 'manisha-mood', 'Dr. Manisha Chaudhary', "A newborn's mood, explained with a smile"),
-    ('raman', 'raman', 'Dr. Raman Jindal', 'Joint pain, told as an animation'),
-    ('tanima', 'tanima', 'Dr. Tanima Shukla', 'Healing after a caesarean'),
-    ('neetu-camp', 'neetu-camp', 'Dr. Neetu Pal', 'A free dental check-up camp'),
-    ('alka', 'alka', 'Dr. Alka Sony Chaudhary', 'Two lines, but a negative report?'),
-    ('tanu', 'tanu', 'Dr. Tanu Sharma', 'Hormones and mood swings'),
-    ('k-reelbaaz', 'kc-reelbaaz', 'Karunya Originals', 'Reelbaaz Doctor'),
-    ('k-nmc', 'kc-nmc', 'Karunya Originals', 'NMC guidelines 2026'),
-    ('k-camera', 'kc-camera', 'Karunya Originals', 'Scared of the camera?'),
+MORE = [  # current clients without a photo: name, line, city
+    ('Dr. A. K. Singh', 'Orthopaedic surgeon, K.C. Hospital', 'Lucknow'), ('Dr. Aashia Rumman', 'Gynaecologist, Unity Hospital', 'Purnia'),
+    ('Dr. Saurabh Rai', 'Orthopaedic surgeon, NuLife Hospital', 'Ballia'), ('Dr. Anjali Suman', 'Gynaecologist, National Hospital', 'Nawada'),
+    ('Dr. Jyoti Tyagi', 'Dentist, Chaitanya Dental Clinic', 'Ghaziabad'), ('Adri Devi Memorial Hospital', 'Multispeciality hospital', 'Dehri-on-Sone'),
+    ('Prakash Multispeciality Hospital', 'Ramnagar, Varanasi', 'Varanasi'),
+]
+CITIES = ['Varanasi', 'Lucknow', 'Meerut', 'Delhi', 'Greater Noida', 'Ghaziabad', 'Agra', 'Prayagraj', 'Mau', 'Ballia', 'Banda', 'Padrauna', 'Siwan', 'Darbhanga', 'Purnia', 'Munger', 'Nawada', 'Dehri-on-Sone', 'Amravati', 'Nanded']
+REELS = [  # video, thumbnail in media/thumb, title, line. Only films with the real doctor on screen.
+    ('devyani-iui', 'devyani-iui', 'Dr. Devyani Mukherjee', 'IUI or IVF: what is the real difference?'),
+    ('manisha-rating', 'manisha-rating', 'Dr. Manisha Chaudhary', 'A gynaecologist rates period products'),
+    ('alka-chai', 'alka-chai', 'Dr. Alka Sony Chaudhary', 'Tea during pregnancy?'),
+    ('tanu-asherman', 'tanu-asherman', 'Dr. Tanu Sharma', "Asherman's syndrome, in plain words"),
+    ('garima', 'garima-date', 'Dr. Garima Singh', 'How is a delivery date worked out?'),
+    ('neetu-camp', 'neetu-dental', 'Dr. Neetu Pal', 'A free dental check-up camp'),
+    ('tanima', 'tanima-healing', 'Dr. Tanima Shukla', 'Healing after a caesarean'),
+    ('alka2', 'alka-karwa', 'Dr. Alka Sony Chaudhary', 'Karwa Chauth on duty'),
 ]
 CHART = [
     ('Only doctors', 'We do not market restaurants or showrooms. Every person here works on healthcare, every day.'),
@@ -60,7 +75,7 @@ FAQ = [
     ('Is my marketing safe under the NMC 2026 guidelines?', "Every post is planned as patient education and checked against the NMC's Guidelines on Ethical Advertising and Public Communication (October 2026). No patient testimonials, no before and after photos, no “best doctor” claims and no discount offers. Nothing goes live without your approval."),
     ("I'm not comfortable on camera. Can you still help?", 'Yes. We write the script and guide you on what to say, where to stand and which light to use, so most doctors record on their own phone. If you prefer not to appear, voiceover and motion-graphic videos work too.'),
     ('How much of my time does it take every month?', 'One call to start. After that you approve the monthly calendar and give a little time for recording. Scripts, editing, captions, posting, Google updates and reports are handled by our team.'),
-    ('Do I need to be in Varanasi to work with you?', 'No. Our office is on Taktakpur Road, Varanasi, and we work with doctors in Meerut, Lucknow, Prayagraj, Agra, Greater Noida, Bihar and other cities over WhatsApp and calls.'),
+    ('Do I need to be in Varanasi to work with you?', 'No. Our office is on Taktakpur Road, Varanasi, and we work with doctors in Meerut, Lucknow, Prayagraj, Agra, Greater Noida, Delhi, Bihar, Maharashtra and other places over WhatsApp and calls.'),
     ('Can you promise the first rank on Google?', 'No, and nobody honestly can. We keep your profile, posts and pages complete and up to date, and show you the views, calls and direction requests every month.'),
 ]
 FOOT = {
@@ -81,10 +96,16 @@ def beat(n, id_, tone, title, body):
 ul = lambda items: '<ul class="ticks">' + ''.join(f'<li>{i}</li>' for i in items) + '</ul>'
 
 def page():
-    doctors = ''.join(f'''<li class="doc"><figure><img src="media/p-{p}.jpg" alt="{n}" loading="lazy" width="480" height="600"></figure>
-<h3>{n}</h3><p>{q}{', ' + c if c else ''}</p>{f'<a href="https://www.instagram.com/{i}/">See on Instagram<span class="sr"> for {n}</span></a>' if i else ''}</li>''' for p, n, q, c, i in DOCTORS)
-    reels = ''.join(f'''<li class="reel"><button type="button" data-video="media/{v}.mp4" aria-label="Play: {e(n)}, {e(l)}"><img src="media/{p}.jpg" alt="" loading="lazy" width="480" height="854"><span class="play" aria-hidden="true"></span></button>
+    place = lambda q, h, c: f'{q}<br>{e(h) + ", " if h else ""}{c}'
+    doctors = ''.join(f'''<li class="doc"><figure><img src="media/dr/{p}.jpg" alt="{n}, {q} in {c}" loading="lazy" width="600" height="750"></figure>
+<h3>{n}</h3><p>{place(q, h, c)}</p>{f'<a href="https://www.instagram.com/{i}/">See on Instagram<span class="sr"> for {n}</span></a>' if i else ''}</li>''' for p, n, q, h, c, i in DOCTORS)
+    reels = ''.join(f'''<li class="reel"><button type="button" data-video="media/{v}.mp4" aria-label="Play: {e(n)}, {e(l)}"><img src="media/thumb/{p}.jpg" alt="" loading="lazy" width="540" height="960"><span class="play" aria-hidden="true"></span></button>
 <h3>{n}</h3><p>{l}</p></li>''' for v, p, n, l in REELS)
+    slug = lambda c: 'city-' + c.lower().replace(' ', '-')
+    here = {c: [(p, n, f'{q}, {e(h)}' if h else q) for p, n, q, h, k, _ in DOCTORS if k == c] + [(None, n, l) for n, l, k in MORE if k == c] for c in CITIES}
+    assert all(here.values()) and {d[4] for d in DOCTORS} | {m[2] for m in MORE} == set(CITIES)
+    tabs = ''.join(f'<button type="button" role="tab" id="t-{slug(c)}" aria-controls="{slug(c)}" aria-selected="{str(i == 0).lower()}" tabindex="{0 if i == 0 else -1}">{c}<b>{len(here[c])}<span class="sr"> clients</span></b></button>' for i, c in enumerate(CITIES))
+    panels = ''.join(f'<div class="cpanel" role="tabpanel" id="{slug(c)}" aria-labelledby="t-{slug(c)}"{"" if i == 0 else " hidden"}><h3>{c}</h3><ul>' + ''.join((f'<li><img src="media/dr/{p}.jpg" alt="" loading="lazy" width="96" height="120">' if p else '<li class="nopic">') + f'<div><b>{n}</b><span>{l}</span></div></li>' for p, n, l in here[c]) + '</ul></div>' for i, c in enumerate(CITIES))
     chart = ''.join(f'<li style="--n:{i}"><h3>{a}</h3><p>{b}</p></li>' for i, (a, b) in enumerate(CHART))
     steps = ''.join(f'<li><h3>{a}</h3><p>{b}</p></li>' for a, b in STEPS)
     faq = ''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in FAQ)
@@ -132,20 +153,20 @@ def page():
 </div></div></section>
 {beat(1, 'search', 'light', '11:40 pm. Someone near you needs a doctor.', '<p class="lead">They pick up a phone and search. Three clinics come up. You have treated this city for years, but your profile has no photos, no videos and no replies.</p><p class="lead">So they never learn your name.</p>')}
 {beat(2, 'social', 'light', 'First, they see you.', '<p class="lead">Social media management. We run your Instagram, Facebook and YouTube from the first idea to the last reply.</p>' + ul(['Topics from questions patients really ask', 'Scripts in Hindi, Hinglish or English', 'Posting, captions and replies', 'One calendar and one WhatsApp group for approvals']) + '<p class="note">The reels around the doctor are our real client work.</p>')}
-{beat(3, 'editing', 'dark', 'Then they stop scrolling.', '<p class="lead">You record a few minutes on your phone. Our editors build the rest, layer by layer, until a hard medical idea feels simple.</p>' + ul(['A hook in the first three seconds', 'Clean colour, captions and sound', 'Motion graphics made in-house', 'Your own colours, covers and thumbnails']))}
+{beat(3, 'editing', 'dark', 'Then they stop scrolling.', '<p class="lead">You record a few minutes on your phone. Our editors turn it into a reel people finish. On screen: Dr. Devyani Mukherjee’s raw clip, and the same seconds after our edit.</p>' + ul(['A hook in the first three seconds', 'Clean colour, captions and sound', 'Motion graphics made in-house', 'Your own colours, covers and thumbnails']))}
 {beat(4, 'seo', 'dark', 'Then they search for you.', '<p class="lead">SEO management. When someone in your city looks for a doctor, your profile should answer every question they have.</p>' + ul(['Google Business Profile: services, timings, photos', 'Google posts every week', 'Review replies in your tone', 'Pages written for what patients search']) + '<p class="note">We never promise a rank. You see views, calls and direction requests every month.</p>')}
 {beat(5, 'website', 'dark', 'Then they walk into your website.', '<p class="lead">Website management. A clinic that stays open all night: your doctors, timings, treatments and a clear way to call.</p>' + ul(['Fast on a phone', 'Kept up to date by us', 'Health guides your patients can trust']) + '<p class="note">On screen: <a href="https://nurturesmile.in">Nurture Smile</a> in Greater Noida and <a href="https://sangeetahospitalmeerut.com">Sangeeta Hospital</a> in Meerut.</p>')}
 {beat(6, 'famous', 'dark', 'And the whole city knows your name.', '<dl class="nums"><div><dt>views of our doctors on Instagram and Google</dt><dd>3.35 crore+</dd></div><div><dt>patients called or asked for directions on Google</dt><dd>52,000+</dd></div><div><dt>reels crossed 1 lakh views</dt><dd>44</dd></div><div><dt>doctors and hospitals work with us</dt><dd>50+</dd></div></dl>')}
 </div>
 
-<section class="doctors" id="doctors" aria-labelledby="h-doctors"><div class="wrap head"><h2 id="h-doctors">The doctors you can already see</h2><p>They work with us from nine cities. Open any profile and judge the work yourself.</p></div>
-<ul class="rail" tabindex="0" aria-label="Doctors we work with">{doctors}</ul>
-<div class="wrap railnav"><button type="button" data-rail="-1" aria-label="Previous doctors">‹</button><button type="button" data-rail="1" aria-label="More doctors">›</button></div>
-<p class="wrap also"><b>Also with us:</b> {'; '.join(ALSO)}, and more.</p></section>
+<section class="doctors" id="doctors" aria-labelledby="h-doctors"><div class="wrap head"><h2 id="h-doctors">The doctors you can already see</h2><p>{len(DOCTORS)} of the doctors we work with. The row moves by itself; touch it to stop and look.</p></div>
+<ul class="rail auto" tabindex="0" aria-label="Doctors we work with">{doctors}</ul>
+<div class="wrap railnav"><button type="button" data-rail="-1" aria-label="Previous doctors">‹</button><button type="button" data-rail="1" aria-label="More doctors">›</button><button type="button" class="hold" data-hold aria-pressed="false">Pause</button></div>
+<div class="wrap cities"><h3 id="h-cities">Tap a city to see who we work with there</h3><div class="ctabs" role="tablist" aria-labelledby="h-cities">{tabs}</div>{panels}</div></section>
 
-<section class="work" id="work" aria-labelledby="h-work"><div class="wrap head"><h2 id="h-work">Press play. This is our editing.</h2><p>Real reels for real doctors, and episodes from our own series, Karunya Originals.</p></div>
-<ul class="rail" tabindex="0" aria-label="Reels">{reels}</ul>
-<div class="wrap railnav"><button type="button" data-rail="-1" aria-label="Previous reels">‹</button><button type="button" data-rail="1" aria-label="More reels">›</button></div></section>
+<section class="work" id="work" aria-labelledby="h-work"><div class="wrap head"><h2 id="h-work">Press play. This is our editing.</h2><p>Real doctors, real reels. No two are edited the same way.</p></div>
+<ul class="rail auto" tabindex="0" aria-label="Reels">{reels}</ul>
+<div class="wrap railnav"><button type="button" data-rail="-1" aria-label="Previous reels">‹</button><button type="button" data-rail="1" aria-label="More reels">›</button><button type="button" class="hold" data-hold aria-pressed="false">Pause</button></div></section>
 
 <section class="why" id="why" aria-labelledby="h-why"><div class="wrap"><h2 id="h-why">Why doctors choose us. How far down can you read?</h2>
 <ol class="chart">{chart}</ol></div></section>
@@ -170,6 +191,7 @@ def page():
 '''
 
 out = page()
+(HERE / 'js/clients.js').write_text('// Written by build.py: photo, name and city for the hoardings in the 3D city.\nexport const CLIENTS = ' + json.dumps([[p, n, c] for p, n, q, h, c, i in DOCTORS], ensure_ascii=False) + ';\n')
 (HERE / 'index.html').write_text(out)
 if '--preview' in sys.argv:
     dist = HERE / 'dist'
@@ -178,7 +200,7 @@ if '--preview' in sys.argv:
     css, js = (HERE / 'css/next.css').read_text(), ''.join((HERE / f'js/{f}').read_text() for f in ('page.js', 'world.js'))
     (dist / 'index.html').write_text(out)
     used = set(re.findall(r'(?:src|href|data-video)="((?:media|assets|fonts|css|js)/[^"]+)"', out)) | {'fonts/' + f for f in re.findall(r'fonts/([\w.-]+)', css)}
-    used |= {str(p.relative_to(HERE)) for d in ('js', 'img', 'media/loops') for p in (HERE / d).rglob('*') if p.is_file() and 'LICENSE' not in p.name} | {'assets/k-lime.png', 'img/poster.jpg'}
+    used |= {str(p.relative_to(HERE)) for d in ('js', 'img', 'media/loops', 'media/dr') for p in (HERE / d).rglob('*') if p.is_file() and 'LICENSE' not in p.name} | {'assets/k-lime.png', 'img/poster.jpg', 'media/before-after.mp4', 'media/before-after.jpg'}
     for f in sorted(used):
         (dist / f).parent.mkdir(parents=True, exist_ok=True); shutil.copy((HERE / f).resolve(), dist / f)
     print(len(used) + 1, 'files,', sum(p.stat().st_size for p in dist.rglob('*') if p.is_file()) // 1024, 'KB')

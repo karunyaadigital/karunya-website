@@ -75,13 +75,36 @@ if (!window.__stage) addEventListener('scroll', () => paintBar(scrollY, sceneAt(
 const focus = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('seen'); focus.unobserve(x.target); } }), { threshold: .55, rootMargin: '0px 0px -8% 0px' });
 $$('.doc,.chart li').forEach(x => focus.observe(x));
 
-/* rails */
-$$('.railnav').forEach(nav => { const rail = nav.previousElementSibling, go = d => rail.scrollBy({ left: d * rail.clientWidth * .7, behavior: reduced ? 'auto' : 'smooth' });
-  nav.addEventListener('click', e => { const b = e.target.closest('button'); if (b) go(+b.dataset.rail); });
-  rail.addEventListener('keydown', e => { if (e.target === rail && /Arrow(Left|Right)/.test(e.key)) { e.preventDefault(); go(e.key === 'ArrowRight' ? 1 : -1); } }); });
+const box = $('#player'), video = $('video', box);
+
+/* rails: they drift by themselves, and stop for a hand, a cursor, the keyboard or the Pause button */
+$$('.railnav').forEach(nav => {
+  const rail = nav.previousElementSibling, hold = $('[data-hold]', nav); let loop = 0, pos = 0, busy = 0, seen = false, over = false, held = reduced, last = 0;
+  if (!reduced) for (const li of [...rail.children]) { const c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.classList.add('seen'); c.dataset.copy = ''; $$('a,button', c).forEach(x => x.tabIndex = -1); rail.append(c); }
+  const size = () => { const c = $('[data-copy]', rail); loop = c ? c.offsetLeft - rail.firstElementChild.offsetLeft : 0; };
+  const go = d => { busy = performance.now() + 1600; if (loop && d < 0 && rail.scrollLeft < rail.clientWidth * .7) rail.scrollLeft += loop; rail.scrollBy({ left: d * rail.clientWidth * .7, behavior: reduced ? 'auto' : 'smooth' }); };
+  nav.addEventListener('click', e => { const b = e.target.closest('[data-rail]'); if (b) go(+b.dataset.rail); });
+  rail.addEventListener('keydown', e => { if (e.target === rail && /Arrow(Left|Right)/.test(e.key)) { e.preventDefault(); go(e.key === 'ArrowRight' ? 1 : -1); } });
+  if (reduced) { hold.remove(); return; }
+  hold.addEventListener('click', () => { held = !held; hold.setAttribute('aria-pressed', held); hold.textContent = held ? 'Play' : 'Pause'; });
+  rail.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') over = true; }); rail.addEventListener('pointerleave', () => { over = false; });
+  rail.addEventListener('wheel', () => { busy = performance.now() + 900; }, { passive: true });
+  for (const n of ['touchstart', 'touchmove', 'touchend']) rail.addEventListener(n, () => { busy = performance.now() + 2200; }, { passive: true });
+  const step = now => {
+    if (!seen) return; requestAnimationFrame(step); const dt = Math.min(60, now - last); last = now;
+    if (loop && rail.scrollLeft >= loop) { rail.scrollLeft -= loop; pos = rail.scrollLeft; }
+    if (held || over || now < busy || rail.contains(document.activeElement) && document.activeElement.matches(':focus-visible') || box.open) { pos = rail.scrollLeft; return; }
+    if (Math.abs(pos - rail.scrollLeft) > 3) pos = rail.scrollLeft; pos += dt * .042; rail.scrollLeft = pos;
+  };
+  new IntersectionObserver(([x]) => { const was = seen; seen = x.isIntersecting; if (seen && !was) { size(); last = performance.now(); requestAnimationFrame(step); } }).observe(rail);
+  addEventListener('resize', size);
+});
+
+/* cities */
+const tabs = $$('.ctabs [role=tab]'), pick = (t, focusIt) => { for (const x of tabs) { const on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; $('#' + x.getAttribute('aria-controls')).hidden = !on; } if (focusIt) t.focus(); };
+tabs.forEach((t, i) => { t.addEventListener('click', () => pick(t)); t.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); pick(tabs[(i + d + tabs.length) % tabs.length], true); } }); });
 
 /* reel player */
-const box = $('#player'), video = $('video', box);
 document.addEventListener('click', e => { const b = e.target.closest('[data-video]'); if (b) { video.src = b.dataset.video; box.showModal(); video.play().catch(() => {}); } });
 $('#close').addEventListener('click', () => box.close()); box.addEventListener('click', e => { if (e.target === box) box.close(); });
 box.addEventListener('close', () => { video.pause(); video.removeAttribute('src'); video.load(); });

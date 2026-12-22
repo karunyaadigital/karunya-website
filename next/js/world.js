@@ -6,11 +6,12 @@ import { BLUE, NAVY, LIME, SKY, WHITE, GOLD, SINDOOR, lerp, clamp, smooth, rnd, 
 import { buildKashi } from './kashi.js';
 import { makeDoctor } from './doctor.js';
 import { buildCrowd } from './people.js';
+import { CLIENTS } from './clients.js';
 
 /* ------------------------------------------------------------------ scenes
    bg/city: colours. cam/look: camera. need: world units that must fit across
    a narrow screen. doc: x, z, scale, turn. Weights (0..1) raise each set piece. */
-const SCENES = [
+export const SCENES = [
   { night: 1, bg: BLUE,      city: '#2A74D0', cam: [0, 3.1, 11.5], look: [0, 1.75, 0], need: 4.6, doc: [0, 0, 1, 0],        vis: 0,    crowd: 1,  eyes: 0,  phone: 0, reels: 0, layers: 0, seo: 0, web: 0, fame: 0, arms: [2.5, 0.15], head: [0, 0] },
   { night: 1, bg: NAVY,      city: '#0D3F7F', cam: [0.6, 3.0, 11.5], look: [0, 2.5, 0], need: 5.4, doc: [1.95, 1.0, .8, -.75], vis: 0,  crowd: 0,  eyes: 0,  phone: 1, reels: 0, layers: 0, seo: 0, web: 0, fame: 0, arms: [0.12, 0.12], head: [-.35, .22] },
   { night: 0.45, bg: '#2F7FD6', city: '#5B9DE5', cam: [0, 3.4, 12], look: [0, 2.45, 0], need: 6.2, doc: [0, .6, 1, 0],         vis: .66,  crowd: 0,  eyes: 1,  phone: 0, reels: 1, layers: 0, seo: 0, web: 0, fame: 0, arms: [1.15, 1.15], head: [0, 0] },
@@ -58,9 +59,7 @@ export async function createWorld(canvas, { mobile = false, reduced = false, bas
   const cam = new T.PerspectiveCamera(32, 1, .1, 120);
 
   await Promise.all(['400 20px Waylimo', '500 20px Figtree', '700 20px Figtree'].map(f => document.fonts.load(f).catch(() => {})));
-  const photoNames = ['garima', 'rishabh', 'manisha', 'raman', 'neetu'];
-  const people = { garima: ['Dr. Garima Singh', 'Varanasi'], rishabh: ['Dr. Rishabh Jaiswal', 'Lucknow'], manisha: ['Dr. Manisha Chaudhary', 'Meerut'], raman: ['Dr. Raman Jindal', 'Meerut'], neetu: ['Dr. Neetu Pal', 'Greater Noida'] };
-  const [logo, webA, webB, ...photos] = await Promise.all([url('assets/k-lime.png'), url('img/site-nurture.jpg'), url('img/site-sangeeta.jpg'), ...photoNames.map(n => url(`media/p-${n}.jpg`))].map(loadImage));
+  const [logo, webA, webB] = await Promise.all([url('assets/k-lime.png'), url('img/site-nurture.jpg'), url('img/site-sangeeta.jpg')].map(loadImage));
 
   // Light: a soft studio room for reflections, one key light with a shadow
   const room = new T.Scene(); room.background = new T.Color('#9fb8d6');
@@ -149,7 +148,7 @@ export async function createWorld(canvas, { mobile = false, reduced = false, bas
   const ps = new T.Mesh(screenGeo(2.55, 5.1, .28), flat(searchTex)); ps.position.z = .02; phoneSet.add(ps);
 
   /* Scene 2: wall of real reels -------------------------------------------- */
-  const reelNames = ['garima', 'k-reelbaaz', 'tanima', 'alka', 'raman', 'manisha-testimonial', 'tanu', 'k-why', 'neetu-camp', 'alka2'];
+  const reelNames = ['devyani-iui', 'alka-chai', 'manisha-rating', 'tanu-asherman', 'garima', 'neetu-camp', 'tanima', 'alka2'];
   const loader = new T.TextureLoader(), reelGroup = new T.Group(); scene.add(reelGroup);
   const pBody = slabGeo(1.02, 1.82, .13, .07), pScreen = screenGeo(.94, 1.68, .09), pMat = vinyl(NAVY, .25);
   const reels = reelNames.map((n, i) => {
@@ -157,7 +156,7 @@ export async function createWorld(canvas, { mobile = false, reduced = false, bas
     const t = loader.load(url(`media/loops/${n}.jpg`)); t.colorSpace = T.SRGBColorSpace;
     const s = new T.Mesh(pScreen, flat(t)); s.position.z = .012; g.add(s); reelGroup.add(g);
     let video = null;
-    if (!reduced && (!mobile || i < 4)) {
+    if (!reduced) {
       video = document.createElement('video'); Object.assign(video, { muted: true, loop: true, playsInline: true, preload: 'none', src: url(`media/loops/${n}.mp4`) });
       video.setAttribute('playsinline', ''); video.setAttribute('muted', '');
       video.addEventListener('playing', () => { const v = new T.VideoTexture(video); v.colorSpace = T.SRGBColorSpace; s.material.map = v; s.material.needsUpdate = true; }, { once: true });
@@ -167,25 +166,34 @@ export async function createWorld(canvas, { mobile = false, reduced = false, bas
   let playing = false;
   const playReels = on => { if (on === playing) return; playing = on; for (const r of reels) if (r.video) on ? r.video.play().catch(() => {}) : r.video.pause(); };
 
-  /* Scene 3: one reel, pulled apart into its layers ------------------------- */
+  /* Scene 3: the doctor's raw clip and our edit of it, with a moving divider ---- */
   const layerSet = new T.Group(); scene.add(layerSet);
-  const face = photos[4], LW = 2.2, LH = 3.9, cw = 440, ch = 780;
-  const layerDefs = [
-    ['Raw clip', (g) => { g.filter = 'saturate(.25) brightness(.82) contrast(.85)'; if (face) cover(g, face, 0, 0, cw, ch, .4); g.filter = 'none'; }, 1],
-    ['Colour', (g) => { g.filter = 'saturate(1.25) contrast(1.06) brightness(1.04)'; if (face) cover(g, face, 0, 0, cw, ch, .4); g.filter = 'none'; }, 1],
-    ['Animation', (g) => { g.strokeStyle = LIME; g.lineWidth = 12; g.lineCap = 'round'; g.beginPath(); g.arc(cw / 2, 330, 176, -2.6, .9); g.stroke(); g.beginPath(); g.arc(cw / 2, 330, 176, 1.6, 2.7); g.stroke();
-      pill(g, 26, 40, 176, 60, 30, LIME); g.fillStyle = NAVY; g.font = '700 30px Figtree'; g.fillText('Tip 1 of 3', 46, 81); g.fillStyle = '#FF4D73'; g.beginPath(); g.arc(372, 560, 34, 0, 7); g.fill(); g.fillStyle = WHITE; g.font = '700 46px Figtree'; g.fillText('+', 359, 576); }, 0],
-    ['Captions', (g) => { pill(g, 34, 590, 372, 76, 18, BLUE); pill(g, 74, 676, 292, 70, 18, LIME); g.textAlign = 'center'; g.fillStyle = WHITE; g.font = '700 38px Figtree'; g.fillText('Healthy teeth,', cw / 2, 641); g.fillStyle = NAVY; g.fillText('simply said', cw / 2, 724); }, 0],
-    ['Sound', (g) => { for (let i = 0; i < 27; i++) { const h = 14 + Math.abs(Math.sin(i * .9) * Math.cos(i * .37)) * 96; pill(g, 28 + i * 14.6, 480 - h / 2, 8, h, 4, i < 15 ? NAVY : WHITE); } }, 0],
-  ];
-  const paneGeo = screenGeo(LW, LH, .2), labelGeo = screenGeo(1.12, .34, .17);
-  const layers = layerDefs.map(([name, draw, solid], i) => {
-    const g = new T.Group();
-    const pane = new T.Mesh(paneGeo, flat(canvasTex(cw, ch, (c, w, h) => { if (!solid) { pill(c, 5, 5, w - 10, h - 10, 36, 'rgba(255,255,255,.2)', 'rgba(255,255,255,.95)'); c.lineWidth = 8; pill(c, 5, 5, w - 10, h - 10, 36, null, 'rgba(255,255,255,.95)'); } draw(c); }), { transparent: true, side: T.DoubleSide, depthWrite: !!solid }));
-    pane.castShadow = !!solid; pane.renderOrder = 10 + i; g.add(pane);
-    const lab = new T.Mesh(labelGeo, flat(canvasTex(336, 102, (c, w, h) => { c.fillStyle = i ? NAVY : '#5A6D8C'; c.fillRect(0, 0, w, h); c.fillStyle = WHITE; c.textAlign = 'center'; c.font = '700 48px Figtree'; c.fillText(name, w / 2, 67); }), { transparent: true }));
-    lab.position.set(-.5, LH / 2 + .24, 0); lab.renderOrder = 20 + i; g.add(lab); layerSet.add(g); return g;
-  });
+  const LW = 2.62, LH = LW * 16 / 9, split = { value: .5 };
+  const compareMat = flat(loader.load(url('media/before-after.jpg'), t => { t.colorSpace = T.SRGBColorSpace; t.needsUpdate = true; }));
+  // One film holds both halves side by side, so raw and edited can never drift apart
+  compareMat.onBeforeCompile = sh => {
+    sh.uniforms.uSplit = split;
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform float uSplit;').replace('#include <map_fragment>', `
+      vec4 clip = texture2D(map, vec2(vMapUv.x * .5 + step(uSplit, vMapUv.x) * .5, vMapUv.y));
+      #ifdef DECODE_VIDEO_TEXTURE
+        clip = sRGBTransferEOTF(clip);
+      #endif
+      diffuseColor *= clip; diffuseColor.rgb = mix(vec3(.64, 1., .055), diffuseColor.rgb, step(.0065, abs(vMapUv.x - uSplit)));`);
+  };
+  layerSet.add(mesh(slabGeo(LW + .16, LH + .16, .2, .12), vinyl(NAVY, .25)));
+  const compare = new T.Mesh(screenGeo(LW, LH, .15), compareMat); compare.position.z = .014; layerSet.add(compare);
+  const knob = mesh(new T.CylinderGeometry(.17, .17, .05, 32).rotateX(Math.PI / 2), vinyl(LIME, .3), 0, -.9, .06); layerSet.add(knob);
+  for (const k of [-1, 1]) { const a = new T.Mesh(new T.CircleGeometry(.055, 3), new T.MeshBasicMaterial({ color: NAVY })); a.position.set(k * .065, 0, .028); a.rotation.z = k > 0 ? 0 : Math.PI; knob.add(a); }
+  const chip = (text, w, fill, ink, x, y, z) => { const c = new T.Mesh(screenGeo(w, .36, .18), flat(canvasTex(Math.round(w * 300), 108, (g, W1, H1) => { g.fillStyle = fill; g.fillRect(0, 0, W1, H1); g.fillStyle = ink; g.textAlign = 'center'; g.font = '700 52px Figtree'; g.fillText(text, W1 / 2, 72); }), { side: T.DoubleSide })); c.position.set(x, y, z); layerSet.add(c); return c; };
+  chip('Raw clip', .98, '#5A6D8C', WHITE, -LW / 2 + .5, LH / 2 + .32, .02); chip('Our edit', .98, NAVY, WHITE, LW / 2 - .5, LH / 2 + .32, .02);
+  const extras = [['Colour', .86, 1.35], ['Captions', 1.04, .75], ['Animation', 1.16, .15], ['Sound', .84, -.45]].map(([n, w, y], i) => chip(n, w, i % 2 ? LIME : BLUE, i % 2 ? NAVY : WHITE, LW / 2 + .1 + w / 2, y, .34));
+  let compareVideo = null;
+  if (!reduced) {
+    compareVideo = document.createElement('video'); Object.assign(compareVideo, { muted: true, loop: true, playsInline: true, preload: 'none', src: url('media/before-after.mp4') });
+    compareVideo.setAttribute('playsinline', ''); compareVideo.setAttribute('muted', '');
+    compareVideo.addEventListener('playing', () => { const v = new T.VideoTexture(compareVideo); v.colorSpace = T.SRGBColorSpace; compareMat.map = v; compareMat.needsUpdate = true; }, { once: true });
+  }
+  const playCompare = on => { if (!compareVideo || on !== compareVideo.paused) return; on ? compareVideo.play().catch(() => {}) : compareVideo.pause(); };
 
   /* Scene 4: search bar, pins, paths --------------------------------------- */
   const seoSet = new T.Group(); scene.add(seoSet);
@@ -209,13 +217,18 @@ export async function createWorld(canvas, { mobile = false, reduced = false, bas
 
   /* Scene 6: hoardings with real clients ------------------------------------ */
   const fameSet = new T.Group(); scene.add(fameSet);
-  const boards = photoNames.map((n, i) => {
-    const g = new T.Group(), big = i % 2 ? 1 : 1.12, a = (i - 2) * .36, r = 8.4;
-    g.add(mesh(slabGeo(2.3, 3, .1, .14), vinyl(NAVY, .4), 0, 4.9, 0));
-    const t = canvasTex(552, 720, (c, w, h) => { c.fillStyle = BLUE; c.fillRect(0, 0, w, h); if (photos[i]) cover(c, photos[i], 0, 0, w, h - 118, .25); c.fillStyle = NAVY; c.fillRect(0, h - 118, w, 118); c.fillStyle = WHITE; c.font = `700 ${people[n][0].length > 21 ? 38 : 43}px Figtree`; c.fillText(people[n][0], 26, h - 66); c.fillStyle = LIME; c.font = '500 33px Figtree'; c.fillText(people[n][1], 26, h - 24); });
-    const s = new T.Mesh(screenGeo(2.2, 2.9, .06), flat(t)); s.position.set(0, 4.9, .012); g.add(s);
+  // Five hoardings turn over, so every doctor gets a turn
+  const posters = CLIENTS.map(([file, name, city]) => {
+    let img = null; const c = document.createElement('canvas'); c.width = 440; c.height = 574; const tex = new T.CanvasTexture(c); tex.colorSpace = T.SRGBColorSpace; tex.anisotropy = 4;
+    const paint = () => { const g = c.getContext('2d'); g.fillStyle = BLUE; g.fillRect(0, 0, 440, 574); if (img) cover(g, img, 0, 0, 440, 480, .1); g.fillStyle = NAVY; g.fillRect(0, 478, 440, 96); g.fillStyle = WHITE; let s = 36; do g.font = `700 ${s--}px Figtree`; while (g.measureText(name).width > 400); g.fillText(name, 20, 522); g.fillStyle = LIME; g.font = '500 27px Figtree'; g.fillText(city, 20, 557); tex.needsUpdate = true; };
+    paint(); return { tex, load() { if (img !== null) return; img = false; loadImage(url(`media/dr/${file}.jpg`)).then(i => { img = i; paint(); }); } };
+  });
+  const boards = Array.from({ length: 5 }, (_, i) => {
+    const g = new T.Group(), big = i % 2 ? 1 : 1.12, a = (i - 2) * .36, r = 8.4, turn = new T.Group(); turn.position.y = 4.9; g.add(turn);
+    turn.add(mesh(slabGeo(2.3, 3, .1, .14), vinyl(NAVY, .4)));
+    const s = new T.Mesh(screenGeo(2.2, 2.9, .06), flat(posters[i].tex)); s.position.z = .012; turn.add(s);
     for (const x of [-.7, .7]) g.add(mesh(new T.CylinderGeometry(.07, .07, 3.5, 12), vinyl(NAVY, .5), x, 1.75, -.1));
-    g.position.set(Math.sin(a) * r + .75, 0, -Math.cos(a) * r + 1.6); g.rotation.y = -a * .8; g.scale.setScalar(big); fameSet.add(g); return { g, big, i };
+    g.position.set(Math.sin(a) * r + .75, 0, -Math.cos(a) * r + 1.6); g.rotation.y = -a * .8; g.scale.setScalar(big); fameSet.add(g); return { g, big, i, turn, s };
   });
 
   /* ---------------------------------------------------------------- drawing */
@@ -277,14 +290,20 @@ export async function createWorld(canvas, { mobile = false, reduced = false, bas
     // Set pieces
     const p1 = w('phone'); rise(phoneSet, p1); phoneSet.position.x = -.35; phoneSet.position.y += 2.95 + Math.sin(t * .8) * .04; phoneSet.position.z = -.6; phoneSet.rotation.set(-.04, .2 + Math.sin(t * .5) * .03, 0);
     const p2 = w('reels'); reelGroup.visible = p2 > .004; playReels(p2 > .1 && !reduced);
-    if (reelGroup.visible) reels.forEach(r => { const q = ((r.i + .5 * r.row) / 5 + t * .022 * (r.row ? 1 : -1) + 20) % 1, th = (q - .5) * 3.1, edge = smooth(0, .12, q) * smooth(1, .88, q); r.g.position.set(Math.sin(th) * 3.15, (r.row ? 3.75 : 1.7) - (1 - p2) * (5 + r.i), -Math.cos(th) * 2.5 + .6); r.g.rotation.set(r.row ? .06 : -.04, -th * .72, 0); r.g.scale.setScalar(edge * 1.0 + .001); });
-    const p3 = w('layers'); rise(layerSet, smooth(0, .5, p3)); layerSet.position.y += 2.55; layerSet.position.x = -.5; layerSet.rotation.set(.06, .82 + Math.sin(t * .45) * .06, 0); layers.forEach((g, n) => { const o = (n - 2) * 1.02 * smooth(.35, 1, p3); g.position.set(0, Math.sin(t * 1.1 + n * .8) * .04, o); });
+    if (reelGroup.visible) reels.forEach(r => { const q = ((r.i + .5 * r.row) / 4 + t * .022 * (r.row ? 1 : -1) + 20) % 1, th = (q - .5) * 3.1, edge = smooth(0, .12, q) * smooth(1, .88, q); r.g.position.set(Math.sin(th) * 3.15, (r.row ? 3.75 : 1.7) - (1 - p2) * (5 + r.i), -Math.cos(th) * 2.5 + .6); r.g.rotation.set(r.row ? .06 : -.04, -th * .72, 0); r.g.scale.setScalar(edge * 1.0 + .001); });
+    const p3 = w('layers'); rise(layerSet, p3); playCompare(p3 > .1); layerSet.position.y += 2.72 + Math.sin(t * .8) * .03; layerSet.position.x = -.75; layerSet.rotation.set(-.02, .24 + Math.sin(t * .45) * .05, 0);
+    split.value = .5 + .4 * Math.sin(t * .75); knob.position.x = (split.value - .5) * LW; extras.forEach((c, n) => { const q = smooth(.45 + n * .1, .7 + n * .1, p3); c.scale.setScalar(q + .001); c.position.z = .34 + Math.sin(t * 1.2 + n) * .06; });
     const p4 = w('seo'); rise(seoSet, p4, -6); seoSet.position.y += Math.sin(t * .9) * .05; pin.position.set(0, 3.4 + Math.abs(Math.sin(t * 2)) * .12, 0); pin.rotation.set(-.35, Math.sin(t * .8) * .25, 0); pin.scale.setScalar(.76); bar.position.y = W0 < 860 ? 5.2 : 5.4; bar.rotation.x = -.28;
     pins.visible = beads.visible = p4 > .01;
     if (p4 > .01) { pinAt.forEach(([x, z], n) => { dummy.position.set(x, .7 + (1 - smooth(n / PN * .5, n / PN * .5 + .5, p4)) * 9, z); dummy.rotation.set(0, 0, 0); dummy.scale.setScalar(.72); dummy.updateMatrix(); pins.setMatrixAt(n, dummy.matrix); }); pins.instanceMatrix.needsUpdate = true;
       arcs.forEach((c, n) => { for (let j = 0; j < BE; j++) { const q = (j / BE + t * .09) % 1; c.getPoint(q, dummy.position); dummy.scale.setScalar(Math.sin(q * Math.PI) * p4 * 1.1); dummy.updateMatrix(); beads.setMatrixAt(n * BE + j, dummy.matrix); } }); beads.instanceMatrix.needsUpdate = true; }
     const p5 = w('web'); rise(webSet, p5, 6); winA.position.set(-.75, 2.0 + Math.sin(t * .8) * .04, -.3); winA.rotation.set(-.02, .2, 0); winB.position.set(.75, 4.35 + Math.sin(t * .8 + 2) * .05, -1.9); winB.rotation.set(.04, -.16, 0);
     boards.forEach(({ g, big, i: n }) => { const q = smooth(Math.abs(n - 2) * .15, Math.abs(n - 2) * .15 + .6, fame); g.visible = q > .005; g.scale.set(big, big * (q + .001), big); });
+    if (s > 3.6) posters.forEach(p => p.load());
+    if (fame > .005) boards.forEach(({ turn, s: face, i: n }) => {
+      const beat = t / 4.2 + n * .37, step = Math.floor(beat), flip = reduced ? 0 : smooth(.86, 1, beat - step), at = (n + (step + (flip > .5 ? 1 : 0)) * 5) % posters.length;
+      turn.rotation.y = (flip < .5 ? flip : flip - 1) * Math.PI; if (face.material.map !== posters[at].tex) face.material.map = posters[at].tex;
+    });
     flags.forEach((fl, n) => { const p = fl.geometry.attributes.position; for (let q = 0; q < p.count; q++) p.setZ(q, Math.sin(p.getX(q) * 7 - t * 5 + n) * .12 * p.getX(q)); p.needsUpdate = true; });
 
     renderer.render(scene, cam);
@@ -296,6 +315,6 @@ export async function createWorld(canvas, { mobile = false, reduced = false, bas
     get color() { return '#' + bg.getHexString(); },
     scene,
     get cost() { const { calls, triangles } = renderer.info.render; return { calls, triangles }; },
-    pause() { playReels(false); },
+    pause() { playReels(false); playCompare(false); },
   };
 }
