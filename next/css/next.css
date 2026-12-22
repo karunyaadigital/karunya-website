@@ -15,8 +15,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .skip{position:fixed;left:12px;top:-60px;z-index:20;background:var(--lime);color:var(--navy);padding:10px 16px}.skip:focus{top:12px}
 .wrap{width:min(1280px,100%);margin-inline:auto;padding-inline:var(--gut)}
 #stage{position:fixed;inset:0;width:100%;height:100lvh;z-index:0;opacity:0;transition:opacity .7s}
-#stage.on{opacity:1}
-main,footer{position:relative;z-index:1}
+#stage.on{opacity:1}#first{display:none}.swap{display:contents}.swap>div{display:grid;gap:20px}
+
+main,footer{position:relative;z-index:1}main>section:not(.final){position:relative;z-index:2}
 /* the veil keeps words readable over the city; its colour follows the scene */
 #veil{--c:#0251B0;position:fixed;inset:0;pointer-events:none;background:linear-gradient(90deg,var(--c) 22%,transparent 56%);opacity:.86}
 
@@ -76,6 +77,10 @@ main,footer{position:relative;z-index:1}
 .play{position:absolute;right:12px;top:12px;width:52px;height:52px;border-radius:50%;background:var(--lime);transition:transform .25s}.play::after{content:"";position:absolute;left:20px;top:15px;border:solid transparent;border-width:11px 0 11px 17px;border-left-color:var(--navy)}
 .reel button:hover .play{transform:scale(1.15)}
 
+/* websites */
+.sites{background:var(--blue);color:#fff;padding:clamp(76px,10vw,140px) 0 clamp(64px,8vw,110px)}.sites img{width:100%;height:auto;border-radius:18px}.sites li h3{margin-top:14px}.sites li p{color:#fff}.sites .wrap>h3{font:400 clamp(28px,3.4vw,46px)/1.1 Waylimo,serif;margin:clamp(48px,6vw,80px) 0 8px}.sites .rail{margin-top:22px}
+.made{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 24px}.made li:first-child{grid-column:1/-1}.idea{width:clamp(280px,34vw,470px)}
+
 /* eye chart */
 .why{background:var(--paper);padding:clamp(80px,11vw,160px) 0;text-align:center}.why h2{max-width:15em;margin:0 auto clamp(40px,6vw,80px);font-size:clamp(30px,3.6vw,50px)}
 .chart{display:grid;gap:clamp(30px,3.6vw,48px);justify-items:center}
@@ -104,17 +109,28 @@ dialog video{display:block;height:min(82svh,900px);max-width:94vw;border-radius:
 @media(max-width:1080px){.bar nav{display:none}#menuBtn{display:block}
 .bar nav.open{display:grid;position:absolute;inset:100% 0 auto;background:var(--paper);color:var(--navy);padding:12px var(--gut) 24px;gap:0;font-size:21px}}
 @media(max-width:859px){
-#veil{background:linear-gradient(180deg,var(--c) 34%,transparent 50%);height:100lvh}
-.pin{align-items:flex-start;padding-top:82px}.say{width:100%;gap:12px}
-h1{font-size:clamp(42px,12.4vw,64px)}.beat h2{font-size:clamp(34px,9.6vw,52px)}
-.beat .lead{font-size:16.5px;line-height:1.42}.beat .ticks{font-size:15px;gap:4px}.beat .note{font-size:13.5px}
-.dial{position:absolute;left:var(--gut);right:var(--gut);bottom:14px;width:auto;margin:0;background:var(--navy);padding:10px 18px 2px;border-radius:24px}
-.acts .btn{min-height:46px;padding-inline:17px}.nums{gap:12px 18px}.nums dt{font-size:14px}.nums dd{font-size:32px}
+h1{font-size:clamp(42px,12.6vw,64px)}
 .meter{gap:5px;font-size:14px}.meter b{min-width:2.7em}.bar{gap:12px}.bar .btn{display:none}.logo img{width:104px}
 .two,.cols{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:1fr 1fr}.addr{grid-column:1/-1}.steps{grid-template-columns:1fr 1fr}
-.final{align-items:flex-start;padding-top:96px;min-height:120svh}
+.made{grid-template-columns:minmax(0,1fr)}.ctabs{display:grid;grid-template-rows:repeat(5,auto);grid-auto-flow:column;justify-content:start;justify-items:start;overflow-x:auto;margin-inline:calc(var(--gut)*-1);padding:4px var(--gut);scrollbar-width:none}.ctabs button{min-width:max-content;white-space:nowrap}.doctors{overflow-x:clip}.cpanel{min-height:0}.idea{width:min(82vw,420px)}
 }
-@media(max-width:859px) and (max-height:700px){.beat .note{display:none}}
+/* Phone: the picture has the top of the screen, the words have the bottom. They never share a place. */
+@media(max-width:859px) and (orientation:portrait){
+#first{display:block;position:fixed;top:0;left:0;width:100%;height:100lvh;object-fit:cover;object-position:50% 0;z-index:0}.flat #first{display:none}
+#veil{--edge:51svh;height:100lvh;opacity:1;background:linear-gradient(180deg,transparent calc(var(--edge) - 34px),var(--c) calc(var(--edge) + 6px)),linear-gradient(180deg,var(--c) 6px,transparent 74px)}
+.pin{align-items:flex-end;padding:0 var(--gut) max(18px,env(safe-area-inset-bottom))}.say{width:100%;gap:12px}
+.beat,.beat:last-child{height:190svh}.beat.hero{height:170svh}
+.live .pin{position:fixed;inset:0 0 auto;pointer-events:none}.live .say{pointer-events:auto;will-change:opacity,transform}
+.live .swap{display:grid;width:100%}.live .swap>div{grid-area:1/1;align-content:start;gap:9px}.live .swap>div+div{opacity:0}
+.beat h2,.final h2{font-size:clamp(35px,10vw,54px)}
+.beat .lead,.final .lead{font-size:17px;line-height:1.42}.beat .ticks{font-size:16px;gap:6px}.beat .note{font-size:14px;line-height:1.4}
+.hero .lead span+span{display:none}
+.dial{width:100%;margin:0;background:var(--navy);padding:9px 18px 0;border-radius:22px}.dial input{height:46px}
+.acts{gap:10px}.acts .btn{min-height:48px;padding-inline:17px}.nums{gap:14px 18px}.nums dt{font-size:14.5px}.nums dd{font-size:clamp(30px,8.8vw,40px)}
+.final{position:relative;align-items:flex-end;min-height:100svh;padding:0}.final .say{padding:0 var(--gut) 28px;position:relative;background:var(--blue)}.final .say::before{content:"";position:absolute;inset:-40px 0 100%;background:linear-gradient(transparent,var(--blue))}
+}
+@media(max-height:520px) and (orientation:landscape){h1{font-size:40px}.beat h2{font-size:32px}.pin{padding-top:62px;padding-bottom:12px}.say{gap:9px}.beat .lead{font-size:15px;line-height:1.38}.beat .ticks{font-size:14px;gap:3px}.beat .note{display:none}.dial{display:none}.hero .lead span+span{display:none}.nums dd{font-size:28px}.nums dt{font-size:13px}.nums{gap:10px 16px}}
+@media(max-width:859px) and (max-height:600px) and (orientation:portrait){.beat .note{display:none}h1{font-size:40px}.beat h2,.final h2{font-size:32px}.beat .lead,.final .lead{font-size:16px}.beat .ticks{font-size:15px;gap:4px}.say{gap:9px}.beat .acts{flex-wrap:nowrap}.beat .acts .btn{padding-inline:14px;font-size:15px;min-height:46px}.nums dd{font-size:28px}.nums dt{font-size:13.5px}}
 .flat .beat{height:auto}.flat .pin{position:static;height:auto;min-height:70svh}.flat .dial,.flat .meter{display:none}.flat .hero{background:var(--blue) url(../img/poster.jpg) 70% 50%/cover}.flat .hero .pin{min-height:100svh}.flat #veil{display:none}.flat .hero .say{text-shadow:0 0 18px var(--blue)}.flat .beat.dark{background:var(--sky)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(min-width:860px){#famous .say{width:min(37%,480px)}#famous .nums dd{font-size:clamp(30px,2.9vw,42px)}#famous h2{font-size:clamp(36px,4.3vw,64px)}.hero .lead{max-width:28em}}

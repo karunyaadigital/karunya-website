@@ -22,6 +22,19 @@ export const SCENES = [
   { night: 1, bg: BLUE,      city: '#2A74D0', cam: [0, 2.9, 10], look: [0, 1.85, 0], need: 4.4, doc: [0, 0, 1, 0],           vis: 1,   crowd: 1,  eyes: 1,  phone: 0, reels: 0, layers: 0, seo: 0, web: 0, fame: 0, arms: [2.5, 0.6], head: [0, 0] },
 ];
 
+// On a phone the picture has the top of the screen to itself and the words sit below it.
+// wide/tall: world units that must fit in that picture. look/cam/doc: a closer composition for it.
+const PHONE = [
+  { look: [0, 1.75, 0], cam: [0, 2.6, 11.5], wide: 4.2, tall: 4.1 },
+  { look: [.35, 2.75, 0], cam: [.9, 2.9, 11.5], wide: 4.9, tall: 5.9, doc: [1.9, 1.5, .86, -.75] },
+  { look: [0, 2.6, 0], cam: [0, 3.0, 12], wide: 5.4, tall: 5.4, doc: [0, .6, 1.08, 0] },
+  { look: [.1, 2.75, 0], cam: [-1.2, 3.3, 12], wide: 4.9, tall: 5.9, doc: [1.62, 1.75, .62, -.7] },
+  { look: [0, 2.75, 0], cam: [0, 7.6, 14], wide: 5.4, tall: 6.2 },
+  { look: [.1, 2.8, 0], cam: [.5, 3.1, 12], wide: 5.5, tall: 6 },
+  { look: [.3, 3.2, 0], cam: [0, 4.2, 16.5], wide: 7, tall: 6.9 },
+  { look: [0, 1.85, 0], cam: [0, 2.6, 10], wide: 4.2, tall: 4.2 },
+].map((p, i) => ({ ...SCENES[i], ...p }));
+
 /* ------------------------------------------------------------------ helpers */
 
 function roundRect(w, h, r) {
@@ -54,7 +67,7 @@ export async function createWorld(canvas, { mobile = false, reduced = false, bas
   const url = p => base + p; quality.lite = mobile;
   const renderer = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap;
-  let dpr = Math.min(window.devicePixelRatio || 1, mobile ? 1.6 : 1.75);
+  let dpr = Math.min(window.devicePixelRatio || 1, mobile ? 2.2 : 1.75);
   const scene = new T.Scene(), bg = new T.Color(BLUE); scene.background = bg; scene.fog = new T.Fog(bg, 17, 46);
   const cam = new T.PerspectiveCamera(32, 1, .1, 120);
 
@@ -232,20 +245,21 @@ export async function createWorld(canvas, { mobile = false, reduced = false, bas
   });
 
   /* ---------------------------------------------------------------- drawing */
-  let W0 = 1, H0 = 1, shiftX = 0, shiftY = 0; const pointer = { x: 0, y: 0, sx: 0, sy: 0 };
+  let W0 = 1, H0 = 1, narrow = false, shiftX = 0, shiftY = 0; const pointer = { x: 0, y: 0, sx: 0, sy: 0 };
   function resize() {
     W0 = canvas.clientWidth || innerWidth; H0 = canvas.clientHeight || innerHeight;
     renderer.setPixelRatio(dpr); renderer.setSize(W0, H0, false); cam.aspect = W0 / H0;
-    const narrow = W0 < 860; shiftX = narrow ? 0 : .205; shiftY = narrow ? .215 : .02;
+    narrow = W0 < 860 && H0 > W0; shiftX = narrow ? 0 : .205; shiftY = narrow ? .215 : .02;
   }
   const A = new T.Color(), Bc = new T.Color(), cityA = new T.Color(), target = new T.Vector3();
   const rise = (g, w, drop = 7) => { g.visible = w > .004; g.position.y = -(1 - w) * drop; };
-  let lastLit = -1, lastBlend = -1, last = 0;
+  const UP = new T.Vector3(0, 1, 0); let last = 0;
 
-  function frame(s, visNow, t) {
+  // room (phones): { top, bottom, clip, turn, push } in screen pixels, radians and 0..1
+  function frame(s, visNow, t, room) {
     const dt = Math.min(.05, Math.max(0, t - last)); last = t; if (reduced) t = 2.2;
     s = clamp(s, 0, SCENES.length - 1);
-    const i = Math.min(SCENES.length - 2, Math.floor(s)), f = s - i, a = SCENES[i], b = SCENES[i + 1];
+    const set = room ? PHONE : SCENES, i = Math.min(set.length - 2, Math.floor(s)), f = s - i, a = set[i], b = set[i + 1];
     const k = n => lerp(a[n], b[n], f), kv = (n, j) => lerp(a[n][j], b[n][j], f);
     // Set pieces leave before the next ones arrive
     const w = n => a[n] && b[n] ? k(n) : a[n] ? 1 - smooth(0, .55, f) : b[n] ? smooth(.45, 1, f) : 0;
@@ -257,18 +271,25 @@ export async function createWorld(canvas, { mobile = false, reduced = false, bas
     const night = k('night'); cityA.lerpColors(A.set(a.city), Bc.set(b.city), f);
     kashi.stone.color.copy(cityA).lerp(A.set(night > .5 ? '#5E86C4' : '#F3D3A6'), lerp(.56, .3, night)); plazaMat.color.copy(cityA).lerp(A.set(WHITE), lerp(.62, .22, night)); kashi.stone.color.multiplyScalar(lerp(.86, .82, night)); kashi.steps.color.copy(kashi.stone.color).multiplyScalar(lerp(1, .92, night)); curb.material.color.copy(kashi.stone.color); plazaMat.color.multiplyScalar(lerp(.9, .8, night));
     key.intensity = lerp(2.05, 1.0, night); key.color.set('#fff2dc').lerp(A.set('#bcd6ff'), night); hemi.intensity = lerp(1.0, .7, night); scene.environmentIntensity = lerp(.42, .3, night); lamp.intensity = night * 26; follow.intensity = lerp(6, 95, night); follow.target.position.set(kv('doc', 0), 1.4, kv('doc', 1)); podMat.color.copy(cityA).lerp(A.set(WHITE), .5);
-    uni.t.value = t; uni.night.value = night; uni.lit.value = clamp((i === 1 && f < .4 ? .3 : .42 + visNow * .7)); kashi.update(t, night, W0 < 860 ? [5.5, 13, .62] : [9, 11.5, .8]);
+    uni.t.value = t; uni.night.value = night; uni.lit.value = clamp((i === 1 && f < .4 ? .3 : .42 + visNow * .7)); kashi.update(t, night, narrow ? [5.5, 13, .62] : [9, 11.5, .8]);
     const lum = bg.r * .3 + bg.g * .59 + bg.b * .11; ringMat.color.set(LIME).lerp(A.set(BLUE), smooth(.35, .7, lum));
 
     // Camera
     pointer.sx += (pointer.x - pointer.sx) * .05; pointer.sy += (pointer.y - pointer.sy) * .05;
     target.set(kv('look', 0), kv('look', 1), kv('look', 2));
     cam.position.set(kv('cam', 0), kv('cam', 1), kv('cam', 2)).sub(target);
-    const dist = cam.position.length(), usable = W0 < 860 ? 1 : .54, fit = k('need') / (2 * Math.tan(16 * Math.PI / 180) * cam.aspect * usable);
-    cam.position.multiplyScalar(Math.max(1, fit / dist)).add(target);
+    const dist = cam.position.length(), tan = 2 * Math.tan(16 * Math.PI / 180), usable = narrow ? 1 : .54;
+    const fit = room ? Math.max(k('wide') / (tan * cam.aspect), k('tall') * H0 / (tan * (room.bottom - room.top))) * (1 - room.push * .07) : k('need') / (tan * cam.aspect * usable);
+    cam.position.multiplyScalar(room ? fit / dist : Math.max(1, fit / dist));
+    if (room) cam.position.applyAxisAngle(UP, room.turn);
+    cam.position.add(target);
     cam.position.x += pointer.sx * .8; cam.position.y += -pointer.sy * .35 + Math.sin(f * Math.PI) * 1.1;
     cam.lookAt(target); scene.fog.near = 16 + Math.max(0, fit - dist); scene.fog.far = 58 + Math.max(0, fit - dist); uni.fog.value.set(scene.fog.near, scene.fog.far); uni.px.value = H0 * dpr;
-    cam.setViewOffset(W0, H0, -shiftX * W0, -(shiftY + (W0 < 860 ? .055 * k('seo') : 0)) * H0, W0, H0);
+    if (room) {
+      // Centre the picture in its own space, and draw nothing behind the words
+      cam.setViewOffset(W0, H0, 0, H0 / 2 - (room.top + room.bottom) / 2, W0, H0);
+      const high = Math.max(1, Math.min(H0, Math.ceil(room.clip))); renderer.setScissorTest(high < H0); renderer.setScissor(0, H0 - high, W0, high);
+    } else { cam.setViewOffset(W0, H0, -shiftX * W0, -(shiftY + (narrow ? .055 * k('seo') : 0)) * H0, W0, H0); renderer.setScissorTest(false); }
 
     // Doctor
     const D = doc.root, bob = Math.sin(t * 2.1) * .014;
@@ -283,7 +304,7 @@ export async function createWorld(canvas, { mobile = false, reduced = false, bas
     const podW = smooth(1.4, .4, Math.hypot(D.position.x + fame * .55, D.position.z)); podium.scale.set(1 + fame * .75, podW + .001, 1 + fame * .2); podium.position.y = .11 * podW; podium.position.x = fame * .75; ring.scale.set(1 + fame * .75, 1 + fame * .2, 1); ring.position.x = podium.position.x; ring.visible = podium.visible = podW > .02; ring.position.y = .2 * podW;
     cone.material.uniforms.k.value = (i === 0 ? visNow * (1 - f) : s > 6 ? s - 6 : 0) * 1.2; cone.visible = cone.material.uniforms.k.value > .01;
 
-    crowd.update(t, reduced ? 0 : dt, eyes, crowdW, W0 >= 860);
+    crowd.update(t, reduced ? 0 : dt, eyes, crowdW, !narrow);
     const love = eyes * crowdW; hearts.visible = love > .05;
     if (hearts.visible) { H.forEach((h, n) => { const q = (h.o + t * h.v) % 1, z = h.s * Math.sin(q * Math.PI) * smooth(.1, .8, love); dummy.position.set(h.x + Math.sin(t + n) * .2, .9 + q * 4.6, h.z); dummy.rotation.set(0, Math.sin(t * 1.4 + n) * .7, Math.sin(t + n * 2) * .2); dummy.scale.setScalar(z); dummy.updateMatrix(); hearts.setMatrixAt(n, dummy.matrix); }); hearts.instanceMatrix.needsUpdate = true; }
 
@@ -293,7 +314,7 @@ export async function createWorld(canvas, { mobile = false, reduced = false, bas
     if (reelGroup.visible) reels.forEach(r => { const q = ((r.i + .5 * r.row) / 4 + t * .022 * (r.row ? 1 : -1) + 20) % 1, th = (q - .5) * 3.1, edge = smooth(0, .12, q) * smooth(1, .88, q); r.g.position.set(Math.sin(th) * 3.15, (r.row ? 3.75 : 1.7) - (1 - p2) * (5 + r.i), -Math.cos(th) * 2.5 + .6); r.g.rotation.set(r.row ? .06 : -.04, -th * .72, 0); r.g.scale.setScalar(edge * 1.0 + .001); });
     const p3 = w('layers'); rise(layerSet, p3); playCompare(p3 > .1); layerSet.position.y += 2.72 + Math.sin(t * .8) * .03; layerSet.position.x = -.75; layerSet.rotation.set(-.02, .24 + Math.sin(t * .45) * .05, 0);
     split.value = .5 + .4 * Math.sin(t * .75); knob.position.x = (split.value - .5) * LW; extras.forEach((c, n) => { const q = smooth(.45 + n * .1, .7 + n * .1, p3); c.scale.setScalar(q + .001); c.position.z = .34 + Math.sin(t * 1.2 + n) * .06; });
-    const p4 = w('seo'); rise(seoSet, p4, -6); seoSet.position.y += Math.sin(t * .9) * .05; pin.position.set(0, 3.4 + Math.abs(Math.sin(t * 2)) * .12, 0); pin.rotation.set(-.35, Math.sin(t * .8) * .25, 0); pin.scale.setScalar(.76); bar.position.y = W0 < 860 ? 5.2 : 5.4; bar.rotation.x = -.28;
+    const p4 = w('seo'); rise(seoSet, p4, -6); seoSet.position.y += Math.sin(t * .9) * .05; pin.position.set(0, 3.4 + Math.abs(Math.sin(t * 2)) * .12, 0); pin.rotation.set(-.35, Math.sin(t * .8) * .25, 0); pin.scale.setScalar(.76); bar.position.y = narrow ? 5.2 : 5.4; bar.rotation.x = -.28;
     pins.visible = beads.visible = p4 > .01;
     if (p4 > .01) { pinAt.forEach(([x, z], n) => { dummy.position.set(x, .7 + (1 - smooth(n / PN * .5, n / PN * .5 + .5, p4)) * 9, z); dummy.rotation.set(0, 0, 0); dummy.scale.setScalar(.72); dummy.updateMatrix(); pins.setMatrixAt(n, dummy.matrix); }); pins.instanceMatrix.needsUpdate = true;
       arcs.forEach((c, n) => { for (let j = 0; j < BE; j++) { const q = (j / BE + t * .09) % 1; c.getPoint(q, dummy.position); dummy.scale.setScalar(Math.sin(q * Math.PI) * p4 * 1.1); dummy.updateMatrix(); beads.setMatrixAt(n * BE + j, dummy.matrix); } }); beads.instanceMatrix.needsUpdate = true; }

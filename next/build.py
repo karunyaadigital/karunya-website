@@ -87,7 +87,47 @@ FOOT = {
 WA_ICON = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3-.4-4.300-1.200l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.700 6.700 0 0 1-3.300-2.900c-.3-.4.2-.4.7-1.300.1-.2 0-.3 0-.4l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.200c0 1.300.9 2.500 1.100 2.700s1.900 2.900 4.600 4c1.700.7 2.400.8 3.200.7.5-.1 1.500-.6 1.700-1.200s.2-1.100.2-1.200-.300-.200-.500-.300z"/></svg>'
 wa = lambda label, cls='btn wa': f'<a class="{cls}" href="{WA}">{WA_ICON}{label}</a>'
 
+# file, client, city, state, address. 'live' is a running site, 'built' is finished but not public yet, 'concept' is a design only
+SITES = [
+    ('nurture-smile', 'Nurture Smile Dental & Implant Clinic', 'Greater Noida', 'live', 'https://nurturesmile.in'),
+    ('sangeeta-hospital', 'Sangeeta Hospital', 'Meerut', 'live', 'https://sangeetahospitalmeerut.com'),
+    ('devyani-mukherjee', 'Dr. Devyani Mukherjee', 'Delhi', 'built', ''),
+    ('alka-chaudhary', 'Dr. Alka Sony Chaudhary', 'Siwan', 'concept', ''),
+    ('shubhada-singh', 'Dr. Shubhada Singh', 'Padrauna', 'concept', ''),
+    ('saurabh-rai', 'Dr. Saurabh Rai', 'Ballia', 'concept', ''),
+    ('vaibhav-krishna', 'Dr. Vaibhav Krishna', 'Prayagraj', 'concept', ''),
+    ('tanu-sharma', 'Dr. Tanu Sharma', 'Meerut', 'concept', ''),
+    ('raman-jindal', 'Dr. Raman Jindal', 'Meerut', 'concept', ''),
+    ('neha-jha', 'Dr. Neha Jha', 'Darbhanga', 'concept', ''),
+    ('tanmay-datey', 'Dr. Tanmay Datey', 'Amravati', 'concept', ''),
+    ('manisha-chaudhary', 'Dr. Manisha Chaudhary', 'Meerut', 'concept', ''),
+    ('umesh-kanade', 'Dr. Umesh P. Kanade', 'Nanded', 'concept', ''),
+    ('garima-singh', 'Dr. Garima Singh', 'Varanasi', 'concept', ''),
+    ('swastik-health-care', 'Swastik Health Care', 'Banda', 'concept', ''),
+    ('harshit-singh', 'Dr. Harshit Singh', 'Darbhanga', 'concept', ''),
+    ('pk-verma', 'Dr. P. K. Verma', 'Mau', 'concept', ''),
+    ('asad-akram', 'Dr. Asad Akram', 'Purnia', 'concept', ''),
+    ('lubna-kamal', 'Dr. Lubna Kamal', 'Lucknow', 'concept', ''),
+    ('nitish-gupta', 'Dr. Nitish Gupta', 'Agra', 'concept', ''),
+    ('jyoti-tyagi', 'Dr. Jyoti Tyagi', 'Ghaziabad', 'concept', ''),
+    ('prakash-hospital', 'Prakash Multispeciality Hospital', 'Ramnagar, Varanasi', 'concept', ''),
+    ('rishabh-jaiswal', 'Dr. Rishabh Jaiswal', 'Lucknow', 'concept', ''),
+    ('smriti-singh', 'Dr. Smriti Singh', 'Munger', 'concept', ''),
+    ('madhuresh-kumar', 'Dr. Madhuresh Kumar', 'Siwan', 'concept', ''),
+    ('tanima-shukla', 'Dr. Tanima Shukla', 'Lucknow', 'concept', ''),
+    ('adri-devi', 'Adri Devi Memorial Hospital', 'Dehri-on-Sone', 'concept', ''),
+    ('unity-hospital', 'Unity Hospital', 'Purnia', 'concept', ''),
+    ('ak-singh', 'Dr. A. K. Singh', 'Lucknow', 'concept', ''),
+    ('navdeep-hospital', 'Navdeep Hospital', '', 'concept', ''),
+    ('national-hospital', 'National Hospital', 'Nawada', 'concept', ''),
+    ('deepankar-mishra', 'Dr. Deepankar Mishra', 'Lucknow', 'concept', ''),
+]
+
+
 def beat(n, id_, tone, title, body):
+    # Phones show the body in two turns under one heading; wider screens show both at once
+    cut = next((body.index(x, 1) for x in ('<ul', '<p class="lead">So') if x in body[1:]), None)
+    if cut: body = f'<div class="swap"><div>{body[:cut]}</div><div>{body[cut:]}</div></div>'
     return f'''<section class="beat {tone}" id="{id_}" data-scene="{n}" aria-labelledby="h-{id_}"><div class="pin"><div class="say">
 <h2 id="h-{id_}">{title}</h2>
 {body}
@@ -96,6 +136,8 @@ def beat(n, id_, tone, title, body):
 ul = lambda items: '<ul class="ticks">' + ''.join(f'<li>{i}</li>' for i in items) + '</ul>'
 
 def page():
+    sites_made = ''.join(f'''<li><img src="img/sites/{f}.webp" srcset="img/sites/{f}-m.webp 880w, img/sites/{f}.webp 1920w" sizes="(max-width:859px) 92vw, 46vw" alt="Home page of the {e(n)} website" loading="lazy" width="1920" height="1333"><h3>{e(n)}</h3><p>{c}. {f'<a href="{u}">Visit the live site</a>' if u else 'Built by us'}</p></li>''' for f, n, c, k, u in SITES if k != 'concept')
+    sites_ideas = ''.join(f'''<li class="idea"><img src="img/sites/{f}.webp" alt="Website design concept for {e(n)}" loading="lazy" width="880" height="611"><h3>{e(n)}</h3><p>{c + ', design concept' if c else 'Design concept'}</p></li>''' for f, n, c, k, u in SITES if k == 'concept')
     place = lambda q, h, c: f'{q}<br>{e(h) + ", " if h else ""}{c}'
     doctors = ''.join(f'''<li class="doc"><figure><img src="media/dr/{p}.jpg" alt="{n}, {q} in {c}" loading="lazy" width="600" height="750"></figure>
 <h3>{n}</h3><p>{place(q, h, c)}</p>{f'<a href="https://www.instagram.com/{i}/">See on Instagram<span class="sr"> for {n}</span></a>' if i else ''}</li>''' for p, n, q, h, c, i in DOCTORS)
@@ -135,7 +177,7 @@ def page():
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<canvas id="stage" aria-hidden="true"></canvas><div id="veil" aria-hidden="true"></div>
+<img id="first" src="img/poster-m.webp" alt="" width="780" height="1480" fetchpriority="high"><canvas id="stage" aria-hidden="true"></canvas><div id="veil" aria-hidden="true"></div>
 <header id="top" class="bar">
 <a class="logo" href="#main" aria-label="Karunya Digital, back to top"><img class="lw" src="assets/logo-white.png" alt="" width="120" height="38"><img class="ln" src="assets/logo-navy.png" alt="" width="120" height="38"></a>
 <nav id="menu" aria-label="Main"><a href="#social">Social media</a><a href="#seo">SEO</a><a href="#website">Website</a><a href="#doctors">Doctors</a><a href="#why">Why us</a></nav>
@@ -147,7 +189,7 @@ def page():
 <div id="story">
 <section class="beat hero light" data-scene="0"><div class="pin"><div class="say">
 <h1>Your city can’t see you yet.</h1>
-<p class="lead">Karunya Digital is a social media and SEO agency only for doctors. We edit your reels, run your pages and look after your website, so people know your name.</p>
+<p class="lead"><span>Karunya Digital is a social media and SEO agency only for doctors.</span> <span>We edit your reels, run your pages and look after your website, so people know your name.</span></p>
 <div class="acts"><a class="btn" href="audit.html">Get a free check</a>{wa('WhatsApp us')}</div>
 <div class="dial"><label for="vis">Drag to be seen</label><output id="visOut" for="vis">0% visible</output><input id="vis" type="range" min="0" max="100" value="0"></div>
 </div></div></section>
@@ -167,6 +209,12 @@ def page():
 <section class="work" id="work" aria-labelledby="h-work"><div class="wrap head"><h2 id="h-work">Press play. This is our editing.</h2><p>Real doctors, real reels. No two are edited the same way.</p></div>
 <ul class="rail auto" tabindex="0" aria-label="Reels">{reels}</ul>
 <div class="wrap railnav"><button type="button" data-rail="-1" aria-label="Previous reels">‹</button><button type="button" data-rail="1" aria-label="More reels">›</button><button type="button" class="hold" data-hold aria-pressed="false">Pause</button></div></section>
+
+<section class="sites" id="sites" aria-labelledby="h-sites"><div class="wrap head"><h2 id="h-sites">No two clinics look alike. Their websites don’t either.</h2><p>Websites we have made, and design concepts we drew for our other clients.</p></div>
+<ul class="wrap made">{sites_made}</ul>
+<div class="wrap"><h3 id="h-concepts">Design concepts</h3><p>First ideas for a home page. These sites have not been built yet.</p></div>
+<ul class="rail auto" tabindex="0" aria-labelledby="h-concepts">{sites_ideas}</ul>
+<div class="wrap railnav"><button type="button" data-rail="-1" aria-label="Previous designs">‹</button><button type="button" data-rail="1" aria-label="More designs">›</button><button type="button" class="hold" data-hold aria-pressed="false">Pause</button></div></section>
 
 <section class="why" id="why" aria-labelledby="h-why"><div class="wrap"><h2 id="h-why">Why doctors choose us. How far down can you read?</h2>
 <ol class="chart">{chart}</ol></div></section>
@@ -200,7 +248,7 @@ if '--preview' in sys.argv:
     css, js = (HERE / 'css/next.css').read_text(), ''.join((HERE / f'js/{f}').read_text() for f in ('page.js', 'world.js'))
     (dist / 'index.html').write_text(out)
     used = set(re.findall(r'(?:src|href|data-video)="((?:media|assets|fonts|css|js)/[^"]+)"', out)) | {'fonts/' + f for f in re.findall(r'fonts/([\w.-]+)', css)}
-    used |= {str(p.relative_to(HERE)) for d in ('js', 'img', 'media/loops', 'media/dr') for p in (HERE / d).rglob('*') if p.is_file() and 'LICENSE' not in p.name} | {'assets/k-lime.png', 'img/poster.jpg', 'media/before-after.mp4', 'media/before-after.jpg'}
+    used |= {str(p.relative_to(HERE)) for d in ('js', 'img', 'media/loops', 'media/dr') for p in (HERE / d).rglob('*') if p.is_file() and 'LICENSE' not in p.name} | {'assets/k-lime.png', 'img/poster.jpg', 'img/poster-m.webp', 'media/before-after.mp4', 'media/before-after.jpg'}
     for f in sorted(used):
         (dist / f).parent.mkdir(parents=True, exist_ok=True); shutil.copy((HERE / f).resolve(), dist / f)
     print(len(used) + 1, 'files,', sum(p.stat().st_size for p in dist.rglob('*') if p.is_file()) // 1024, 'KB')
