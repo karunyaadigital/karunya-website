@@ -72,10 +72,10 @@ STEPS = [
 ]
 FAQ = [
     ('What does Karunya Digital do for a doctor?', "Three things: social media management (scripts, editing, posting and replies), SEO management (your Google Business Profile and pages for your clinic's name and services) and website management. You get one clear report every month."),
-    ('Is my marketing safe under the NMC 2026 guidelines?', "Every post is planned as patient education and checked against the NMC's Guidelines on Ethical Advertising and Public Communication (October 2026). No patient testimonials, no before and after photos, no “best doctor” claims and no discount offers. Nothing goes live without your approval."),
+    ('Is my marketing safe under the NMC 2026 guidelines?', "Every post is planned as patient education and checked against the NMC's Guidelines on Ethical Advertising and Public Communication (October 2026). No patient testimonials, no before and after photos, no “best doctor” claims and no discount offers. Nothing goes live without your approval. <a href=\"blog-nmc-new-guidelines-doctors-social-media.html\">Read the NMC rules in plain words</a>."),
     ("I'm not comfortable on camera. Can you still help?", 'Yes. We write the script and guide you on what to say, where to stand and which light to use, so most doctors record on their own phone. If you prefer not to appear, voiceover and motion-graphic videos work too.'),
     ('How much of my time does it take every month?', 'One call to start. After that you approve the monthly calendar and give a little time for recording. Scripts, editing, captions, posting, Google updates and reports are handled by our team.'),
-    ('Do I need to be in Varanasi to work with you?', 'No. Our office is on Taktakpur Road, Varanasi, and we work with doctors in Meerut, Lucknow, Prayagraj, Agra, Greater Noida, Delhi, Bihar, Maharashtra and other places over WhatsApp and calls.'),
+    ('Do I need to be in Varanasi to work with you?', 'No. Our office is on Taktakpur Road, Varanasi, and we work with doctors in Meerut, Lucknow, Prayagraj, Agra, Greater Noida, Delhi, Bihar, Maharashtra and other places over WhatsApp and calls. <a href="blog-remote-vs-local-digital-marketing-agency-for-doctors.html">Remote or local agency: how to choose</a>.'),
     ('Can you promise the first rank on Google?', 'No, and nobody honestly can. We keep your profile, posts and pages complete and up to date, and show you the views, calls and direction requests every month.'),
 ]
 FOOT = {
@@ -136,6 +136,8 @@ def beat(n, id_, tone, title, body):
 ul = lambda items: '<ul class="ticks">' + ''.join(f'<li>{i}</li>' for i in items) + '</ul>'
 
 def page():
+    # The guide links under the footer come from the live site's own build, so new guides appear here too
+    guides = re.search(r'<div class="wrap f-guides">.*?</div>', (HERE.parent / 'site/privacy.html').read_text(), re.S)[0]
     sites_made = ''.join(f'''<li><img src="img/sites/{f}.webp" srcset="img/sites/{f}-m.webp 880w, img/sites/{f}.webp 1920w" sizes="(max-width:859px) 92vw, 46vw" alt="Home page of the {e(n)} website" loading="lazy" width="1920" height="1333"><h3>{e(n)}</h3><p>{c}. {f'<a href="{u}">Visit the live site</a>' if u else 'Built by us'}</p></li>''' for f, n, c, k, u in SITES if k != 'concept')
     sites_ideas = ''.join(f'''<li class="idea"><img src="img/sites/{f}.webp" alt="Website design concept for {e(n)}" loading="lazy" width="880" height="611"><h3>{e(n)}</h3><p>{c + ', design concept' if c else 'Design concept'}</p></li>''' for f, n, c, k, u in SITES if k == 'concept')
     place = lambda q, h, c: f'{q}<br>{e(h) + ", " if h else ""}{c}'
@@ -151,14 +153,13 @@ def page():
     chart = ''.join(f'<li style="--n:{i}"><h3>{a}</h3><p>{b}</p></li>' for i, (a, b) in enumerate(CHART))
     steps = ''.join(f'<li><h3>{a}</h3><p>{b}</p></li>' for a, b in STEPS)
     faq = ''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in FAQ)
-    foot = ''.join(f'<nav aria-label="{t}"><h3>{t}</h3>' + ''.join(f'<a href="{h}.html">{l}</a>' for h, l in ls) + '</nav>' for t, ls in FOOT.items())
+    foot = ''.join(f'<nav aria-label="{t}"' + (' id="specialties"' if t == 'Specialities' else '') + f'><h3>{t}</h3>' + ''.join(f'<a href="{h}.html">{l}</a>' for h, l in ls) + '</nav>' for t, ls in FOOT.items())
     old = (HERE.parent / 'site/index.html').read_text()
-    org = re.search(r'<script type="application/ld\+json">(\{"@context":"https://schema.org","@type":"ProfessionalService".*?)</script>', old, re.S)
-    ld = [org.group(1)] if org else []
-    ld.append(json.dumps({'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in FAQ]}, ensure_ascii=False))
+    ld = [x for x in re.findall(r'<script type="application/ld\+json">(.*?)</script>', old, re.S) if 'FAQPage' not in x]
+    ld.append(json.dumps({'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': re.sub(r' <a .*', '', a)}} for q, a in FAQ]}, ensure_ascii=False))
     ld = '\n'.join(f'<script type="application/ld+json">{x}</script>' for x in ld)
-    title = 'Social Media and SEO Agency for Doctors | Karunya Digital'
-    desc = 'Karunya Digital makes good doctors visible: social media management, video editing, SEO and website management, only for doctors and hospitals across India.'
+    # Same title and description that Google already knows
+    title, desc = re.search('<title>(.*?)</title>', old)[1], re.search('<meta name="description" content="(.*?)">', old)[1]
     return f'''<!DOCTYPE html>
 <html lang="en-IN">
 <head>
@@ -169,8 +170,10 @@ def page():
 <meta name="description" content="{desc}">
 <meta name="theme-color" content="#0251B0">
 <link rel="canonical" href="{LIVE}">
-<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="website"><meta property="og:url" content="{LIVE}"><meta property="og:image" content="{LIVE}assets/og-karunya.png">
+<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="website"><meta property="og:url" content="{LIVE}">
+<meta property="og:image" content="{LIVE}assets/og-karunya.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="Karunya Digital"><meta property="og:locale" content="en_IN"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="fonts/Waylimo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/next.css">
 {ld}
@@ -188,8 +191,8 @@ def page():
 <main id="main">
 <div id="story">
 <section class="beat hero light" data-scene="0"><div class="pin"><div class="say">
-<h1>Your city can’t see you yet.</h1>
-<p class="lead"><span>Karunya Digital is a social media and SEO agency only for doctors.</span> <span>We edit your reels, run your pages and look after your website, so people know your name.</span></p>
+<h1><span class="kick">Healthcare marketing agency in Varanasi</span> Your city can’t see you yet.</h1>
+<p class="lead"><span>Social media, SEO and websites, only for doctors.</span> <span>We edit your reels, run your pages and look after your website, so people know your name.</span></p>
 <div class="acts"><a class="btn" href="audit.html">Get a free check</a>{wa('WhatsApp us')}</div>
 <div class="dial"><label for="vis">Drag to be seen</label><output id="visOut" for="vis">0% visible</output><input id="vis" type="range" min="0" max="100" value="0"></div>
 </div></div></section>
@@ -231,6 +234,7 @@ def page():
 <div class="acts">{wa('WhatsApp +91 63864 92334')}<a class="btn" href="audit.html">Get a free check</a></div><p class="note">Or call <a href="tel:+917317659337">+91 73176 59337</a>, Monday to Saturday, 10 am to 7 pm.</p></div></section>
 </main>
 <footer><div class="wrap cols"><div class="addr"><img src="assets/logo-white.png" alt="Karunya Digital" width="150" height="47" loading="lazy"><p>You heal. We get you seen.</p><address>Taktakpur Road, Near Mahavir Mandir,<br>Varanasi, Uttar Pradesh 221001</address><p><a href="https://www.instagram.com/karunyadigital/">Instagram</a> <a href="https://www.facebook.com/karunyadigital">Facebook</a></p></div>{foot}</div>
+{guides}
 <p class="wrap legal">© 2026 Karunya Digital <a href="privacy.html">Privacy</a> <a href="terms.html">Terms</a></p></footer>
 <dialog id="player" aria-label="Video"><video controls playsinline></video><button type="button" id="close">Close</button></dialog>
 <script type="module" src="js/page.js"></script>
@@ -242,13 +246,21 @@ out = page()
 (HERE / 'js/clients.js').write_text('// Written by build.py: photo, name and city for the hoardings in the 3D city.\nexport const CLIENTS = ' + json.dumps([[p, n, c] for p, n, q, h, c, i in DOCTORS], ensure_ascii=False) + ';\n')
 (HERE / 'index.html').write_text(out)
 if '--preview' in sys.argv:
-    dist = HERE / 'dist'
+    # The whole new site in one folder: today's pages in the new design, plus the new home page
+    import inner
+    site, dist = HERE.parent / 'site', HERE / 'dist'
     shutil.rmtree(dist, ignore_errors=True); dist.mkdir()
-    out = re.sub(r'href="([a-z0-9-]+\.html)"', lambda m: f'href="{LIVE}{m[1]}"', out)
-    css, js = (HERE / 'css/next.css').read_text(), ''.join((HERE / f'js/{f}').read_text() for f in ('page.js', 'world.js'))
-    (dist / 'index.html').write_text(out)
-    used = set(re.findall(r'(?:src|href|data-video)="((?:media|assets|fonts|css|js)/[^"]+)"', out)) | {'fonts/' + f for f in re.findall(r'fonts/([\w.-]+)', css)}
-    used |= {str(p.relative_to(HERE)) for d in ('js', 'img', 'media/loops', 'media/dr') for p in (HERE / d).rglob('*') if p.is_file() and 'LICENSE' not in p.name} | {'assets/k-lime.png', 'img/poster.jpg', 'img/poster-m.webp', 'media/before-after.mp4', 'media/before-after.jpg'}
+    pages = {f.name: inner.convert(f.stem, f.read_text()) for f in site.glob('*.html') if f.name not in inner.SKIP} | {'index.html': out}
+    for name, html in pages.items(): (dist / name).write_text(html)
+    text = '\n'.join(pages.values()) + (site / 'js/main.js').read_text()
+    used = set(re.findall(r'(?:src|href|data-video|data-poster|poster|srcset)="((?:media|assets|fonts|css|js|img)/[^" ]+)', text)) | set(re.findall(r'(img/sites/[\w-]+\.webp)', text))
+    for sheet in ('style', 'chars', 'inner', 'next'):
+        for base in (site, HERE):
+            if (base / f'css/{sheet}.css').exists(): used |= {f.lstrip('./') for f in re.findall(r'url\(["\']?(\.\./[\w./-]+)', (base / f'css/{sheet}.css').read_text())}
+    used |= {str(p.relative_to(HERE)) for d in ('js', 'img/hero', 'media/loops', 'media/dr') for p in (HERE / d).rglob('*') if p.is_file() and 'LICENSE' not in p.name}
+    used |= {'assets/k-lime.png', 'img/poster.jpg', 'img/poster-m.webp', 'img/site-nurture.jpg', 'img/site-sangeeta.jpg', 'media/before-after.mp4', 'media/before-after.jpg'}
     for f in sorted(used):
-        (dist / f).parent.mkdir(parents=True, exist_ok=True); shutil.copy((HERE / f).resolve(), dist / f)
-    print(len(used) + 1, 'files,', sum(p.stat().st_size for p in dist.rglob('*') if p.is_file()) // 1024, 'KB')
+        src = next((b / f for b in (HERE, site) if (b / f).exists()), None)
+        if not src: print('missing', f); continue
+        (dist / f).parent.mkdir(parents=True, exist_ok=True); shutil.copy(src.resolve(), dist / f)
+    print(len(used) + len(pages), 'files,', sum(p.stat().st_size for p in dist.rglob('*') if p.is_file()) // 1024, 'KB')
