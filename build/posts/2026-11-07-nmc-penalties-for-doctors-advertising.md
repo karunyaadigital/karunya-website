@@ -1,5 +1,6 @@
 ---
 title: NMC penalties for doctors' advertising: warning to suspension, explained simply
+seo_title: NMC penalties for doctors' advertising, explained
 description: NMC penalties for doctors advertising under the October 2026 rules: the five penalty levels, the show-cause process, and how the 60-day appeal works.
 date: 2026-11-07
 category: NMC

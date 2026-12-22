@@ -1,5 +1,6 @@
 ---
 title: Dental clinic marketing agency in Varanasi: a 2026 guide for dentists
+seo_title: Dental clinic marketing agency in Varanasi: 2026 guide
 description: Looking for a dental clinic marketing agency in Varanasi? What the work covers, NDC 2026 rules, local search tips, red flags and questions to ask.
 date: 2026-11-18
 category: Agency

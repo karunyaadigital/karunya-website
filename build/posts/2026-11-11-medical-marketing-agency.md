@@ -1,5 +1,6 @@
 ---
 title: Medical marketing agency: what it does and how to pick one in 2026
+seo_title: Medical marketing agency: what it does, how to pick one
 description: What a medical marketing agency does for doctors in India, how it differs from a general agency, and what to check under the NMC 2026 rules.
 date: 2026-11-11
 category: Agency

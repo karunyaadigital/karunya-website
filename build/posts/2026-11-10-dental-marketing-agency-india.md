@@ -1,5 +1,6 @@
 ---
 title: Dental marketing agency in India: what to check after the NDC advisory
+seo_title: Dental marketing agency in India: what to check in 2026
 description: Hiring a dental marketing agency in India? What the work covers, what the NDC's October 2026 advisory rules out, and questions to ask before you sign.
 date: 2026-11-10
 category: Agency

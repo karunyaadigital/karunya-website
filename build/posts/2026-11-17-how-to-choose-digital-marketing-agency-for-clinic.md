@@ -1,5 +1,6 @@
 ---
 title: How to choose a digital marketing agency for clinic: a simple 2026 checklist
+seo_title: How to choose a digital marketing agency for your clinic
 description: How to choose a digital marketing agency for clinic owners: what to check, questions to ask, NMC 2026 limits and red flags, in simple words.
 date: 2026-11-17
 category: Agency

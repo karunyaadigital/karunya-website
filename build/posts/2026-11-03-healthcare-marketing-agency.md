@@ -1,5 +1,6 @@
 ---
 title: Healthcare marketing agency: what it should (and shouldn't) do for doctors in 2026
+seo_title: Healthcare marketing agency: what it should do for you
 description: What a healthcare marketing agency should do for doctors and hospitals in 2026, what the NMC rules now forbid, and how to check one before you sign.
 date: 2026-11-03
 category: Agency

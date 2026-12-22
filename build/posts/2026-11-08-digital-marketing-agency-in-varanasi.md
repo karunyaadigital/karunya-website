@@ -1,5 +1,6 @@
 ---
 title: Digital marketing agency in Varanasi: a practical guide for doctors and clinics
+seo_title: Digital marketing agency in Varanasi: guide for doctors
 description: Looking for a digital marketing agency in Varanasi for your clinic or hospital? What to check, local search tips, NMC-safe work and costs explained.
 date: 2026-11-08
 category: Agency

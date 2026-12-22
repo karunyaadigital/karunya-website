@@ -1,5 +1,6 @@
 ---
 title: Digital marketing agency for doctors in Patna: a 2026 hiring guide
+seo_title: Digital marketing agency for doctors in Patna (2026)
 description: How to choose a digital marketing agency for doctors in Patna: what to check, local search tips, costs and the NMC 2026 rules every Bihar clinic must follow.
 date: 2026-11-11
 category: Agency

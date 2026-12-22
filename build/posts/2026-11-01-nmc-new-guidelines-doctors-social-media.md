@@ -1,6 +1,7 @@
 ---
 title: NMC new guidelines 2026 for doctors on social media: what is allowed and what is banned
-description: The NMC's October 2026 ethical advertising guidelines explained simply for doctors and hospitals in India: testimonials, reviews, AI, photos, ads, penalties and a practical checklist.
+seo_title: NMC new guidelines 2026: doctors on social media
+description: The NMC's October 2026 advertising guidelines explained simply for doctors and hospitals: testimonials, reviews, AI, photos, ads and penalties.
 date: 2026-11-01
 category: NMC
 minutes: 8

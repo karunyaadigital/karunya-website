@@ -21,4 +21,5 @@ Goal: rank karunyadigital.online for agency-hiring searches, Varanasi first, the
 - `build.py` adds BlogPosting (with image, keywords), BreadcrumbList and FAQPage JSON-LD to every post automatically. The FAQ schema is read from the "## Frequently asked questions" section, so keep that exact heading and the **bold question** + answer format.
 - Related posts ("Keep reading") are picked by keyword overlap, speciality pages list matching guides, and the footer links the city agency guides on every page. A new city guide shows up in the footer when its keyword contains the city name (Varanasi, Lucknow, Prayagraj, Patna, Gorakhpur, Kanpur, Jaunpur, Mirzapur; add new cities to `GUIDE_CITIES`).
 - Page titles: primary keyword first, then "| Karunya Digital", plus "Varanasi" where it fits.
+- If a post `title` is over 60 characters, add a shorter `seo_title` (60 max, keyword first) in the front matter. It is used only for the browser/Google title; the H1 keeps `title`.
 - Never claim an office anywhere except Varanasi.

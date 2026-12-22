@@ -1,5 +1,6 @@
 ---
 title: Bio for doctors on Instagram: NMC-safe templates you can copy by speciality
+seo_title: Bio for doctors on Instagram: NMC-safe templates
 description: Ready-to-copy bio for doctors on Instagram, by speciality, written to stay factual and NMC-safe after the October 2026 guidelines.
 date: 2026-11-02
 category: Instagram

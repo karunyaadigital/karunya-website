@@ -1,5 +1,6 @@
 ---
 title: SEO for doctors: a simple guide to rank your clinic on Google in your city
+seo_title: SEO for doctors: rank your clinic on Google in your city
 description: SEO for doctors in plain language: Google Business Profile, website pages, local keywords and patient-education content, all within the NMC's 2026 rules.
 date: 2026-11-02
 category: SEO

@@ -1,5 +1,6 @@
 ---
 title: Healthcare marketing agency in India: how to compare your options in 2026
+seo_title: Healthcare marketing agency in India: how to compare
 description: Comparing a healthcare marketing agency in India? What to check, questions to ask, NMC 2026 limits and red flags, explained simply for doctors.
 date: 2026-11-16
 category: Agency

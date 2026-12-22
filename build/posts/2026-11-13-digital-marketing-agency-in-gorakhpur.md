@@ -1,5 +1,6 @@
 ---
 title: Digital marketing agency in Gorakhpur: a 2026 guide for doctors and clinics
+seo_title: Digital marketing agency in Gorakhpur for doctors (2026)
 description: Looking for a digital marketing agency in Gorakhpur for your clinic or hospital? What to check, fair scope, red flags and the NMC 2026 rules.
 date: 2026-11-13
 category: Agency

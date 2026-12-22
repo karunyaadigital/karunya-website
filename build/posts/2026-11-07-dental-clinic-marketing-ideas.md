@@ -1,5 +1,6 @@
 ---
 title: Dental clinic marketing ideas that are safe under the new 2026 rules
+seo_title: Dental clinic marketing ideas safe under 2026 rules
 description: Dental clinic marketing ideas for 2026 that respect the National Dental Commission advisory: patient education, Google profile, website and Reels.
 date: 2026-11-07
 category: Strategy

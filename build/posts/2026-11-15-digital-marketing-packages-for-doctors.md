@@ -1,5 +1,6 @@
 ---
 title: Digital marketing packages for doctors: what each level should include in 2026
+seo_title: Digital marketing packages for doctors: what to expect
 description: Comparing digital marketing packages for doctors? What starter, growth and premium plans should include, what to check and NMC 2026 limits.
 date: 2026-11-15
 category: Agency

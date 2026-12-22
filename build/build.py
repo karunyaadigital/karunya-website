@@ -15,6 +15,8 @@ WA_TXT = "+91 63864 92334"
 ADDR = "Taktakpur Road, Near Mahavir Mandir, Varanasi, Uttar Pradesh 221001"
 IG_FOUNDER = "https://www.instagram.com/bhanuhelpsdoctors/"
 IG_KARUNYA = "https://www.instagram.com/karunyadigital/"
+FB_KARUNYA = "https://www.facebook.com/karunyadigital"
+GMAPS_PLACE = "https://www.google.com/maps?cid=13717934087035643460"
 DEFAULT_MSG = "Hello Karunya Digital, I'm a doctor and I'd like to talk about marketing for my clinic."
 
 
@@ -72,7 +74,7 @@ def head(title, desc, page):
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/chars.css">
 <script>document.documentElement.classList.add("js")</script>
-<script type="application/ld+json">{{"@context":"https://schema.org","@type":"ProfessionalService","@id":"https://karunyadigital.online/#org","name":"Karunya Digital","alternateName":["Karunya Digital Varanasi","Karunya Digital healthcare marketing agency"],"slogan":"Specializes in healthcare marketing","url":"https://karunyadigital.online/","description":"Healthcare digital marketing agency in Varanasi for doctors, clinics and hospitals across India: Instagram reels, Google Business Profile, SEO and doctor branding","logo":"https://karunyadigital.online/assets/icon-blue-512.png","image":"https://karunyadigital.online/assets/icon-blue-512.png","knowsAbout":["Social media management for doctors","Healthcare marketing","SEO for doctors","Google Business Profile","NMC advertising guidelines"],"founder":{{"@type":"Person","name":"Bhanu Pratap Rai","jobTitle":"Founder","sameAs":"{IG_FOUNDER}"}},"sameAs":["{IG_KARUNYA}"],"telephone":"{CALL}","openingHours":"Mo-Sa 10:00-19:00","address":{{"@type":"PostalAddress","streetAddress":"Taktakpur Road, Near Mahavir Mandir","addressLocality":"Varanasi","postalCode":"221001","addressRegion":"Uttar Pradesh","addressCountry":"IN"}},"areaServed":["Varanasi","Lucknow","Prayagraj","Kanpur","Gorakhpur","Meerut","Agra","Greater Noida","Patna","Uttar Pradesh","Bihar",{{"@type":"Country","name":"India"}}]}}</script>
+<script type="application/ld+json">{{"@context":"https://schema.org","@type":"ProfessionalService","@id":"https://karunyadigital.online/#org","name":"Karunya Digital","alternateName":["Karunya Digital Varanasi","Karunya Digital healthcare marketing agency"],"slogan":"Specializes in healthcare marketing","url":"https://karunyadigital.online/","description":"Healthcare digital marketing agency in Varanasi for doctors, clinics and hospitals across India: Instagram reels, Google Business Profile, SEO and doctor branding","logo":"https://karunyadigital.online/assets/icon-blue-512.png","image":"https://karunyadigital.online/assets/icon-blue-512.png","knowsAbout":["Social media management for doctors","Healthcare marketing","SEO for doctors","Google Business Profile","NMC advertising guidelines"],"founder":{{"@type":"Person","name":"Bhanu Pratap Rai","jobTitle":"Founder","sameAs":"{IG_FOUNDER}"}},"sameAs":["{IG_KARUNYA}","{FB_KARUNYA}"],"hasMap":"{GMAPS_PLACE}","telephone":"{CALL}","openingHours":"Mo-Sa 10:00-19:00","address":{{"@type":"PostalAddress","streetAddress":"Taktakpur Road, Near Mahavir Mandir","addressLocality":"Varanasi","postalCode":"221001","addressRegion":"Uttar Pradesh","addressCountry":"IN"}},"areaServed":["Varanasi","Lucknow","Prayagraj","Kanpur","Gorakhpur","Meerut","Agra","Greater Noida","Patna","Uttar Pradesh","Bihar",{{"@type":"Country","name":"India"}}]}}</script>
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"WebSite","name":"Karunya Digital","alternateName":["Karunya Digital Varanasi","Karunya Digital healthcare marketing agency"],"url":"https://karunyadigital.online/"}}</script>
 </head>
 <body class="page-{page}">
@@ -163,7 +165,7 @@ def footer_guides():
             links.append(f'<a href="{slug}.html">{name}</a>')
     if not links:
         return ""
-    return f'<div class="wrap f-guides"><h4>Healthcare marketing guides</h4><p>{" · ".join(links)}</p></div>'
+    return f'<div class="wrap f-guides"><h3>Healthcare marketing guides</h3><p>{" · ".join(links)}</p></div>'
 
 
 def footer():
@@ -190,13 +192,13 @@ def footer():
     <div class="f-live"><span class="dot"></span><span>Varanasi, <b data-clock>Mon–Sat 10am–7pm</b> IST</span><span class="f-status" data-status></span></div>
    </div>
    <div class="f-cols">
-    <div><h4>Explore</h4><ul>{"".join(f'<li><a href="{h}">{n}</a></li>' for h, n in PAGES)}</ul></div>
-    <div><h4>Specialties</h4><ul>{"".join(f'<li><a href="{SPECS[k]["file"]}">{SPECS[k]["name"]}</a></li>' for k in SPECS)}{"".join(f'<li><a href="services.html">{n}</a></li>' for n in MORE_SPECS)}</ul></div>
-    <div><h4>Talk to us</h4><ul>
+    <div><h3>Explore</h3><ul>{"".join(f'<li><a href="{h}">{n}</a></li>' for h, n in PAGES)}</ul></div>
+    <div><h3>Specialties</h3><ul>{"".join(f'<li><a href="{SPECS[k]["file"]}">{SPECS[k]["name"]}</a></li>' for k in SPECS)}{"".join(f'<li><a href="services.html">{n}</a></li>' for n in MORE_SPECS)}</ul></div>
+    <div><h3>Talk to us</h3><ul>
      <li><a href="{wa()}" target="_blank" rel="noopener">WhatsApp {WA_TXT}</a></li>
      <li><a href="tel:{CALL}">Call {CALL_TXT}</a></li>
      <li class="addr">{ADDR}</li><li class="addr">Mon–Sat, 10am–7pm</li></ul></div>
-    <div><h4>Follow</h4><ul>
+    <div><h3>Follow</h3><ul>
      <li>{ig_btn(IG_KARUNYA, "karunyadigital", "f-ig")}</li>
      <li>{ig_btn(IG_FOUNDER, "bhanuhelpsdoctors", "f-ig")}</li></ul>
      <button class="to-top" type="button" data-top aria-label="Back to top"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to top</button>
@@ -218,7 +220,7 @@ def footer():
 
 def reel(src, name, sub, auto=True, cls="", cover=None):
     poster = f"media/{cover}" if cover else f"media/{src}.jpg"
-    cover_img = f'<img class="reel-cover" src="media/{cover}" alt="{name} video cover" loading="lazy" decoding="async">' if cover else ""
+    cover_img = f'<img class="reel-cover" src="media/{cover}" alt="{name} video cover" width="720" height="1280" loading="lazy" decoding="async">' if cover else ""
     return f'''<figure class="reel {cls}">
  <div class="reel-frame"><video src="media/{src}.mp4" poster="{poster}" muted loop playsinline preload="none" {"data-auto" if auto else ""} aria-label="{name}"></video>{cover_img}
  <button class="sound" type="button" data-sound aria-pressed="false">{SOUND}<span>Sound on</span></button></div>
@@ -510,7 +512,7 @@ def blog_post(p, posts):
 {f'<section class="sec white"><div class="wrap"><h2 style="font-size:clamp(1.6rem,3vw,2.2rem)">Keep reading</h2><div class="posts two">{rel}</div></div></section>' if rel else ''}
 </main>
 """
-    h = head(f"{p['title']} | Karunya Digital", p.get("description", ""), p["slug"])
+    h = head(f"{p.get('seo_title') or p['title']} | Karunya Digital", p.get("description", ""), p["slug"])
     h = h.replace('content="https://karunyadigital.online/assets/og-karunya.png"', f'content="https://karunyadigital.online/media/blog/{p["slug"]}.jpg"')
     h = h.replace('<meta property="og:type" content="website">', f'<meta property="og:type" content="article">\n<meta property="article:published_time" content="{p.get("date", "")}">')
     extra = f'<script type="application/ld+json">{ld}</script>\n<script type="application/ld+json">{bc}</script>\n'
@@ -1192,7 +1194,7 @@ def services():
          "Every script is written with the NMC guidelines in mind, and is shot only after your yes. Not comfortable on camera? Voiceover and motion graphics work too.", "I'd like to know more about Reels."),
         ("gmb", "Google Business Profile", "For clinics that rank low in “near me” searches or have an incomplete profile.",
          ["Complete profile: services, timings, photos, service area", "Weekly Google posts", "Review replies written in your tone", "Answers to common patient questions on your profile", "Monthly report: calls and direction requests"],
-         "We do everything that helps you show up first, and show you the results every month: views, calls and direction requests.", "I'd like to know more about Google Business Profile."),
+         "We do the work that helps more patients find you, and show you the results every month: views, calls and direction requests.", "I'd like to know more about Google Business Profile."),
         ("ads", "NMC-safe promotion", "For hospitals that want to share factual information about departments, facilities and health camps.",
          ["A check of every post against the October 2026 NMC guidelines", "Factual hospital awareness campaigns, only where the rules allow", "Health-day and awareness content", "No testimonials, offers or “best doctor” claims", "A clear monthly report"],
          "Since 6 October 2026, ads that promote an individual doctor's practice are risky under NMC rules. We'll tell you honestly what is safe before you spend a rupee.", "I'd like to know what promotion is safe under the NMC rules."),

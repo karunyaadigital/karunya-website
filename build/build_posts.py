@@ -18,7 +18,7 @@ def load_posts():
         base = os.path.basename(f)[:-3]
         slug = re.sub(r"^\d{4}-\d{2}-\d{2}-", "", base)
         meta["slug"] = "blog-" + slug
-        meta["html"] = _md.markdown(m.group(2), extensions=["tables", "sane_lists"])
+        meta["html"] = _md.markdown(m.group(2), extensions=["tables", "sane_lists"]).replace("<table>", '<table tabindex="0">')
         meta.setdefault("category", "Strategy")
         meta.setdefault("minutes", "5")
         posts.append(meta)

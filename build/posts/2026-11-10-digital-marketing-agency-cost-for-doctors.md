@@ -1,5 +1,6 @@
 ---
 title: Digital marketing agency cost for doctors: what you pay for in 2026
+seo_title: Digital marketing agency cost for doctors in 2026
 description: What decides digital marketing agency cost for doctors in India: scope, pricing models, hidden extras and what NMC 2026 rules say about how agencies get paid.
 date: 2026-11-10
 category: Agency

@@ -1,5 +1,6 @@
 ---
 title: Google reviews for doctors under NMC rules: what you can and can't do in 2026
+seo_title: Google reviews for doctors: NMC rules for 2026
 description: Google reviews for doctors after the NMC's October 2026 rules: how to reply safely, handle fake reviews, and what never to do with ratings.
 date: 2026-11-03
 category: Google Business Profile

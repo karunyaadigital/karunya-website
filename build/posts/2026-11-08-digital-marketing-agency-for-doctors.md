@@ -1,5 +1,6 @@
 ---
 title: Digital marketing agency for doctors: services, costs and a 2026 hiring checklist
+seo_title: Digital marketing agency for doctors: hiring checklist
 description: Hiring a digital marketing agency for doctors? What it should do, how pricing works, red flags under NMC 2026 rules, and questions to ask first.
 date: 2026-11-08
 category: Agency
