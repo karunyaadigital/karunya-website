@@ -1,0 +1,92 @@
+// Page behaviour: scroll drives the 3D story, plus rails, reels and the menu.
+const $ = (q, r = document) => r.querySelector(q), $$ = (q, r = document) => [...r.querySelectorAll(q)];
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const ease = k => k * k * (3 - 2 * k);
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const bar = $('#top'), canvas = $('#stage'), dial = $('#vis'), veil = $('#veil'), beats = $$('.beat'), final = $('[data-final]'), story = $('#story');
+const VIS = [0, 0, .66, .76, .94, .97, 1, 1];
+
+/* scroll position -> scene position */
+let tops = [], storyEnd = 0, finalTop = 0;
+function measure() {
+  tops = beats.map(b => b.getBoundingClientRect().top + scrollY); storyEnd = story.getBoundingClientRect().bottom + scrollY; finalTop = final.getBoundingClientRect().top + scrollY;
+}
+function sceneAt(y) {
+  if (y > storyEnd) return 7;
+  let i = 0; while (i < tops.length - 1 && y >= tops[i + 1]) i++;
+  if (i === tops.length - 1) return i;
+  // The set changes while one text panel leaves and the next arrives
+  const h = innerHeight, start = tops[i + 1] - h * 1.05, end = tops[i + 1] - h * .08;
+  return i + ease(clamp((y - start) / (end - start)));
+}
+
+/* header eye and slider */
+let shownPct = -1, user = 0, intro = reduced ? 0 : 1, touched = false;
+function meter(v) {
+  const p = Math.round(v * 100); if (p === shownPct) return; shownPct = p;
+  $('#pct').textContent = p + '%'; const o = 1 + v * 16;
+  $('#lid').setAttribute('d', `M3 16Q24 ${16 - o} 45 16Q24 ${16 + o} 3 16Z`); $('#iris').setAttribute('r', (v * 5.6).toFixed(1));
+}
+function setDial(v) { dial.style.setProperty('--v', v + '%'); $('#visOut').textContent = v + '% visible'; }
+dial.addEventListener('input', () => { touched = true; user = dial.value / 100; setDial(dial.value); });
+setDial(0);
+
+function paintBar(y, s) {
+  const solid = y > storyEnd - 60 && y < finalTop - 60;
+  bar.classList.toggle('solid', solid); bar.classList.toggle('ink', !solid && s > 2.5 && s < 6.6);
+}
+
+/* 3D stage. Text is readable before it loads and stays readable without it. */
+const flat = () => { document.documentElement.classList.add('flat'); measure(); };
+async function start() {
+  let world;
+  try {
+    const { createWorld } = await import('./world.js');
+    world = await createWorld(canvas, { mobile: innerWidth < 860, reduced });
+  } catch (err) { console.warn('3D stage unavailable', err); return flat(); }
+  measure();
+  let s = sceneAt(scrollY), v = intro, clock = 0, prev = performance.now(), born = prev, slow = 0, n = 0, idle = false, raf = 0;
+  const draw = now => {
+    raf = requestAnimationFrame(draw);
+    const gap = now - prev; prev = now; const dt = Math.min(.05, gap / 1000), y = scrollY, h = innerHeight;
+    const goal = sceneAt(y), onStage = y < storyEnd || y > finalTop - h;
+    paintBar(y, goal);
+    if (!onStage) { if (!idle) { world.pause(); idle = true; } meter(1); return; }
+    if (idle || Math.abs(goal - s) > 1.6) s = goal; idle = false;
+    clock += dt; s += (goal - s) * (reduced ? 1 : 1 - Math.exp(-dt * 7)); if (Math.abs(goal - s) < .0005) s = goal;
+    // Opening: she is there, then she fades from view
+    if (intro > 0 && !touched) intro = clamp(1.7 - (now - born) / 1400); else intro = 0;
+    const a = Math.floor(s), f = s - a, at = i => i === 0 ? Math.max(user, intro) : VIS[Math.min(7, i)];
+    const goalV = at(a) + (at(a + 1) - at(a)) * f; v += (goalV - v) * (reduced ? 1 : 1 - Math.exp(-dt * 6)); if (Math.abs(goalV - v) < .004) v = goalV;
+    meter(v); world.frame(s, v, clock); veil.style.setProperty('--c', world.color);
+    if (gap < 400) { slow += gap; if (++n === 50) { if (slow / n > 30) world.cheaper(); slow = n = 0; } }
+  };
+  window.__stage = { world, stop: () => cancelAnimationFrame(raf), show: (y, vis, t) => { const g = sceneAt(y); paintBar(y, g); const a = Math.floor(g), at = i => i === 0 ? vis : VIS[Math.min(7, i)], q = at(a) + (at(Math.min(7, a + 1)) - at(a)) * (g - a); meter(q); world.frame(g, q, t); veil.style.setProperty('--c', world.color); } };
+  let w = innerWidth;
+  addEventListener('resize', () => { if (innerWidth !== w || innerWidth > 860) { w = innerWidth; world.resize(); } measure(); });
+  addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { world.pointer.x = e.clientX / innerWidth * 2 - 1; world.pointer.y = e.clientY / innerHeight * 2 - 1; } }, { passive: true });
+  canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); cancelAnimationFrame(raf); canvas.classList.remove('on'); flat(); });
+  raf = requestAnimationFrame(draw); canvas.classList.add('on');
+}
+new ResizeObserver(measure).observe($('#main')); measure(); start();
+if (!window.__stage) addEventListener('scroll', () => paintBar(scrollY, sceneAt(scrollY)), { passive: true });
+
+/* photos and the eye chart come into focus once they are properly on screen */
+const focus = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('seen'); focus.unobserve(x.target); } }), { threshold: .55, rootMargin: '0px 0px -8% 0px' });
+$$('.doc,.chart li').forEach(x => focus.observe(x));
+
+/* rails */
+$$('.railnav').forEach(nav => { const rail = nav.previousElementSibling, go = d => rail.scrollBy({ left: d * rail.clientWidth * .7, behavior: reduced ? 'auto' : 'smooth' });
+  nav.addEventListener('click', e => { const b = e.target.closest('button'); if (b) go(+b.dataset.rail); });
+  rail.addEventListener('keydown', e => { if (e.target === rail && /Arrow(Left|Right)/.test(e.key)) { e.preventDefault(); go(e.key === 'ArrowRight' ? 1 : -1); } }); });
+
+/* reel player */
+const box = $('#player'), video = $('video', box);
+document.addEventListener('click', e => { const b = e.target.closest('[data-video]'); if (b) { video.src = b.dataset.video; box.showModal(); video.play().catch(() => {}); } });
+$('#close').addEventListener('click', () => box.close()); box.addEventListener('click', e => { if (e.target === box) box.close(); });
+box.addEventListener('close', () => { video.pause(); video.removeAttribute('src'); video.load(); });
+
+/* menu */
+const mb = $('#menuBtn'), menu = $('#menu'), setMenu = o => { menu.classList.toggle('open', o); mb.setAttribute('aria-expanded', o); mb.textContent = o ? 'Close' : 'Menu'; };
+mb.addEventListener('click', () => setMenu(!menu.classList.contains('open'))); menu.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
