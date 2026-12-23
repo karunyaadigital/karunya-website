@@ -1439,6 +1439,9 @@ for fn, html in [(city_slug(k) + ".html", city_page(k)) for k in CITY_PAGES] + [
 _LM = {q["slug"] + ".html": str(q.get("date", ""))[:10] for q in POSTS if q.get("date")}
 pages = ["", VNS_SLUG + ".html"] + [city_slug(k) + ".html" for k in CITY_PAGES] + [k + ".html" for k in SVC_PAGES] + [SPECS[k]["file"] for k in SPECS] + ["blog.html"] + [p["slug"] + ".html" for p in POSTS] + ["audit.html", "services.html", "work.html", "about.html", "contact.html", "privacy.html", "terms.html"]
 open(os.path.join(OUT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>https://karunyadigital.online/{p}</loc><lastmod>{_LM.get(p, datetime.date.today().isoformat())}</lastmod></url>" for p in pages) + "</urlset>")
+# The 2027 design: a new home page, and every inner page restyled (see next/README.md)
+import subprocess, sys
+subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "next", "build.py"), "--live"], check=True)
 for _f in glob.glob(os.path.join(OUT, "*.html")):
     _t = open(_f).read().lower()
     for _b in BANNED:
