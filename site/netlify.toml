@@ -2,6 +2,9 @@
   publish = "."
   command = ""
 
+[build.processing.html]
+  pretty_urls = false
+
 # SEO: one address per page. Extensionless URLs 301 to the .html version (the canonical).
 [[redirects]]
   from = "/about"
