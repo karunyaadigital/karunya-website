@@ -160,7 +160,7 @@ def footer_guides():
         m.sort(key=lambda p: (len(p.get("keyword", "")), p.get("date", "")))
         if m:
             links.append(f'<a href="{m[0]["slug"]}.html">Agency guide: {c}</a>')
-    for slug, name in [("blog-digital-marketing-agency-for-doctors", "Digital marketing agency for doctors"), ("blog-hospital-marketing-agency", "Hospital marketing agency"), ("blog-digital-marketing-agency-cost-for-doctors", "Agency cost for doctors")]:
+    for slug, name in [("blog-digital-marketing-agency-for-doctors", "Digital marketing agency for doctors"), ("blog-hospital-marketing-agency", "Hospital marketing agency"), ("blog-digital-marketing-agency-cost-for-doctors", "Agency cost for doctors"), ("blog-digital-marketing-packages-for-doctors", "Marketing packages for doctors"), ("blog-healthcare-marketing-agency-in-india", "Healthcare marketing agencies in India"), ("blog-medical-marketing-agency", "Medical marketing agency")]:
         if any(p["slug"] == slug for p in posts):
             links.append(f'<a href="{slug}.html">{name}</a>')
     if not links:
