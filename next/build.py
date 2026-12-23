@@ -2,6 +2,7 @@
 """Builds next/index.html (the new website) and next/dist/ (a self-contained private preview).
 
   python3 next/build.py            writes next/index.html
+  python3 next/build.py --live     puts the new design into site/ (build/build.py does this itself);
   python3 next/build.py --preview  also writes next/dist/ with real copies of every file;
                                    links to inner pages go to the live site there.
 """
@@ -245,22 +246,26 @@ def page():
 out = page()
 (HERE / 'js/clients.js').write_text('// Written by build.py: photo, name and city for the hoardings in the 3D city.\nexport const CLIENTS = ' + json.dumps([[p, n, c] for p, n, q, h, c, i in DOCTORS], ensure_ascii=False) + ';\n')
 (HERE / 'index.html').write_text(out)
-if '--preview' in sys.argv:
-    # The whole new site in one folder: today's pages in the new design, plus the new home page
+
+def assemble(site, out_dir, home):
+    """Writes the new site into out_dir from the pages in site. Both can be the same folder."""
     import inner
-    site, dist = HERE.parent / 'site', HERE / 'dist'
-    shutil.rmtree(dist, ignore_errors=True); dist.mkdir()
-    pages = {f.name: inner.convert(f.stem, f.read_text()) for f in site.glob('*.html') if f.name not in inner.SKIP} | {'index.html': out}
-    for name, html in pages.items(): (dist / name).write_text(html)
+    pages = {f.name: inner.convert(f.stem, f.read_text()) for f in site.glob('*.html') if f.name not in inner.SKIP} | {'index.html': home}
+    for name, html in pages.items(): (out_dir / name).write_text(html)
     text = '\n'.join(pages.values()) + (site / 'js/main.js').read_text()
     used = set(re.findall(r'(?:src|href|data-video|data-poster|poster|srcset)="((?:media|assets|fonts|css|js|img)/[^" ]+)', text)) | set(re.findall(r'(img/sites/[\w-]+\.webp)', text))
-    for sheet in ('style', 'chars', 'inner', 'next'):
-        for base in (site, HERE):
-            if (base / f'css/{sheet}.css').exists(): used |= {f.lstrip('./') for f in re.findall(r'url\(["\']?(\.\./[\w./-]+)', (base / f'css/{sheet}.css').read_text())}
-    used |= {str(p.relative_to(HERE)) for d in ('js', 'img/hero', 'media/loops', 'media/dr') for p in (HERE / d).rglob('*') if p.is_file() and 'LICENSE' not in p.name}
+    used |= {'fonts/Waylimo.woff2'} | {f'fonts/figtree-latin-{w}-normal.woff2' for w in (400, 500, 700)}
+    used |= {str(p.relative_to(HERE)) for d in ('js', 'img/hero', 'media/loops', 'media/dr') for p in (HERE / d).rglob('*') if p.is_file()}
     used |= {'assets/k-lime.png', 'img/poster.jpg', 'img/poster-m.webp', 'img/site-nurture.jpg', 'img/site-sangeeta.jpg', 'media/before-after.mp4', 'media/before-after.jpg'}
     for f in sorted(used):
-        src = next((b / f for b in (HERE, site) if (b / f).exists()), None)
-        if not src: print('missing', f); continue
-        (dist / f).parent.mkdir(parents=True, exist_ok=True); shutil.copy(src.resolve(), dist / f)
-    print(len(used) + len(pages), 'files,', sum(p.stat().st_size for p in dist.rglob('*') if p.is_file()) // 1024, 'KB')
+        src, to = next((b / f for b in (HERE, site) if (b / f).exists()), None), out_dir / f
+        if not src: raise SystemExit(f'missing file: {f}')
+        to.parent.mkdir(parents=True, exist_ok=True)
+        if not (to.exists() and to.resolve() == src.resolve()): shutil.copyfile(src.resolve(), to)
+    print(len(pages), 'pages and', len(used), 'files in', out_dir.name)
+
+
+SITE = HERE.parent / 'site'
+if '--preview' in sys.argv:
+    shutil.rmtree(HERE / 'dist', ignore_errors=True); (HERE / 'dist').mkdir(); assemble(SITE, HERE / 'dist', out)
+if '--live' in sys.argv: assemble(SITE, SITE, out)

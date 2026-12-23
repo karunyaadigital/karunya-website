@@ -79,6 +79,7 @@ def films(html):
 
 
 def convert(slug, html):
+    if 'css/inner.css' in html: return html
     name = still(slug); tone = 'light' if name in LIGHT else 'dark'
     html = re.sub(r'<body class="([^"]*)">', rf'<body class="\1 k27 on-{tone}">', html, count=1)
     html = html.replace('<link rel="stylesheet" href="css/chars.css">', '<link rel="stylesheet" href="css/chars.css">\n<link rel="stylesheet" href="css/inner.css">', 1)
@@ -120,6 +121,6 @@ if __name__ == '__main__':
     folder = pathlib.Path(sys.argv[1]); n = 0
     for f in sorted(folder.glob('*.html')):
         old = f.read_text()
-        if f.name in SKIP or 'k27' in old[:20000] and 'css/inner.css' in old: continue
+        if f.name in SKIP: continue
         f.write_text(convert(f.stem, old)); n += 1
     print(n, 'inner pages in the new design')
