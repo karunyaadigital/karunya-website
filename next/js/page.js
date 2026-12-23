@@ -42,6 +42,12 @@ function phoneRoom(y, s) {
   return { top: 58, bottom, clip: bottom + 70, turn: (walk - .5) * .28 + pull, push: walk };
 }
 
+/* wide screens: words dissolve as they pass under the header, so they never run into the logo or the menu */
+const says = $$('.beat .say'); let cuts = [];
+function tuck() {
+  says.forEach((x, i) => { const c = live ? -99 : Math.round(104 - x.getBoundingClientRect().top); if (c !== cuts[i]) { cuts[i] = c; x.style.setProperty('--cut', c + 'px'); } });
+}
+
 /* header eye and slider */
 let shownPct = -1, user = 0, intro = reduced ? 0 : 1, touched = false;
 function meter(v) {
@@ -56,6 +62,31 @@ setDial(0);
 function paintBar(y, s) {
   const solid = y > storyEnd - 60 && (y < finalTop - 60 || y > finalTop + (live ? 24 : 160));
   bar.classList.toggle('solid', solid); bar.classList.toggle('ink', !solid && s > 2.5 && s < 6.6);
+}
+
+/* bands of words slide sideways as the page moves */
+const bands = $$('.tape').map(t => ({ t, row: t.firstElementChild, dir: t.classList.contains('back') ? 1 : -1, top: 0, loop: 0 }));
+function tapes(y) {
+  if (reduced) return;
+  for (const b of bands) {
+    if (!b.loop) { b.loop = b.row.scrollWidth / 6; b.top = b.t.getBoundingClientRect().top + scrollY; }
+    if (y + innerHeight < b.top - 200 || y > b.top + 400) continue;
+    const x = ((y - b.top) * .45 * b.dir % b.loop - b.loop) % b.loop; b.row.style.transform = `translate3d(${x.toFixed(1)}px,0,0)`;
+  }
+}
+addEventListener('resize', () => bands.forEach(b => { b.loop = 0; }));
+
+/* the numbers count up once, when the city scene arrives */
+let counted = reduced;
+function count() {
+  if (counted) return; counted = true;
+  $$('#famous dd').forEach(dd => {
+    const m = dd.textContent.match(/^([\d.,]+)(.*)$/); if (!m) return;
+    const end = parseFloat(m[1].replace(/,/g, '')), dec = (m[1].split('.')[1] || '').length, comma = m[1].includes(','), t0 = performance.now();
+    dd.style.fontVariantNumeric = 'tabular-nums';
+    const tick = now => { const k = clamp((now - t0) / 1500), v = end * (1 - Math.pow(1 - k, 3)); dd.textContent = (comma ? Math.round(v).toLocaleString('en-IN') : v.toFixed(dec)) + m[2]; if (k < 1) requestAnimationFrame(tick); else dd.textContent = m[1] + m[2]; };
+    requestAnimationFrame(tick);
+  });
 }
 
 /* 3D stage. Text is readable before it loads and stays readable without it. */
@@ -75,7 +106,7 @@ async function start() {
     const gap = now - prev; prev = now; const dt = Math.min(.05, gap / 1000), y = scrollY, h = innerHeight;
     if (Math.abs(y - glide) > h * 1.6 || reduced) glide = y; else glide += (y - glide) * (1 - Math.exp(-dt * 11));
     const goal = sceneAt(live ? glide : y), onStage = y < storyEnd || y > finalTop - h;
-    paintBar(y, goal);
+    paintBar(y, goal); tuck(); tapes(y); if (goal > 5.55) count();
     if (!onStage) { if (!idle) { world.pause(); idle = true; } meter(1); return; }
     if (idle || Math.abs(goal - s) > 1.6) s = goal; idle = false;
     clock += dt; s += (goal - s) * (reduced || live ? 1 : 1 - Math.exp(-dt * 7)); pull += (swipe - pull) * (1 - Math.exp(-dt * 6)); if (Math.abs(goal - s) < .0005) s = goal;
@@ -98,11 +129,32 @@ async function start() {
   raf = requestAnimationFrame(draw); canvas.classList.add('on');
 }
 new ResizeObserver(measure).observe($('#main')); measure(); start();
-if (!window.__stage) addEventListener('scroll', () => paintBar(scrollY, sceneAt(scrollY)), { passive: true });
+if (!window.__stage) addEventListener('scroll', () => { const g = sceneAt(scrollY); paintBar(scrollY, g); tuck(); tapes(scrollY); if (g > 5.55) count(); }, { passive: true });
 
 /* photos and the eye chart come into focus once they are properly on screen */
 const focus = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('seen'); focus.unobserve(x.target); } }), { threshold: .55, rootMargin: '0px 0px -8% 0px' });
 $$('.doc,.chart li').forEach(x => focus.observe(x));
+
+/* headings after the story rise word by word, once */
+if (!reduced) {
+  const rise = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); rise.unobserve(x.target); } }), { threshold: .3, rootMargin: '0px 0px -6% 0px' });
+  $$('main>section:not(.beat) h2').forEach(h => {
+    if (h.children.length) return; const words = h.textContent.trim().split(/\s+/); h.setAttribute('aria-label', h.textContent.trim()); h.textContent = '';
+    words.forEach((w, i) => { const o = document.createElement('span'), n = document.createElement('span'); o.className = 'w'; o.setAttribute('aria-hidden', 'true'); n.textContent = w; n.style.setProperty('--i', i); o.append(n); h.append(o, ' '); });
+    h.classList.add('split'); rise.observe(h);
+  });
+}
+
+/* wide screens with a mouse: a ring follows the pointer and names what a press will do */
+if (matchMedia('(hover:hover) and (pointer:fine)').matches && !reduced) {
+  const ring = document.createElement('div'); ring.className = 'ring'; ring.setAttribute('aria-hidden', 'true'); document.body.append(ring);
+  let x = -99, y = -99, rx = x, ry = y, on = false;
+  addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; x = e.clientX; y = e.clientY; if (!on) { on = true; rx = x; ry = y; ring.classList.add('on'); requestAnimationFrame(follow); }
+    const t = e.target.closest('[data-video],.rail,a,button,summary,input,[role=tab]'), kind = !t ? '' : t.matches('[data-video]') ? 'play' : t.matches('.rail') ? 'drag' : 'big';
+    if (ring.dataset.k !== kind) { ring.dataset.k = kind; ring.textContent = kind === 'play' ? 'Play' : kind === 'drag' ? 'Scroll' : ''; } }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', () => { on = false; ring.classList.remove('on'); });
+  const follow = () => { if (!on) return; rx += (x - rx) * .22; ry += (y - ry) * .22; ring.style.transform = `translate3d(${rx.toFixed(1)}px,${ry.toFixed(1)}px,0)`; requestAnimationFrame(follow); };
+}
 
 const box = $('#player'), video = $('video', box);
 

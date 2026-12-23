@@ -136,6 +136,12 @@ def beat(n, id_, tone, title, body):
 
 ul = lambda items: '<ul class="ticks">' + ''.join(f'<li>{i}</li>' for i in items) + '</ul>'
 
+def tape(words, cls=''):
+    # A moving band of words between sections; decoration only
+    return f'<div class="tape{cls}" aria-hidden="true"><div>' + ''.join(f'<span>{w}</span><i></i>' for w in words) * 6 + '</div></div>'
+
+TAPE1, TAPE2 = tape(['Reels', 'Google', 'Websites', 'Only for doctors']), tape(['You heal', 'We get you seen'], ' back')
+
 def page():
     # The guide links under the footer come from the live site's own build, so new guides appear here too
     guides = re.search(r'<div class="wrap f-guides">.*?</div>', (HERE.parent / 'site/privacy.html').read_text(), re.S)[0]
@@ -150,7 +156,7 @@ def page():
     here = {c: [(p, n, f'{q}, {e(h)}' if h else q) for p, n, q, h, k, _ in DOCTORS if k == c] + [(None, n, l) for n, l, k in MORE if k == c] for c in CITIES}
     assert all(here.values()) and {d[4] for d in DOCTORS} | {m[2] for m in MORE} == set(CITIES)
     tabs = ''.join(f'<button type="button" role="tab" id="t-{slug(c)}" aria-controls="{slug(c)}" aria-selected="{str(i == 0).lower()}" tabindex="{0 if i == 0 else -1}">{c}<b>{len(here[c])}<span class="sr"> clients</span></b></button>' for i, c in enumerate(CITIES))
-    panels = ''.join(f'<div class="cpanel" role="tabpanel" id="{slug(c)}" aria-labelledby="t-{slug(c)}"{"" if i == 0 else " hidden"}><h3>{c}</h3><ul>' + ''.join((f'<li><img src="media/dr/{p}.jpg" alt="" loading="lazy" width="96" height="120">' if p else '<li class="nopic">') + f'<div><b>{n}</b><span>{l}</span></div></li>' for p, n, l in here[c]) + '</ul></div>' for i, c in enumerate(CITIES))
+    panels = ''.join(f'<div class="cpanel" role="tabpanel" id="{slug(c)}" aria-labelledby="t-{slug(c)}"{"" if i == 0 else " hidden"}><h3>{c}</h3><ul>' + ''.join((f'<li><img src="media/dr/{p}.jpg" alt="" loading="lazy" width="96" height="120">' if p else '<li class="nopic">') + f'<div><b>{n}</b><span>{l}</span></div></li>' for p, n, l in here[c]) + '</ul>' + (f'<a class="more" href="healthcare-marketing-agency-{c.lower()}.html">Healthcare marketing in {c}</a>' if (HERE.parent / f'site/healthcare-marketing-agency-{c.lower()}.html').exists() else '') + '</div>' for i, c in enumerate(CITIES))
     chart = ''.join(f'<li style="--n:{i}"><h3>{a}</h3><p>{b}</p></li>' for i, (a, b) in enumerate(CHART))
     steps = ''.join(f'<li><h3>{a}</h3><p>{b}</p></li>' for a, b in STEPS)
     faq = ''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in FAQ)
@@ -198,21 +204,21 @@ def page():
 <div class="dial"><label for="vis">Drag to be seen</label><output id="visOut" for="vis">0% visible</output><input id="vis" type="range" min="0" max="100" value="0"></div>
 </div></div></section>
 {beat(1, 'search', 'light', '11:40 pm. Someone near you needs a doctor.', '<p class="lead">They pick up a phone and search. Three clinics come up. You have treated this city for years, but your profile has no photos, no videos and no replies.</p><p class="lead">So they never learn your name.</p>')}
-{beat(2, 'social', 'light', 'First, they see you.', '<p class="lead">Social media management. We run your Instagram, Facebook and YouTube from the first idea to the last reply.</p>' + ul(['Topics from questions patients really ask', 'Scripts in Hindi, Hinglish or English', 'Posting, captions and replies', 'One calendar and one WhatsApp group for approvals']) + '<p class="note">The reels around the doctor are our real client work.</p>')}
+{beat(2, 'social', 'light', 'First, they see you.', '<p class="lead">Social media management. We run your Instagram, Facebook and YouTube from the first idea to the last reply.</p>' + ul(['Topics from questions patients really ask', 'Scripts in Hindi, Hinglish or English', 'Posting, captions and replies', 'One calendar and one WhatsApp group for approvals']) + '<p class="note">The reels around the doctor are our real client work. <a href="instagram-reels-for-doctors.html">How we make reels for doctors</a></p>')}
 {beat(3, 'editing', 'dark', 'Then they stop scrolling.', '<p class="lead">You record a few minutes on your phone. Our editors turn it into a reel people finish. On screen: Dr. Devyani Mukherjee’s raw clip, and the same seconds after our edit.</p>' + ul(['A hook in the first three seconds', 'Clean colour, captions and sound', 'Motion graphics made in-house', 'Your own colours, covers and thumbnails']))}
-{beat(4, 'seo', 'dark', 'Then they search for you.', '<p class="lead">SEO management. When someone in your city looks for a doctor, your profile should answer every question they have.</p>' + ul(['Google Business Profile: services, timings, photos', 'Google posts every week', 'Review replies in your tone', 'Pages written for what patients search']) + '<p class="note">We never promise a rank. You see views, calls and direction requests every month.</p>')}
-{beat(5, 'website', 'dark', 'Then they walk into your website.', '<p class="lead">Website management. A clinic that stays open all night: your doctors, timings, treatments and a clear way to call.</p>' + ul(['Fast on a phone', 'Kept up to date by us', 'Health guides your patients can trust']) + '<p class="note">On screen: <a href="https://nurturesmile.in">Nurture Smile</a> in Greater Noida and <a href="https://sangeetahospitalmeerut.com">Sangeeta Hospital</a> in Meerut.</p>')}
+{beat(4, 'seo', 'dark', 'Then they search for you.', '<p class="lead">SEO management. When someone in your city looks for a doctor, your profile should answer every question they have.</p>' + ul(['Google Business Profile: services, timings, photos', 'Google posts every week', 'Review replies in your tone', 'Pages written for what patients search']) + '<p class="note">We never promise a rank. You see views, calls and direction requests every month. More on <a href="seo-services-for-doctors.html">SEO for doctors</a> and <a href="google-business-profile-management-for-doctors.html">Google Business Profile</a>.</p>')}
+{beat(5, 'website', 'dark', 'Then they walk into your website.', '<p class="lead">Website management. A clinic that stays open all night: your doctors, timings, treatments and a clear way to call.</p>' + ul(['Fast on a phone', 'Kept up to date by us', 'Health guides your patients can trust']) + '<p class="note">On screen: <a href="https://nurturesmile.in">Nurture Smile</a> in Greater Noida and <a href="https://sangeetahospitalmeerut.com">Sangeeta Hospital</a> in Meerut. <a href="services.html">All our services</a></p>')}
 {beat(6, 'famous', 'dark', 'And the whole city knows your name.', '<dl class="nums"><div><dt>views of our doctors on Instagram and Google</dt><dd>3.35 crore+</dd></div><div><dt>patients called or asked for directions on Google</dt><dd>52,000+</dd></div><div><dt>reels crossed 1 lakh views</dt><dd>44</dd></div><div><dt>doctors and hospitals work with us</dt><dd>50+</dd></div></dl>')}
 </div>
-
-<section class="doctors" id="doctors" aria-labelledby="h-doctors"><div class="wrap head"><h2 id="h-doctors">The doctors you can already see</h2><p>{len(DOCTORS)} of the doctors we work with. The row moves by itself; touch it to stop and look.</p></div>
+{TAPE1}
+<section class="doctors" id="doctors" aria-labelledby="h-doctors"><div class="wrap head"><h2 id="h-doctors">The doctors you can already see</h2><p>{len(DOCTORS)} of the doctors we work with. The row moves by itself; touch it to stop and look.</p><p class="tags">By speciality: <a href="gynae.html">Gynaecology</a><a href="ivf.html">IVF and fertility</a><a href="ortho.html">Orthopaedics</a><a href="dental.html">Dental</a></p></div>
 <ul class="rail auto" tabindex="0" aria-label="Doctors we work with">{doctors}</ul>
 <div class="wrap railnav"><button type="button" data-rail="-1" aria-label="Previous doctors">‹</button><button type="button" data-rail="1" aria-label="More doctors">›</button><button type="button" class="hold" data-hold aria-pressed="false">Pause</button></div>
 <div class="wrap cities"><h3 id="h-cities">Tap a city to see who we work with there</h3><div class="ctabs" role="tablist" aria-labelledby="h-cities">{tabs}</div>{panels}</div></section>
 
 <section class="work" id="work" aria-labelledby="h-work"><div class="wrap head"><h2 id="h-work">Press play. This is our editing.</h2><p>Real doctors, real reels. No two are edited the same way.</p></div>
 <ul class="rail auto" tabindex="0" aria-label="Reels">{reels}</ul>
-<div class="wrap railnav"><button type="button" data-rail="-1" aria-label="Previous reels">‹</button><button type="button" data-rail="1" aria-label="More reels">›</button><button type="button" class="hold" data-hold aria-pressed="false">Pause</button></div></section>
+<div class="wrap railnav"><button type="button" data-rail="-1" aria-label="Previous reels">‹</button><button type="button" data-rail="1" aria-label="More reels">›</button><button type="button" class="hold" data-hold aria-pressed="false">Pause</button><a class="more" href="work.html">See all our work for doctors</a></div></section>
 
 <section class="sites" id="sites" aria-labelledby="h-sites"><div class="wrap head"><h2 id="h-sites">No two clinics look alike. Their websites don’t either.</h2><p>Websites we have made, and design concepts we drew for our other clients.</p></div>
 <ul class="wrap made">{sites_made}</ul>
@@ -220,6 +226,7 @@ def page():
 <ul class="rail auto" tabindex="0" aria-labelledby="h-concepts">{sites_ideas}</ul>
 <div class="wrap railnav"><button type="button" data-rail="-1" aria-label="Previous designs">‹</button><button type="button" data-rail="1" aria-label="More designs">›</button><button type="button" class="hold" data-hold aria-pressed="false">Pause</button></div></section>
 
+{TAPE2}
 <section class="why" id="why" aria-labelledby="h-why"><div class="wrap"><h2 id="h-why">Why doctors choose us. How far down can you read?</h2>
 <ol class="chart">{chart}</ol></div></section>
 
