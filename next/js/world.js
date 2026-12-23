@@ -161,6 +161,8 @@ export async function createWorld(canvas, { mobile = false, reduced = false, bas
   const ps = new T.Mesh(screenGeo(2.55, 5.1, .28), flat(searchTex)); ps.position.z = .02; phoneSet.add(ps);
 
   /* Scene 2: wall of real reels -------------------------------------------- */
+  // A film replaces its still only when it has a decoded picture, so a screen never flashes black
+  const onFrame = (v, fn) => { if (v.requestVideoFrameCallback) v.requestVideoFrameCallback(fn); else { const t = () => { if (v.currentTime > 0 && v.readyState > 2) { v.removeEventListener('timeupdate', t); fn(); } }; v.addEventListener('timeupdate', t); } };
   const reelNames = ['devyani-iui', 'alka-chai', 'manisha-rating', 'tanu-asherman', 'garima', 'neetu-camp', 'tanima', 'alka2'];
   const loader = new T.TextureLoader(), reelGroup = new T.Group(); scene.add(reelGroup);
   const pBody = slabGeo(1.02, 1.82, .13, .07), pScreen = screenGeo(.94, 1.68, .09), pMat = vinyl(NAVY, .25);
@@ -172,7 +174,7 @@ export async function createWorld(canvas, { mobile = false, reduced = false, bas
     if (!reduced) {
       video = document.createElement('video'); Object.assign(video, { muted: true, loop: true, playsInline: true, preload: 'none', src: url(`media/loops/${n}.mp4`) });
       video.setAttribute('playsinline', ''); video.setAttribute('muted', '');
-      video.addEventListener('playing', () => { const v = new T.VideoTexture(video); v.colorSpace = T.SRGBColorSpace; s.material.map = v; s.material.needsUpdate = true; }, { once: true });
+      onFrame(video, () => { const v = new T.VideoTexture(video); v.colorSpace = T.SRGBColorSpace; s.material.map = v; s.material.needsUpdate = true; });
     }
     return { g, video, row: i % 2, i: Math.floor(i / 2) };
   });
@@ -204,7 +206,7 @@ export async function createWorld(canvas, { mobile = false, reduced = false, bas
   if (!reduced) {
     compareVideo = document.createElement('video'); Object.assign(compareVideo, { muted: true, loop: true, playsInline: true, preload: 'none', src: url('media/before-after.mp4') });
     compareVideo.setAttribute('playsinline', ''); compareVideo.setAttribute('muted', '');
-    compareVideo.addEventListener('playing', () => { const v = new T.VideoTexture(compareVideo); v.colorSpace = T.SRGBColorSpace; compareMat.map = v; compareMat.needsUpdate = true; }, { once: true });
+    onFrame(compareVideo, () => { const v = new T.VideoTexture(compareVideo); v.colorSpace = T.SRGBColorSpace; compareMat.map = v; compareMat.needsUpdate = true; });
   }
   const playCompare = on => { if (!compareVideo || on !== compareVideo.paused) return; on ? compareVideo.play().catch(() => {}) : compareVideo.pause(); };
 
