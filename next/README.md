@@ -4,6 +4,7 @@
 - `inner.py <folder>` puts finished pages from `build/build.py` into the new design. It keeps head data, headings, copy, structured data and links. New blog posts and city pages need nothing extra; `PAGES` and `WORDS` choose the opening picture.
 - `compare.py <old site> <new site>` checks titles, descriptions, canonicals, structured data, links, anchors and copy between two copies of the site. Run it after every change.
 - `stills.js` renders the opening pictures (`img/hero/`) from the 3D city.
+- Phones never run the 3D city: it stalled them. They show one still picture a scene (`img/phone/`, rendered by `phone-stills.js`; run it after changing a scene, then build again). `?3d` in the address forces the live city on a phone.
 - `js/world.js` is the 3D city: `SCENES` is the wide composition, `PHONE` the phone one. `js/page.js` maps scroll to scenes. On a phone the picture has the top of the screen and the words sit below it; `phoneRoom()` keeps the two apart.
 - `css/next.css` is for the home page, `css/inner.css` for the inner pages (after `style.css` and `chars.css`).
 
