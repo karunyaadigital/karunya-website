@@ -15,7 +15,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .skip{position:fixed;left:12px;top:-60px;z-index:20;background:var(--lime);color:var(--navy);padding:10px 16px}.skip:focus{top:12px}
 .wrap{width:min(1280px,100%);margin-inline:auto;padding-inline:var(--gut)}
 #stage{position:fixed;inset:0;width:100%;height:100lvh;z-index:0;opacity:0;transition:opacity .7s}
-#stage.on{opacity:1}#first{display:none}.swap{display:contents}.swap>div{display:grid;gap:20px}
+#stage.on{opacity:1}#shots,.fin{display:none}.swap{display:contents}.swap>div{display:grid;gap:20px}
 
 main,footer{position:relative;z-index:1}main>section:not(.final){position:relative}
 /* the veil keeps words readable over the city; its colour follows the scene */
@@ -117,7 +117,8 @@ h1{font-size:clamp(42px,12.6vw,64px)}
 }
 /* Phone: the picture has the top of the screen, the words have the bottom. They never share a place. */
 @media(max-width:859px) and (orientation:portrait){
-#first{display:block;position:fixed;top:0;left:0;width:100%;height:100lvh;object-fit:cover;object-position:50% 0;z-index:0}.flat #first{display:none}
+#shots{display:block;position:fixed;inset:0 0 auto;z-index:0}#shots img{position:absolute;top:0;left:0;width:100%;height:auto;transform-origin:50% 0;opacity:0;visibility:hidden}#shots img:nth-child(-n+2){opacity:1;visibility:visible}.flat #shots{display:none}
+.lite #stage{display:none}.lite .fin{display:block;position:absolute;top:0;left:0;width:100%;height:auto;z-index:-1}
 #veil{--edge:51svh;height:100lvh;opacity:1;background:linear-gradient(180deg,transparent calc(var(--edge) - 34px),var(--c) calc(var(--edge) + 6px)),linear-gradient(180deg,var(--c) 6px,transparent 74px)}
 .pin{align-items:flex-end;padding:0 var(--gut) max(18px,env(safe-area-inset-bottom))}.say{width:100%;gap:12px}
 .beat,.beat:last-child{height:190svh}.beat.hero{height:170svh}
@@ -158,3 +159,5 @@ main{overflow-x:clip}
 .tags{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:16px!important}.tags a{padding:7px 14px;border:2px solid var(--navy);border-radius:99px;text-decoration:none;font-weight:700}.tags a:hover{background:var(--lime)}
 .beat .note a{font-weight:700}
 .railnav{flex-wrap:wrap;align-items:center}
+/* phones held sideways get the plain page: the header is always solid there */
+.flat .bar{background:var(--paper);color:var(--navy)}.flat .bar .lw{opacity:0}.flat .bar .ln{opacity:1}.flat .bar .btn{background:var(--navy);color:#fff}

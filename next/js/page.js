@@ -81,7 +81,7 @@ let counted = reduced;
 function count() {
   if (counted) return; counted = true;
   $$('#famous dd').forEach(dd => {
-    const m = dd.textContent.match(/^([\d.,]+)(.*)$/); if (!m) return;
+    const m = dd.textContent.trim().match(/^([\d.,]+)(.*)$/); if (!m) return;
     const end = parseFloat(m[1].replace(/,/g, '')), dec = (m[1].split('.')[1] || '').length, comma = m[1].includes(','), t0 = performance.now();
     dd.style.fontVariantNumeric = 'tabular-nums';
     const tick = now => { const k = clamp((now - t0) / 1500), v = end * (1 - Math.pow(1 - k, 3)); dd.textContent = (comma ? Math.round(v).toLocaleString('en-IN') : v.toFixed(dec)) + m[2]; if (k < 1) requestAnimationFrame(tick); else dd.textContent = m[1] + m[2]; };
@@ -93,7 +93,37 @@ function count() {
 const plain = () => $$('.say,.swap>div').forEach(x => x.removeAttribute('style'));
 const setLive = on => { live = on; document.documentElement.classList.toggle('live', on); if (!on) plain(); measure(); };
 const flat = () => { document.documentElement.classList.add('flat'); setLive(false); };
+
+/* Phones: no 3D. One still picture for each scene, cross-faded as the words change, so the page opens fast and never stalls. */
+const shots = $$('#shots img'), COL = ['#0251B0', '#012A5E', '#2F7FD6', '#B0E0E6', '#F3F6FA', '#ECFFB4', '#D1FF42', '#0251B0'].map(c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)));
+const light = () => matchMedia('(pointer:coarse)').matches && Math.min(screen.width, screen.height) < 700 && !/[?&]3d\b/.test(location.search);
+let waiting = false;
+const need = n => { const x = shots[n]; if (x && x.dataset.src) { x.src = x.dataset.src; x.removeAttribute('data-src'); } };
+function still() {
+  waiting = false; if (!live) return tapes(scrollY);
+  const y = scrollY, s = sceneAt(y), i = Math.min(6, Math.floor(s)), f = Math.min(1, s - i), past = y >= storyEnd, r = phoneRoom(y, s), k = innerWidth / 393;
+  paintBar(y, s); tapes(y); if (s > 5.55) count();
+  const a = COL[Math.min(7, i)], b = COL[Math.min(7, i + 1)]; veil.style.setProperty('--c', `rgb(${a.map((v, n) => Math.round(v + (b[n] - v) * f))})`);
+  const at = n => n === 0 ? user : VIS[n]; meter(past ? 1 : at(i) + (at(i + 1) - at(i)) * f);
+  // shots: 0 the doctor unseen, 1 the doctor seen (the slider fades it in), then one for each scene
+  need(i + 1); need(i + 2); if (f > .2) need(i + 3);
+  shots.forEach((x, n) => {
+    const sc = Math.max(0, n - 1), o = past ? 0 : n === 0 ? (i === 0 ? 1 : 0) : n === 1 ? (i === 0 ? user * (1 - clamp((f - .7) / .3)) : 0) : sc === i ? 1 : sc === i + 1 ? clamp((f - .3) / .4) : 0;
+    if (x.__o !== o) { x.__o = o; x.style.opacity = o; x.style.visibility = o ? 'visible' : 'hidden'; }
+    if (o) { const want = (sc === i + 1 ? rooms[sc] : r.bottom) / (x.dataset.b * k), z = clamp(want, 1, 1.4), up = want < 1 ? (want - 1) * x.dataset.b * k * .7 : 0; x.style.transform = `translate3d(0,${up.toFixed(1)}px,0) scale(${z.toFixed(3)})`; }
+  });
+}
+const ask = () => { if (!waiting) { waiting = true; requestAnimationFrame(still); } };
+function lightMode() {
+  const p = phone(), root = document.documentElement; root.classList.toggle('flat', !p); root.classList.toggle('lite', p); setLive(p);
+  if (p) { if (intro) { user = 1; still(); setTimeout(() => { intro = 0; if (!touched) user = 0; shots[1].style.transition = 'opacity 1.2s'; still(); setTimeout(() => { shots[1].style.transition = ''; }, 1300); }, 900); } else still(); }
+}
 async function start() {
+  if (light()) {
+    lightMode(); addEventListener('scroll', ask, { passive: true }); dial.addEventListener('input', ask);
+    let w = innerWidth; addEventListener('resize', () => { if (innerWidth !== w) { w = innerWidth; lightMode(); } else { measure(); ask(); } });
+    new ResizeObserver(ask).observe($('#main')); window.__stage = { lite: true }; return;
+  }
   let world;
   try {
     const { createWorld } = await import('./world.js');
@@ -161,7 +191,8 @@ const box = $('#player'), video = $('video', box);
 /* rails: they drift by themselves, and stop for a hand, a cursor, the keyboard or the Pause button */
 $$('.railnav').forEach(nav => {
   const rail = nav.previousElementSibling, hold = $('[data-hold]', nav); let loop = 0, pos = 0, busy = 0, seen = false, over = false, held = reduced, last = 0;
-  if (!reduced) for (const li of [...rail.children]) { const c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.classList.add('seen'); c.dataset.copy = ''; $$('a,button', c).forEach(x => x.tabIndex = -1); rail.append(c); }
+  // The second copy of the row, which lets it loop, is made only when the row comes near: copied pictures load at once
+  const twin = () => { if (!reduced && !$('[data-copy]', rail)) for (const li of [...rail.children]) { const c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.classList.add('seen'); c.dataset.copy = ''; $$('a,button', c).forEach(x => x.tabIndex = -1); rail.append(c); } };
   const size = () => { const c = $('[data-copy]', rail); loop = c ? c.offsetLeft - rail.firstElementChild.offsetLeft : 0; };
   const go = d => { busy = performance.now() + 1600; if (loop && d < 0 && rail.scrollLeft < rail.clientWidth * .7) rail.scrollLeft += loop; rail.scrollBy({ left: d * rail.clientWidth * .7, behavior: reduced ? 'auto' : 'smooth' }); };
   nav.addEventListener('click', e => { const b = e.target.closest('[data-rail]'); if (b) go(+b.dataset.rail); });
@@ -177,7 +208,7 @@ $$('.railnav').forEach(nav => {
     if (held || over || now < busy || rail.contains(document.activeElement) && document.activeElement.matches(':focus-visible') || box.open) { pos = rail.scrollLeft; return; }
     if (Math.abs(pos - rail.scrollLeft) > 3) pos = rail.scrollLeft; pos += dt * .042; rail.scrollLeft = pos;
   };
-  new IntersectionObserver(([x]) => { const was = seen; seen = x.isIntersecting; if (seen && !was) { size(); last = performance.now(); requestAnimationFrame(step); } }).observe(rail);
+  new IntersectionObserver(([x]) => { const was = seen; seen = x.isIntersecting; if (seen && !was) { twin(); size(); last = performance.now(); requestAnimationFrame(step); } }).observe(rail);
   addEventListener('resize', size);
 });
 

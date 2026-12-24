@@ -161,6 +161,9 @@ def page():
     steps = ''.join(f'<li><h3>{a}</h3><p>{b}</p></li>' for a, b in STEPS)
     faq = ''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in FAQ)
     foot = ''.join(f'<nav aria-label="{t}"' + (' id="specialties"' if t == 'Specialities' else '') + f'><h3>{t}</h3>' + ''.join(f'<a href="{h}.html">{l}</a>' for h, l in ls) + '</nav>' for t, ls in FOOT.items())
+    # Phones get one still picture a scene (next/phone-stills.js renders them); only the first two load with the page
+    rooms = json.loads((HERE / 'img/phone/rooms.json').read_text())
+    shots = ''.join(f'<img {"src" if i < 2 else "data-src"}="img/phone/{n}.webp" data-b="{rooms[n]}" alt="" width="780" height="1180"' + (' fetchpriority="high"' if i == 1 else '') + '>' for i, n in enumerate(['s0', 's0v', 's1', 's2', 's3', 's4', 's5', 's6']))
     old = (HERE.parent / 'site/index.html').read_text()
     ld = [x for x in re.findall(r'<script type="application/ld\+json">(.*?)</script>', old, re.S) if 'FAQPage' not in x]
     ld.append(json.dumps({'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': re.sub(r' <a .*', '', a)}} for q, a in FAQ]}, ensure_ascii=False))
@@ -187,7 +190,7 @@ def page():
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<img id="first" src="img/poster-m.webp" alt="" width="780" height="1480" fetchpriority="high"><canvas id="stage" aria-hidden="true"></canvas><div id="veil" aria-hidden="true"></div>
+<div id="shots" aria-hidden="true">{shots}</div><canvas id="stage" aria-hidden="true"></canvas><div id="veil" aria-hidden="true"></div>
 <header id="top" class="bar">
 <a class="logo" href="#main" aria-label="Karunya Digital, back to top"><img class="lw" src="assets/logo-white.png" alt="" width="120" height="38"><img class="ln" src="assets/logo-navy.png" alt="" width="120" height="38"></a>
 <nav id="menu" aria-label="Main"><a href="#social">Social media</a><a href="#seo">SEO</a><a href="#website">Website</a><a href="#doctors">Doctors</a><a href="#why">Why us</a></nav>
@@ -238,7 +241,7 @@ def page():
 
 <section class="faq" id="faq" aria-labelledby="h-faq"><div class="wrap two"><h2 id="h-faq">Questions doctors ask us first</h2><div>{faq}</div></div></section>
 
-<section class="final light" id="final" data-final aria-labelledby="h-final"><div class="say"><h2 id="h-final">Ready to be seen, doctor?</h2><p class="lead">Send one message. We will show you what your city sees today, and what it could see next.</p>
+<section class="final light" id="final" data-final aria-labelledby="h-final"><img class="fin" src="img/phone/s7.webp" alt="" loading="lazy" width="780" height="1180"><div class="say"><h2 id="h-final">Ready to be seen, doctor?</h2><p class="lead">Send one message. We will show you what your city sees today, and what it could see next.</p>
 <div class="acts">{wa('WhatsApp +91 63864 92334')}<a class="btn" href="audit.html">Get a free check</a></div><p class="note">Or call <a href="tel:+917317659337">+91 73176 59337</a>, Monday to Saturday, 10 am to 7 pm.</p></div></section>
 </main>
 <footer><div class="wrap cols"><div class="addr"><img src="assets/logo-white.png" alt="Karunya Digital" width="150" height="47" loading="lazy"><p>You heal. We get you seen.</p><address>Taktakpur Road, Near Mahavir Mandir,<br>Varanasi, Uttar Pradesh 221001</address><p><a href="https://www.instagram.com/karunyadigital/">Instagram</a> <a href="https://www.facebook.com/karunyadigital">Facebook</a></p></div>{foot}</div>
@@ -262,7 +265,7 @@ def assemble(site, out_dir, home):
     text = '\n'.join(pages.values()) + (site / 'js/main.js').read_text()
     used = set(re.findall(r'(?:src|href|data-video|data-poster|poster|srcset)="((?:media|assets|fonts|css|js|img)/[^" ]+)', text)) | set(re.findall(r'(img/sites/[\w-]+\.webp)', text))
     used |= {'fonts/Waylimo.woff2'} | {f'fonts/figtree-latin-{w}-normal.woff2' for w in (400, 500, 700)}
-    used |= {str(p.relative_to(HERE)) for d in ('js', 'img/hero', 'media/loops', 'media/dr') for p in (HERE / d).rglob('*') if p.is_file()}
+    used |= {str(p.relative_to(HERE)) for d in ('js', 'img/hero', 'img/phone', 'media/loops', 'media/dr') for p in (HERE / d).rglob('*') if p.is_file()}
     used |= {'assets/k-lime.png', 'img/poster.jpg', 'img/poster-m.webp', 'img/site-nurture.jpg', 'img/site-sangeeta.jpg', 'media/before-after.mp4', 'media/before-after.jpg'}
     for f in sorted(used):
         src, to = next((b / f for b in (HERE, site) if (b / f).exists()), None), out_dir / f
