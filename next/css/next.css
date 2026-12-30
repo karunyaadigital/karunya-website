@@ -90,7 +90,9 @@ main,footer{position:relative;z-index:1}main>section:not(.final){position:relati
 .chart li:nth-child(4){position:relative}.chart li:nth-child(4)::after{content:"";width:min(520px,70vw);height:7px;background:var(--lime);margin-top:18px}
 
 .voice{background:var(--sky);padding:clamp(72px,9vw,130px) 0}.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:clamp(32px,6vw,90px);align-items:center}
-.voice h2{font-size:clamp(34px,4.6vw,66px);margin-bottom:20px}.solo{width:min(320px,100%);justify-self:center}
+.voice h2{font-size:clamp(34px,4.6vw,66px);margin-bottom:20px}
+.voices{display:grid;grid-template-columns:repeat(3,minmax(0,340px));justify-content:space-between;gap:clamp(20px,4vw,64px);max-width:1280px;margin:clamp(32px,4vw,56px) auto 0;padding:0 var(--gut)}
+.voices .reel{width:auto}.voices .reel p{color:inherit}.voices .play{top:auto;bottom:16px;right:16px}.voices blockquote{margin:18px 0 0;font-size:20px;line-height:1.35;font-weight:700}
 .founder{display:flex;gap:18px;align-items:center;margin-top:44px;max-width:38em}.founder img{width:96px;height:96px;object-fit:cover;object-position:50% 15%;border-radius:0 0 40px 0;flex:none;background:var(--blue)}
 .start{background:var(--lime);padding:clamp(72px,9vw,130px) 0}.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,2.4vw,34px);margin-top:clamp(36px,5vw,64px);counter-reset:s}
 .steps li{counter-increment:s;display:grid;gap:8px;align-content:start}.steps li::before{content:counter(s);font:400 clamp(70px,9vw,132px)/.9 Waylimo,serif;color:var(--blue)}
@@ -134,6 +136,7 @@ h1{font-size:clamp(42px,12.6vw,64px)}
 @media(max-height:520px) and (orientation:landscape){h1{font-size:40px}.beat h2{font-size:32px}.pin{padding-top:62px;padding-bottom:12px}.say{gap:9px}.beat .lead{font-size:15px;line-height:1.38}.beat .ticks{font-size:14px;gap:3px}.beat .note{display:none}.dial{display:none}.hero .lead span+span{display:none}.nums dd{font-size:28px}.nums dt{font-size:13px}.nums{gap:10px 16px}}
 @media(max-width:859px) and (max-height:600px) and (orientation:portrait){.beat .note{display:none}h1{font-size:40px}.beat h2,.final h2{font-size:32px}.beat .lead,.final .lead{font-size:16px}.beat .ticks{font-size:15px;gap:4px}.say{gap:9px}.beat .acts{flex-wrap:nowrap}.beat .acts .btn{padding-inline:14px;font-size:15px;min-height:46px}.nums dd{font-size:28px}.nums dt{font-size:13.5px}}
 .flat .beat{height:auto}.flat .pin{position:static;height:auto;min-height:70svh}.flat .dial,.flat .meter{display:none}.flat .hero{background:var(--blue) url(../img/poster.jpg) 70% 50%/cover}.flat .hero .pin{min-height:100svh}.flat #veil{display:none}.flat .hero .say{text-shadow:0 0 18px var(--blue)}.flat .beat.dark{background:var(--sky)}
+@media(max-width:699px){.voices{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gut);scrollbar-width:none}.voices::-webkit-scrollbar{display:none}.voices .reel{flex:none;width:min(70vw,290px);scroll-snap-align:start}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(min-width:860px){#editing .say,#website .say,#seo .say{width:min(35%,470px)}#famous .say{width:min(37%,480px)}#famous .nums dd{font-size:clamp(30px,2.9vw,42px)}#famous h2{font-size:clamp(36px,4.3vw,64px)}.hero .lead{max-width:28em}}
 
