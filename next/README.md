@@ -10,7 +10,7 @@
 
 ## Content rules
 - Only real doctors' films. No motion-graphic, animation or character films, no two films with the same edit.
-- `DOCTORS`, `MORE`, `CITIES`, `REELS` and `SITES` in `build.py` hold the clients. Never add Apna Hospital or Golden Hospital. Dr. Sunaina Gupta, Dr. Greeshma Singh and Dr. Tanuj Verma stay out until the owner decides.
+- `DOCTORS`, `MORE`, `CITIES`, `REELS` and `SITES` in `build.py` hold the clients; `VOICES` holds the three doctor testimonials. Never add Apna Hospital or Golden Hospital. Dr. Sunaina Gupta, Dr. Greeshma Singh and Dr. Tanuj Verma stay out until the owner decides.
 - In `SITES`, only `live` sites may link out, and `concept` designs must say so in words.
 
 ## How it goes live

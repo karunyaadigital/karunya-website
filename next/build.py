@@ -57,6 +57,11 @@ REELS = [  # video, thumbnail in media/thumb, title, line. Only films with the r
     ('tanima', 'tanima-healing', 'Dr. Tanima Shukla', 'Healing after a caesarean'),
     ('alka2', 'alka-karwa', 'Dr. Alka Sony Chaudhary', 'Karwa Chauth on duty'),
 ]
+VOICES = [  # doctors on working with us: video (its thumbnail has the same name in media/thumb), name, line, their words as captioned in the film
+    ('review-alka', 'Dr. Alka Sony Chaudhary', 'Gynaecologist, Siwan', 'I thought I did not need digital marketing. Thankfully, I was proven wrong.'),
+    ('review-harshit', 'Dr. Harshit Singh', 'Gynaecologist, Darbhanga', 'They understand what we need, and they deliver it on time.'),
+    ('review-manisha', 'Dr. Manisha Chaudhary', 'Gynaecologist, Meerut', 'The team is really supportive, and has helped us to increase our reach.'),
+]
 CHART = [
     ('Only doctors', 'We do not market restaurants or showrooms. Every person here works on healthcare, every day.'),
     ('Inside NMC rules', "Every post is planned as patient education and checked against the NMC's October 2026 guidelines. No “best doctor” claims, no patient testimonials."),
@@ -150,6 +155,8 @@ def page():
     place = lambda q, h, c: f'{q}<br>{e(h) + ", " if h else ""}{c}'
     doctors = ''.join(f'''<li class="doc"><figure><img src="media/dr/{p}.jpg" alt="{n}, {q} in {c}" loading="lazy" width="600" height="750"></figure>
 <h3>{n}</h3><p>{place(q, h, c)}</p>{f'<a href="https://www.instagram.com/{i}/">See on Instagram<span class="sr"> for {n}</span></a>' if i else ''}</li>''' for p, n, q, h, c, i in DOCTORS)
+    voices = ''.join(f'''<li class="reel"><button type="button" data-video="media/{v}.mp4" aria-label="Play: {e(n)} on working with Karunya Digital"><img src="media/thumb/{v}.jpg" alt="" loading="lazy" width="540" height="960"><span class="play" aria-hidden="true"></span></button>
+<blockquote>“{e(q)}”</blockquote><h3>{e(n)}</h3><p>{e(l)}</p></li>''' for v, n, l, q in VOICES)
     reels = ''.join(f'''<li class="reel"><button type="button" data-video="media/{v}.mp4" aria-label="Play: {e(n)}, {e(l)}"><img src="media/thumb/{p}.jpg" alt="" loading="lazy" width="540" height="960"><span class="play" aria-hidden="true"></span></button>
 <h3>{n}</h3><p>{l}</p></li>''' for v, p, n, l in REELS)
     slug = lambda c: 'city-' + c.lower().replace(' ', '-')
@@ -233,9 +240,9 @@ def page():
 <section class="why" id="why" aria-labelledby="h-why"><div class="wrap"><h2 id="h-why">Why doctors choose us. How far down can you read?</h2>
 <ol class="chart">{chart}</ol></div></section>
 
-<section class="voice" aria-labelledby="h-voice"><div class="wrap two"><div class="reel solo"><button type="button" data-video="media/harshit-review.mp4" aria-label="Play Dr. Harshit Singh's video"><img src="media/harshit-review-cover.jpg" alt="Dr. Harshit Singh" loading="lazy" width="480" height="854"><span class="play" aria-hidden="true"></span></button></div>
-<div><h2 id="h-voice">“They understand what we need, and they deliver it on time.”</h2><p class="lead">Dr. Harshit Singh, gynaecologist, Darbhanga, on working with our team.</p>
-<div class="founder"><img src="media/founder.webp" alt="Bhanu Pratap Rai" loading="lazy" width="96" height="96"><p><b>Bhanu Pratap Rai</b> started Karunya Digital in Varanasi to help doctors reach the patients who need them, honestly. Karunya means compassion. He shares lessons for doctors on <a href="https://www.instagram.com/bhanuhelpsdoctors/">@bhanuhelpsdoctors</a>.</p></div></div></div></section>
+<section class="voice" id="reviews" aria-labelledby="h-voice"><div class="wrap"><h2 id="h-voice">Doctors, on working with us</h2><p class="lead">Three doctors we work with, in their own words. Tap a film to hear them.</p></div>
+<ul class="voices" tabindex="0" aria-labelledby="h-voice">{voices}</ul>
+<div class="wrap"><div class="founder"><img src="media/founder.webp" alt="Bhanu Pratap Rai" loading="lazy" width="96" height="96"><p><b>Bhanu Pratap Rai</b> started Karunya Digital in Varanasi to help doctors reach the patients who need them, honestly. Karunya means compassion. He shares lessons for doctors on <a href="https://www.instagram.com/bhanuhelpsdoctors/">@bhanuhelpsdoctors</a>.</p></div></div></section>
 
 <section class="start" id="start" aria-labelledby="h-start"><div class="wrap"><h2 id="h-start">Four steps to being seen</h2><ol class="steps">{steps}</ol></div></section>
 
